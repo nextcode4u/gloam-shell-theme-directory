@@ -91,7 +91,7 @@ class GalleryTests(unittest.TestCase):
         self.assertEqual(len(list((output / "themes").glob("*/index.html"))), 2)
         for page in output.rglob("*.html"):
             parser = Links()
-            parser.feed(page.read_text())
+            parser.feed(page.read_text(encoding="utf-8"))
             for target in parser.targets:
                 parts = urlsplit(target)
                 if parts.scheme or parts.netloc or not parts.path:
@@ -99,7 +99,7 @@ class GalleryTests(unittest.TestCase):
                 path = (page.parent / unquote(parts.path)).resolve()
                 self.assertTrue(path.is_relative_to(output), target)
                 self.assertTrue(path.exists(), f"{page}: {target}")
-        detail = (output / "themes/paper/index.html").read_text()
+        detail = (output / "themes/paper/index.html").read_text(encoding="utf-8")
         self.assertIn("Paper &amp; ink", detail)
         self.assertIn("/_nds/dsi-frontend/themes/paper/theme.ini", detail)
         self.assertIn("Settings · click to enlarge", detail)
@@ -132,7 +132,7 @@ class GalleryTests(unittest.TestCase):
             self.assertIn(digest[:12], archive.name)
             self.assertIn(
                 f"{digest}  {archive.name}",
-                (output / "downloads/SHA256SUMS").read_text(),
+                (output / "downloads/SHA256SUMS").read_text(encoding="utf-8"),
             )
 
     def test_zip_bytes_are_reproducible_and_stale_outputs_are_removed(self):
@@ -156,7 +156,7 @@ class GalleryTests(unittest.TestCase):
         self.data["themes"][0]["id"] = "paper"
         self.data["themes"][0]["name"] = '"><script>alert(1)</script>'
         self.save_catalog()
-        page = (gallery.build(self.root) / "themes/paper/index.html").read_text()
+        page = (gallery.build(self.root) / "themes/paper/index.html").read_text(encoding="utf-8")
         self.assertNotIn("<script>alert", page)
         self.assertIn("&lt;script&gt;", page)
 
