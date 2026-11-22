@@ -26,3 +26,9 @@ original or properly licensed; do not copy another frontend’s theme library.
 
 Keep unimplemented theming proposals in chat. Repository guides should describe
 supported features, current limitations and contributor instructions.
+
+The community gallery is generated from `catalog.json` and each theme’s previews.
+Run `python tools/build_gallery.py` to build `build/gallery/` with individual ZIPs,
+credits and shared install instructions. Serve it with
+`python -m http.server 8000 --directory build/gallery`. Archives stay out of Git.
+GitHub Pages uses the **GitHub Actions** source; its gallery workflow deploys main.

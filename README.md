@@ -3,7 +3,8 @@
 A home for community-made themes and original themes for
 [Gloam Shell NDX](https://github.com/nextcode4u/gloam-shell-ndx), the Nintendo DSi SD-card frontend.
 
-Browse the [complete theme catalog](catalog.json) or the [theme folders](themes/).
+Browse [Community themes](https://nextcode4u.github.io/gloam-shell-theme-directory/)
+for previews and individual ZIP downloads. The [catalog](catalog.json) also feeds Gloam’s SD Setup tool.
 Each pack has screenshots, installation instructions and its own credits.
 Community submissions are welcome. Gloam themes use their own format.
 
@@ -54,8 +55,9 @@ for the complete collection.** Individual minimum versions are listed in
 [catalog.json](catalog.json). These format-2 revisions do not load in Gloam 1.0.0;
 the [original 1.0-compatible collection](https://github.com/nextcode4u/gloam-shell-theme-directory/tree/74fd2dd/themes) remains in history.
 
-1. Choose **Code → Download ZIP**, then extract the archive on your computer.
-2. Copy the desired folder from `themes/` to `/_nds/dsi-frontend/themes/` on your SD card.
+1. Choose a theme from [Community themes](https://nextcode4u.github.io/gloam-shell-theme-directory/),
+   download its ZIP and extract it on your computer.
+2. Copy its theme folder to `/_nds/dsi-frontend/themes/` on your SD card.
    For example: `/_nds/dsi-frontend/themes/folio/theme.ini`.
 3. Start Gloam and open **START → Appearance → Theme**. Up/Down selects; X previews; A applies when ready.
 
