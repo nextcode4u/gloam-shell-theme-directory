@@ -151,6 +151,10 @@ class GalleryJourneys(unittest.TestCase):
                 p.set_viewport_size({"width": width, "height": 812})
                 for path in ("", "themes/paper/"):
                     p.goto(self.url + path)
+                    if not path:
+                        p.locator(".theme-title h2 a").first.evaluate(
+                            "el => el.textContent = 'AnExceptionallyLongThemeNameWithoutSpaces'"
+                        )
                     self.assertLessEqual(
                         p.evaluate("document.documentElement.scrollWidth"), width
                     )
