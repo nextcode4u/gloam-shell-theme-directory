@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512">
+<title>nerv-interface: named-object icon overlay</title>
+<desc>Original fan-art glyphs. Project-held rights are CC0; underlying franchise rights remain reserved. Transparent cells retain the base atlas artwork.</desc>
+<g stroke="#413c50" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<g id="cell-1" transform="translate(128 0)"><title>Unit-01 armor motif</title><path d="M33 48L48 32L64 9L79 34L99 46L101 86L79 111L64 118L45 108L27 83Z" fill="#705081"/>
+<path d="M58 40L64 9L69 42L64 56Z" fill="#95bb65"/>
+<path d="M31 48L49 59L46 75L30 71ZM96 48L79 59L82 75L99 71Z" fill="#a1c86b"/>
+<path d="M39 60L54 65L49 71L37 68ZM89 60L74 65L79 71L91 68Z" fill="#efe6bf"/>
+<path d="M44 87L64 81L85 87L75 108L64 115L52 108Z" fill="#37383f"/>
+<path d="M49 90L59 94L65 91L71 94L81 90" fill="none" stroke="#e2c9ab" stroke-width="2"/>
+<path d="M25 48L18 35L18 82L29 92M102 48L111 35L111 82L100 92" fill="#4e3d60"/></g>
+<g id="cell-2" transform="translate(256 0)"><title>Entry Plug</title><path d="M48 10Q64 2 81 11L89 97Q84 118 65 122Q45 117 40 99Z" fill="#e3e6d9"/>
+<path d="M47 27H82L84 40H45Z" fill="#d78143"/>
+<path d="M45 79H86L88 94H42Z" fill="#949b9c"/>
+<path d="M55 47H65V67H55ZM73 47V67" fill="none" stroke="#4b4f60" stroke-width="3"/>
+<path d="M52 102L65 111L77 101" fill="none" stroke="#4b4f60" stroke-width="2"/></g>
+<g id="cell-9" transform="translate(128 256)"><title>MAGI motif</title><path d="M48 10H80L88 39L64 54L40 39Z" fill="#e3ded1"/>
+<path d="M18 56L47 47L62 74L44 106H12Z" fill="#b3bd92"/>
+<path d="M81 47L110 56L116 106H84L66 74Z" fill="#bd93a4"/>
+<path d="M64 21V37M29 68H42L29 87H42M87 67H101L93 77L101 87H87" fill="none" stroke="#493b56" stroke-width="3"/>
+<path d="M62 53V68M60 75L50 89M68 75L78 89" fill="none" stroke="#db8854" stroke-width="2"/></g>
+<g id="cell-12" transform="translate(0 384)"><title>MAGI motif</title><path d="M48 10H80L88 39L64 54L40 39Z" fill="#e3ded1"/>
+<path d="M18 56L47 47L62 74L44 106H12Z" fill="#b3bd92"/>
+<path d="M81 47L110 56L116 106H84L66 74Z" fill="#bd93a4"/>
+<path d="M64 21V37M29 68H42L29 87H42M87 67H101L93 77L101 87H87" fill="none" stroke="#493b56" stroke-width="3"/>
+<path d="M62 53V68M60 75L50 89M68 75L78 89" fill="none" stroke="#db8854" stroke-width="2"/></g>
+</g></svg>

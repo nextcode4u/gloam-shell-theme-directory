@@ -71,7 +71,19 @@
         "reveal"
       ],
       "header": "Nerv Interface",
-      "radius": 2
+      "radius": 2,
+      "lore_scope": "Original TV-era Evangelion maintenance-bay interpretation. Unit-01 armor, the Entry Plug and the three-part MAGI motif are distinct; no Rebuild-only unit or pilot is represented.",
+      "lore_references": [
+        "https://www.evangelion.jp/",
+        "https://evangelion.fandom.com/wiki/Magi"
+      ],
+      "lore_icons": true,
+      "icon_guide": {
+        "Games": "Unit-01 armor motif",
+        "Applications": "Entry Plug",
+        "Configuration": "MAGI motif",
+        "Settings and System": "MAGI motif"
+      }
     },
     "evening-post": {
       "alias": "animal-crossing",

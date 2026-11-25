@@ -115,6 +115,16 @@
       "sha256": "89cea2f717e26461515a1b9c508278f906a9e393ff362f2c373238bceacc3d19",
       "origin": "Original editable named-object fan-art overlay; raster export used by the native packer",
       "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
+    },
+    "source/art/pop-culture/nerv-interface-lore.svg": {
+      "sha256": "8283dc7be8c35fc4f1579ab92827de989c7c7248990cf1886409a569e016efc1",
+      "origin": "Original editable named-object fan-art overlay; raster export used by the native packer",
+      "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
+    },
+    "source/art/pop-culture/nerv-interface-lore.png": {
+      "sha256": "16049f601c951c2680d3fe232d1795a48de787bf8ec3422c74d871aa869e6fcc",
+      "origin": "Original editable named-object fan-art overlay; raster export used by the native packer",
+      "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
     }
   }
 }

@@ -6,6 +6,13 @@ Ivory instrument panels, plum enamel, orange hazard details and restrained green
 
 [Home](home-preview.png) · [Settings](settings-preview.png)
 
+## Icon key
+
+- **Games:** Unit-01 armor motif.
+- **Applications:** Entry Plug.
+- **Configuration:** MAGI motif.
+- **Settings and System:** MAGI motif.
+
 ## Install
 
 Use **Gloam 1.3.0 or later**. Copy this complete folder to
