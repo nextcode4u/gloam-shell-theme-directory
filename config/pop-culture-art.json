@@ -105,6 +105,16 @@
       "sha256": "5659e468390668be64752fd4f3a3294e0f81426e48f90738e17027276a3d5d83",
       "origin": "Original editable vector icon drawings; SVG master and raster atlas",
       "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
+    },
+    "source/art/pop-culture/midnight-calling-lore.svg": {
+      "sha256": "e0bde288f1145ae55a44a19d728379e8f98a6dfdafdc1bd736846736f00d1c1f",
+      "origin": "Original editable named-object fan-art overlay; raster export used by the native packer",
+      "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
+    },
+    "source/art/pop-culture/midnight-calling-lore.png": {
+      "sha256": "89cea2f717e26461515a1b9c508278f906a9e393ff362f2c373238bceacc3d19",
+      "origin": "Original editable named-object fan-art overlay; raster export used by the native packer",
+      "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
     }
   }
 }

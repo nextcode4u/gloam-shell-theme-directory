@@ -29,7 +29,19 @@
         "slide-left"
       ],
       "header": "Midnight",
-      "radius": 0
+      "radius": 0,
+      "lore_scope": "Persona 5 Metaverse outfit and prop study: Joker mask, Morgana, the Navigator phone and LeBlanc coffee. The skyline is decorative Tokyo-inspired collage, not a claimed game location.",
+      "lore_references": [
+        "https://persona.atlus.com/p5r/"
+      ],
+      "lore_icons": true,
+      "icon_guide": {
+        "Folders": "Calling card",
+        "Games": "Joker's mask",
+        "Applications": "Metaverse Navigator phone",
+        "Settings and System": "Morgana",
+        "Home": "LeBlanc coffee"
+      }
     },
     "nerv-interface": {
       "alias": "evangelion",

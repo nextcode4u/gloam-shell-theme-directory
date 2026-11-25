@@ -6,6 +6,14 @@ Printed calling cards, vermilion torn paper, cyan night-sky accents and angular 
 
 [Home](home-preview.png) · [Settings](settings-preview.png)
 
+## Icon key
+
+- **Folders:** Calling card.
+- **Games:** Joker's mask.
+- **Applications:** Metaverse Navigator phone.
+- **Settings and System:** Morgana.
+- **Home:** LeBlanc coffee.
+
 ## Install
 
 Use **Gloam 1.3.0 or later**. Copy this complete folder to

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512">
+<title>midnight-calling: named-object icon overlay</title>
+<desc>Original fan-art glyphs. Project-held rights are CC0; underlying franchise rights remain reserved. Transparent cells retain the base atlas artwork.</desc>
+<g stroke="#252735" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<g id="cell-0" transform="translate(0 0)"><title>Calling card</title><path d="M15 22L111 16L114 104L18 112Z" fill="#f4ead2"/>
+<path d="M25 35H102V82H25Z" fill="#272535"/>
+<path d="M30 43L49 51L64 46L79 51L98 43L89 71L77 76L64 65L51 76L39 71Z" fill="#f4ead2"/>
+<path d="M42 54L54 57L48 64ZM86 54L74 57L80 64Z" fill="#272535"/>
+<path d="M30 94H75M30 100H63" stroke="#c33c34" stroke-width="3"/></g>
+<g id="cell-1" transform="translate(128 0)"><title>Joker's mask</title><path d="M12 30L42 46L64 39L86 46L116 30L105 83L83 96L64 77L45 96L23 83Z" fill="#f8efd8"/>
+<path d="M26 54L49 59L43 73L29 70ZM102 54L79 59L85 73L99 70Z" fill="#202029"/>
+<path d="M16 34L37 51M112 34L91 51" fill="none" stroke="#d74739" stroke-width="4"/></g>
+<g id="cell-2" transform="translate(256 0)"><title>Metaverse Navigator phone</title><rect x="32" y="8" width="65" height="112" rx="8" fill="#252937"/>
+<rect x="38" y="21" width="53" height="84" rx="2" fill="#d94b42"/>
+<path d="M43 60Q64 33 86 60Q65 86 43 60Z" fill="#f6ebd4"/>
+<ellipse cx="65" cy="60" rx="8" ry="15" fill="#252937"/><path d="M55 14H74" stroke="#e8d7b8" stroke-width="2"/>
+<circle cx="65" cy="113" r="2" fill="#e8d7b8"/></g>
+<g id="cell-12" transform="translate(0 384)"><title>Morgana</title><path d="M25 55L22 16L50 36Q65 29 79 36L107 16L103 60Q112 96 65 105Q18 98 25 55Z" fill="#222931"/>
+<path d="M34 64Q49 45 64 61Q80 45 95 64L91 83Q65 103 37 84Z" fill="#f4f1df"/>
+<path d="M40 64Q49 56 57 65Q51 79 41 74ZM89 64Q80 56 72 65Q78 79 88 74Z" fill="#354854"/>
+<ellipse cx="49" cy="67" rx="4" ry="7" fill="#67b6d3"/><ellipse cx="80" cy="67" rx="4" ry="7" fill="#67b6d3"/>
+<path d="M61 80L68 80L65 84Z" fill="#273036"/><path d="M45 101L83 101L68 123L61 113L43 121Z" fill="#e5bd4f"/></g>
+<g id="cell-15" transform="translate(384 384)"><title>LeBlanc coffee</title><ellipse cx="62" cy="102" rx="48" ry="10" fill="#e8ddc5"/>
+<path d="M91 46Q121 40 112 69Q106 82 93 79" fill="none" stroke="#e8ddc5" stroke-width="8"/>
+<path d="M28 43H96L91 88Q66 108 36 88Z" fill="#e8ddc5"/>
+<ellipse cx="62" cy="43" rx="34" ry="10" fill="#544036"/>
+<path d="M49 23Q42 15 49 7M72 24Q80 17 72 9" fill="none" stroke="#aeb6b6" stroke-width="2"/></g>
+</g></svg>
