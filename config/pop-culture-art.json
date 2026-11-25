@@ -32,8 +32,8 @@
       "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
     },
     "source/art/pop-culture/moonlight-letters-panorama.png": {
-      "sha256": "d016a22e230edd557b3c479fd515cbdc690f5f60c190c4db2031be99e2830638",
-      "origin": "Original agent-assisted illustration for this collection",
+      "sha256": "d2d4dbfc483c9f9e87f46d1a28981a208521a972aba67ed74f4a5feedc99d0d7",
+      "origin": "Original reference-guided fan illustration; references retained outside the public tree",
       "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
     },
     "source/art/pop-culture/moonlight-letters-icons.png": {
@@ -133,6 +133,16 @@
     },
     "source/art/pop-culture/evening-post-lore.png": {
       "sha256": "05f86b0283bf606ca57a456ad83991b964574f5f00e23d3f5429a94629be84e4",
+      "origin": "Original editable named-object fan-art overlay; raster export used by the native packer",
+      "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
+    },
+    "source/art/pop-culture/moonlight-letters-lore.svg": {
+      "sha256": "39358781cc3d7eb79286b15a018509bed4f0dea9043b5d2a920047a0464c5c00",
+      "origin": "Original editable named-object fan-art overlay; raster export used by the native packer",
+      "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
+    },
+    "source/art/pop-culture/moonlight-letters-lore.png": {
+      "sha256": "5a8071ec1e4d3c2e7b2948cef32c9f9eb8bb97c45f32604996ccdb9f6ed55c94",
       "origin": "Original editable named-object fan-art overlay; raster export used by the native packer",
       "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
     }

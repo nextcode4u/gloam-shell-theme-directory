@@ -6,6 +6,14 @@ Indigo skies, blush stationery, pearl enamel, rose ribbons and delicate golden c
 
 [Home](home-preview.png) · [Settings](settings-preview.png)
 
+## Icon key
+
+- **Games:** Moon Stick.
+- **Applications:** Transformation Brooch.
+- **Configuration:** Disguise Pen.
+- **Settings and System:** Luna.
+- **Home:** Artemis.
+
 ## Install
 
 Use **Gloam 1.3.0 or later**. Copy this complete folder to

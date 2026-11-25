@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512">
+<title>moonlight-letters: named-object icon overlay</title>
+<desc>Original fan-art glyphs. Project-held rights are CC0; underlying franchise rights remain reserved. Transparent cells retain the base atlas artwork.</desc>
+<g stroke="#8a755e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<g id="cell-1" transform="translate(128 0)"><title>Moon Stick</title><path d="M55 56H73V116Q65 124 57 116Z" fill="#df94b4"/>
+<path d="M85 12Q58 10 54 31Q50 51 75 51Q49 68 33 45Q17 19 45 7Q66 0 85 12Z" fill="#e3c277"/>
+<circle cx="63" cy="57" r="8" fill="#d7698e"/>
+<path d="M55 68H74M55 104H74" stroke="#e3c277" stroke-width="5"/>
+<path d="M65 25L73 32L65 42L57 32Z" fill="#eef0e7" stroke="#d1b789" stroke-width="1.3"/></g>
+<g id="cell-2" transform="translate(256 0)"><title>Transformation Brooch</title><circle cx="64" cy="65" r="45" fill="#e0bc76"/>
+<circle cx="64" cy="65" r="35" fill="#d1ad68"/>
+<circle cx="64" cy="65" r="22" fill="#d6759f"/>
+<circle cx="64" cy="30" r="7" fill="#c76578"/><circle cx="99" cy="65" r="7" fill="#84accb"/>
+<circle cx="64" cy="100" r="7" fill="#81ae8e"/><circle cx="29" cy="65" r="7" fill="#deb878"/>
+<path d="M52 58Q58 49 70 51" fill="none" stroke="#f7d5e3" stroke-width="4"/></g>
+<g id="cell-9" transform="translate(128 256)"><title>Disguise Pen</title><path d="M55 34H73V112L64 121L55 111Z" fill="#d994bb"/>
+<path d="M56 39H72M55 103H73" stroke="#dfc17f" stroke-width="5"/>
+<circle cx="64" cy="24" r="18" fill="#d7b970"/>
+<circle cx="64" cy="24" r="11" fill="#ce6e99"/>
+<path d="M55 23Q62 15 70 21" fill="none" stroke="#eed5b4" stroke-width="2"/></g>
+<g id="cell-12" transform="translate(0 384)"><title>Luna</title><path d="M24 57L22 13L51 34Q65 28 78 34L108 13L103 59Q116 99 64 112Q12 100 24 57Z" fill="#34374e"/>
+<path d="M36 65Q45 55 54 65Q48 77 37 74ZM91 65Q82 55 73 65Q79 77 90 74Z" fill="#8fa8bd"/>
+<path d="M59 43Q46 29 64 23Q75 29 69 39Q61 36 59 43Z" fill="#e5c47a" stroke-width="1.4"/>
+<path d="M60 85L68 85L64 89M64 89Q57 97 51 90M64 89Q71 97 77 90" fill="none" stroke-width="1.5"/>
+<path d="M19 82L39 85M19 92L39 91M89 85L111 82M89 91L111 93" stroke-width="1.4"/></g>
+<g id="cell-15" transform="translate(384 384)"><title>Artemis</title><path d="M24 57L22 13L51 34Q65 28 78 34L108 13L103 59Q116 99 64 112Q12 100 24 57Z" fill="#f0ebdc"/>
+<path d="M36 65Q45 55 54 65Q48 77 37 74ZM91 65Q82 55 73 65Q79 77 90 74Z" fill="#85aeb7"/>
+<path d="M59 43Q46 29 64 23Q75 29 69 39Q61 36 59 43Z" fill="#e5c47a" stroke-width="1.4"/>
+<path d="M60 85L68 85L64 89M64 89Q57 97 51 90M64 89Q71 97 77 90" fill="none" stroke-width="1.5"/>
+<path d="M19 82L39 85M19 92L39 91M89 85L111 82M89 91L111 93" stroke-width="1.4"/></g>
+</g></svg>

@@ -157,7 +157,20 @@
         "zoom-out"
       ],
       "header": "Moonlight",
-      "radius": 6
+      "radius": 6,
+      "lore_scope": "Classic anime Sailor Moon interpretation: Usagi in her sailor uniform, Tokyo-inspired rooftops, Moon Stick, Transformation Brooch, Disguise Pen, Luna and Artemis. Decorative stationery is not a purported magical item.",
+      "lore_references": [
+        "https://sailormoon-official.com/",
+        "https://sailormoon.fandom.com/wiki/Moon_Stick"
+      ],
+      "lore_icons": true,
+      "icon_guide": {
+        "Games": "Moon Stick",
+        "Applications": "Transformation Brooch",
+        "Configuration": "Disguise Pen",
+        "Settings and System": "Luna",
+        "Home": "Artemis"
+      }
     },
     "forest-journal": {
       "alias": "zelda",
