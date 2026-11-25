@@ -1,0 +1,14 @@
+# Music
+
+"I Knew a Guy" by Kevin MacLeod (incompetech.com).
+
+Source: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100199
+
+Licensed under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/).
+See MUSIC-LICENSE.txt for the complete license.
+
+Adaptation: a quiet 30-second excerpt beginning at 18 seconds,
+normalized, filtered, converted to mono PCM16 at 16 kHz and joined with a
+1.5-second circular crossfade. This is licensed independent music, not
+Cowboy Bebop soundtrack audio. Original source and WAV hashes
+are recorded in config/theme-music.json in the theme repository.
