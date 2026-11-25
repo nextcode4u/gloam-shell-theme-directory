@@ -221,3 +221,24 @@ Packaging writes per-theme ZIPs and `dist/gloam-desktop-device-themes.zip`, with
 notices but no preview screenshots. Use `tools/render_previews.py --gloam` with
 `--only` theme IDs and `--gallery docs/inspired-preview.png` to regenerate a
 selected gallery. These authoring commands do not install anything on SD.
+
+## Animation and adventure packs
+
+The ten fan-theme recipes live in `config/pop-culture-themes.json`. Retained
+panorama/icon masters and hashes are in `source/art/pop-culture/` and
+`config/pop-culture-art.json`. Each panorama supplies two different screen
+compositions. Rebuild without an image service:
+
+```sh
+python tools/build_pop_culture.py --gloam /path/to/gloam --download-fonts
+python tools/prepare_theme_music.py
+python tools/render_previews.py --gloam /path/to/gloam --only midnight-calling nerv-interface evening-post moonlight-letters forest-journal bounty-terminal rainy-night-stop ink-exchange grand-line-charts land-of-ooo --gallery docs/pop-culture-preview.png --columns 5
+python tools/package_collection.py
+```
+
+Use `--theme ID` to rebuild one pack. `pop_culture_assets.py` prepares complete
+material fields and ten different component styles. The build preserves the
+recorded music; use the existing pinned music rebuild command to reproduce it.
+Native previews require Gloam 1.3.0 host objects. ZIPs retain notices and exclude
+screenshots and source masters. `dist/gloam-pop-culture-themes.zip` contains the
+ten complete runtime packs; the gallery also prepares individual downloads.

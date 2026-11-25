@@ -8,6 +8,29 @@ for previews and individual ZIP downloads. The [catalog](catalog.json) also feed
 Each pack has screenshots, installation instructions and its own credits.
 Community submissions are welcome. Gloam themes use their own format.
 
+## Animation and adventure collection
+
+![Ten illustrated fan themes rendered in Gloam](docs/pop-culture-preview.png)
+
+| Theme | Inspired by |
+| --- | --- |
+| [Midnight Calling](themes/midnight-calling) | Persona 5 |
+| [Nerv Interface](themes/nerv-interface) | Evangelion |
+| [Evening Post](themes/evening-post) | Animal Crossing |
+| [Moonlight Letters](themes/moonlight-letters) | Sailor Moon |
+| [Forest Journal](themes/forest-journal) | Zelda |
+| [Bounty Terminal](themes/bounty-terminal) | Cowboy Bebop |
+| [Rainy Night Stop](themes/rainy-night-stop) | Totoro's rainy bus stop |
+| [Ink Exchange](themes/ink-exchange) | Splatoon |
+| [Grand Line Charts](themes/grand-line-charts) | One Piece |
+| [Land of Ooo](themes/land-of-ooo) | Adventure Time |
+
+Each has its own illustrated icons, control materials, font pairing, screen
+artwork, licensed music, UI sounds and startup intro. These are unofficial fan
+interpretations with newly made artwork, not extracted franchise assets.
+Use **Gloam 1.3.0 or later**. Individual previews, downloads and credits appear
+in [Community themes](https://nextcode4u.github.io/gloam-shell-theme-directory/).
+
 ## Desktop and device collection
 
 ![Seven desktop and device themes rendered in Gloam](docs/inspired-preview.png)
@@ -28,7 +51,7 @@ operating-system/franchise artwork or audio is included. Luna, Desktop 98, Class
 for their separate header/footer colors. Portal Terminal and Synthwave support
 **Gloam 1.1.0 or later**.
 Names and marks remain with their respective owners.
-Use [Gloam 1.2.0](https://github.com/nextcode4u/gloam-shell-ndx/releases/tag/v1.2.0)
+Use [the latest Gloam](https://github.com/nextcode4u/gloam-shell-ndx/releases/latest)
 to match the previews, including selection-text and numbered-tab fixes.
 
 Each theme page includes renderer previews, installation instructions and credits.
@@ -50,7 +73,7 @@ See [BUUF credits](themes/buuf/CREDITS.md).
 
 ## Install
 
-**Use [Gloam 1.2.0 or later](https://github.com/nextcode4u/gloam-shell-ndx/releases/latest)
+**Use [Gloam 1.3.0 or later](https://github.com/nextcode4u/gloam-shell-ndx/releases/latest)
 for the complete collection.** Individual minimum versions are listed in
 [catalog.json](catalog.json). These format-2 revisions do not load in Gloam 1.0.0;
 the [original 1.0-compatible collection](https://github.com/nextcode4u/gloam-shell-theme-directory/tree/74fd2dd/themes) remains in history.

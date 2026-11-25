@@ -15,6 +15,13 @@ Font source pins and full notices remain separate: `config/theme-fonts.json`,
 `fonts/DEJAVU-LICENSE.txt` and each runtime pack's `fonts/LICENSE.txt` describe them.
 The authoritative Gloam converters prepare bounded runtime sprites and fonts.
 
+`art/pop-culture/` holds the ten fan-theme panorama masters and independent
+four-by-four icon atlases. Each panorama is split into coordinated top and bottom
+compositions by `tools/build_pop_culture.py`; runtime art is 256×192 per screen.
+Reviewed hashes are in `config/pop-culture-art.json`. These are new unofficial
+illustrations. Project-held CC0 rights do not cover underlying franchise rights;
+see each pack's credits. Prompts and discarded artwork remain outside the tree.
+
 ## BUUF exception
 
 `buuf/icons/` contains unchanged BUUF originals by mattahan, from the pinned

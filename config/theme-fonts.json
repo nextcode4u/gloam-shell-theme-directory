@@ -460,6 +460,179 @@
         "height": 16,
         "edge_shift": 2
       }
+    },
+    "midnight-calling": {
+      "body": {
+        "family": "sourcesans3",
+        "weight": 500,
+        "size": 11,
+        "baseline": 10,
+        "height": 12,
+        "edge_shift": 2
+      },
+      "heading": {
+        "family": "archivoblack",
+        "size": 14,
+        "baseline": 14,
+        "height": 16,
+        "edge_shift": 2
+      }
+    },
+    "nerv-interface": {
+      "body": {
+        "family": "ibmplexsanscondensed",
+        "size": 11,
+        "baseline": 10,
+        "height": 12,
+        "edge_shift": 2
+      },
+      "heading": {
+        "family": "barlowsemicondensed",
+        "size": 14,
+        "baseline": 14,
+        "height": 16,
+        "edge_shift": 2
+      }
+    },
+    "evening-post": {
+      "body": {
+        "family": "nunito",
+        "weight": 500,
+        "size": 11,
+        "baseline": 10,
+        "height": 12,
+        "edge_shift": 2
+      },
+      "heading": {
+        "family": "kalam",
+        "size": 14,
+        "baseline": 14,
+        "height": 16,
+        "edge_shift": 2
+      }
+    },
+    "moonlight-letters": {
+      "body": {
+        "family": "quicksand",
+        "weight": 500,
+        "size": 11,
+        "baseline": 10,
+        "height": 12,
+        "edge_shift": 2
+      },
+      "heading": {
+        "family": "cormorantgaramond",
+        "weight": 650,
+        "size": 14,
+        "baseline": 14,
+        "height": 16,
+        "edge_shift": 2
+      }
+    },
+    "forest-journal": {
+      "body": {
+        "family": "atkinsonhyperlegible",
+        "size": 11,
+        "baseline": 10,
+        "height": 12,
+        "edge_shift": 2
+      },
+      "heading": {
+        "family": "cinzel",
+        "weight": 500,
+        "size": 12,
+        "baseline": 12,
+        "height": 16,
+        "edge_shift": 2
+      }
+    },
+    "bounty-terminal": {
+      "body": {
+        "family": "barlowsemicondensed",
+        "size": 11,
+        "baseline": 10,
+        "height": 12,
+        "edge_shift": 2
+      },
+      "heading": {
+        "family": "spacegrotesk",
+        "weight": 650,
+        "size": 14,
+        "baseline": 14,
+        "height": 16,
+        "edge_shift": 2
+      }
+    },
+    "rainy-night-stop": {
+      "body": {
+        "family": "publicsans",
+        "weight": 500,
+        "size": 11,
+        "baseline": 10,
+        "height": 12,
+        "edge_shift": 2
+      },
+      "heading": {
+        "family": "delius",
+        "size": 14,
+        "baseline": 14,
+        "height": 16,
+        "edge_shift": 2
+      }
+    },
+    "ink-exchange": {
+      "body": {
+        "family": "outfit",
+        "size": 11,
+        "baseline": 10,
+        "height": 12,
+        "edge_shift": 2,
+        "weight": 650
+      },
+      "heading": {
+        "family": "fredoka",
+        "weight": 650,
+        "size": 14,
+        "baseline": 14,
+        "height": 16,
+        "edge_shift": 2
+      }
+    },
+    "grand-line-charts": {
+      "body": {
+        "family": "sourcesans3",
+        "weight": 500,
+        "size": 11,
+        "baseline": 10,
+        "height": 12,
+        "edge_shift": 2
+      },
+      "heading": {
+        "family": "ebgaramond",
+        "weight": 500,
+        "size": 13,
+        "baseline": 12,
+        "height": 16,
+        "edge_shift": 2
+      }
+    },
+    "land-of-ooo": {
+      "body": {
+        "family": "nunito",
+        "weight": 500,
+        "size": 11,
+        "baseline": 10,
+        "height": 12,
+        "edge_shift": 2
+      },
+      "heading": {
+        "family": "fredoka",
+        "weight": 650,
+        "size": 14,
+        "baseline": 14,
+        "height": 16,
+        "edge_shift": 2
+      }
     }
   }
 }

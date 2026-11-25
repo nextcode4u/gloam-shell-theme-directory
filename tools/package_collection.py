@@ -7,8 +7,9 @@ import hashlib
 import zipfile
 from build_collection import ROOT, SPECS, PROFILES
 from inspired_assets import SPECS as INSPIRED_SPECS
+from pop_culture_assets import SPECS as POP_SPECS
 
-ALL_THEMES = tuple(PROFILES) + tuple(INSPIRED_SPECS)
+ALL_THEMES = tuple(PROFILES) + tuple(INSPIRED_SPECS) + tuple(POP_SPECS)
 INSPIRED_COLLECTION = tuple(INSPIRED_SPECS)
 
 ART_COLLECTION = tuple(SPECS)
@@ -50,17 +51,19 @@ def main():
     package(out / "gloam-art-collection.zip", ART_COLLECTION)
     package(out / "gloam-starter-themes.zip", STARTER_COLLECTION)
     package(out / "gloam-desktop-device-themes.zip", INSPIRED_COLLECTION)
+    package(out / "gloam-pop-culture-themes.zip", tuple(POP_SPECS))
     names = [f"{id}.zip" for id in ALL_THEMES] + [
         "gloam-art-collection.zip",
         "gloam-starter-themes.zip",
         "gloam-desktop-device-themes.zip",
+        "gloam-pop-culture-themes.zip",
     ]
     (out / "SHA256SUMS").write_text(
         "".join(
             f"{hashlib.sha256((out/n).read_bytes()).hexdigest()}  {n}\n" for n in names
         )
     )
-    print(f"Packaged {len(ALL_THEMES)} themes and three collections in dist/")
+    print(f"Packaged {len(ALL_THEMES)} themes and four collections in dist/")
 
 
 if __name__ == "__main__":

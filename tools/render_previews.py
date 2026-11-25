@@ -10,10 +10,13 @@ import os
 from PIL import Image, ImageDraw, ImageFont
 from build_collection import ROOT, SPECS, PROFILES
 from inspired_assets import SPECS as INSPIRED_SPECS
+from pop_culture_assets import SPECS as POP_SPECS
+
+EXTRA_SPECS = INSPIRED_SPECS | POP_SPECS
 
 
-def collection_gallery(items):
-    columns = min(4, len(items))
+def collection_gallery(items, columns=4):
+    columns = min(columns, len(items))
     image = Image.new(
         "RGB", (256 * columns, 428 * ((len(items) + columns - 1) // columns)), "#12171d"
     )
@@ -22,7 +25,7 @@ def collection_gallery(items):
         x, y = index % columns * 256, index // columns * 428
         draw.text(
             (x + 10, y + 8),
-            INSPIRED_SPECS.get(theme, {}).get("name", theme.title()),
+            EXTRA_SPECS.get(theme, {}).get("name", theme.title()),
             fill="white",
         )
         image.paste(preview, (x, y + 28))
@@ -33,11 +36,12 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--gloam", type=Path, required=True)
     parser.add_argument(
-        "--only", nargs="+", choices=tuple(PROFILES) + tuple(INSPIRED_SPECS)
+        "--only", nargs="+", choices=tuple(PROFILES) + tuple(EXTRA_SPECS)
     )
     parser.add_argument(
         "--gallery", type=Path, help="Optional combined preview destination"
     )
+    parser.add_argument("--columns", type=int, choices=range(1, 7), default=4)
     args = parser.parse_args()
     build = ROOT / "build"
     sd = build / "preview-sd"
@@ -86,8 +90,9 @@ def main():
     draw = ImageDraw.Draw(gallery)
     starters = Image.new("RGB", (256 * 3, 428), "#12171d")
     starter_draw = ImageDraw.Draw(starters)
-    chosen = args.only or (tuple(PROFILES) + tuple(INSPIRED_SPECS))
+    chosen = args.only or (tuple(PROFILES) + tuple(EXTRA_SPECS))
     inspired = []
+    captured = []
     selected_gallery = Image.new(
         "RGB", (256 * min(4, len(chosen)), 428 * ((len(chosen) + 3) // 4)), "#12171d"
     )
@@ -104,18 +109,20 @@ def main():
         for screen, y in [("top", 0), ("bottom", 204)]:
             combined.paste(Image.open(renders / f"{id}-{screen}.ppm"), (0, y))
         combined.save(ROOT / "themes" / id / "preview.png", optimize=True)
+        captured.append((id, combined))
         Image.open(renders / f"{id}-settings.ppm").save(
             ROOT / "themes" / id / "settings-preview.png", optimize=True
         )
         x, y = i % 4 * 256, i // 4 * 428
         selected_draw.text(
             (x + 10, y + 8),
-            INSPIRED_SPECS.get(id, {}).get("name", id.title()),
+            EXTRA_SPECS.get(id, {}).get("name", id.title()),
             fill="white",
         )
         selected_gallery.paste(combined, (x, y + 28))
-        if id in INSPIRED_SPECS:
-            inspired.append((id, combined))
+        if id in EXTRA_SPECS:
+            if id in INSPIRED_SPECS:
+                inspired.append((id, combined))
             home = Image.new("RGB", (256, 396), "#12171d")
             home.paste(Image.open(renders / f"{id}-home-top.ppm"), (0, 0))
             home.paste(Image.open(renders / f"{id}-home-bottom.ppm"), (0, 204))
@@ -130,7 +137,7 @@ def main():
     if args.gallery:
         target = ROOT / args.gallery
         target.parent.mkdir(parents=True, exist_ok=True)
-        selected_gallery.save(target, optimize=True)
+        collection_gallery(captured, args.columns).save(target, optimize=True)
     elif args.only:
         selected_gallery.save(build / "selected-theme-preview.png", optimize=True)
     if not args.only:

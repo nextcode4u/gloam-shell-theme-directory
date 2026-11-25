@@ -25,6 +25,20 @@ license. Include redistribution permission, attribution and license notices for
 every external asset. Do not assume that an image or song being downloadable gives
 permission to redistribute it.
 
+## Animation and adventure fan themes
+
+Midnight Calling, Nerv Interface, Evening Post, Moonlight Letters, Forest
+Journal, Bounty Terminal, Rainy Night Stop, Ink Exchange, Grand Line Charts and
+Land of Ooo contain newly made agent-assisted illustrations and original authored
+controls. CC0-1.0 covers project-held rights in those assets and original UI cues
+only. It does not grant rights in underlying franchise characters, names or
+marks, which remain with their respective owners. These unofficial packs imply
+no affiliation or endorsement and contain no extracted franchise artwork/audio.
+
+Fonts retain SIL OFL 1.1; the ten independent Kevin MacLeod recordings retain
+CC-BY-4.0. Each pack carries its font license, music license, attribution and
+credits. The full source/hash manifests remain in `config/`.
+
 The Aerial, Koi, Vesper, Tidal and Morrow collection includes agent-assisted wallpaper
 illustrations, code-authored geometry and original synthesized UI cues. Project-held
 rights in those assets are dedicated under CC0-1.0; their fonts retain the full original notices beside each pack. Updated packs
