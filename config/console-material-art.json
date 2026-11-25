@@ -70,6 +70,16 @@
       "sha256": "13ee5b9685e9a3880726938a3f9efa9b83ebc035e48d8dde323cc852b2d80fbf",
       "origin": "Original agent-assisted illustration for this collection",
       "rights": "CC0-1.0 project-held rights only; underlying hardware and trademark rights remain with their owners"
+    },
+    "source/art/console-materials/y2k-bubble-panorama.png": {
+      "sha256": "9885053b0c222932da07f82ef20a7cc328ae796e224a1d3d9dbb2a4d0567f4aa",
+      "origin": "Original agent-assisted illustration for this collection",
+      "rights": "CC0-1.0 project-held rights only; underlying hardware and trademark rights remain with their owners"
+    },
+    "source/art/console-materials/y2k-bubble-icons.png": {
+      "sha256": "3e6aa95507c3fc8de8248afa115374bb26f04fda7d63ab9b25477d9b562eb74a",
+      "origin": "Original agent-assisted illustration for this collection",
+      "rights": "CC0-1.0 project-held rights only; underlying hardware and trademark rights remain with their owners"
     }
   }
 }

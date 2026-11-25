@@ -238,6 +238,39 @@
       "music_start": 42,
       "fan_theme": true,
       "reference": "https://www.playstation.com/en-us/playstation-history/2000-ps2-psp/"
+    },
+    "y2k-bubble": {
+      "name": "Y2K Bubble",
+      "header": "Bubble",
+      "inspiration": "original candy-plastic design",
+      "description": "Inflated multicolor gel objects, pearlescent highlights and glossy candy-plastic selection capsules.",
+      "colors": [
+        "#f5e9f0",
+        "#fff6fa",
+        "#a98aa2",
+        "#49344d",
+        "#72506e",
+        "#b33374",
+        "#fff9ed"
+      ],
+      "layout": "poster",
+      "view": "grid",
+      "size": "large",
+      "tabs": "icons",
+      "body": "outfit",
+      "heading": "fredoka",
+      "material": "bubble",
+      "secondary": [
+        "#168e9e",
+        "#d8a52f"
+      ],
+      "splash": [
+        "fade",
+        "fade-zoom"
+      ],
+      "music": "Carefree",
+      "music_start": 38,
+      "fan_theme": false
     }
   }
 }

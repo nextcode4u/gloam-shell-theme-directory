@@ -533,6 +533,22 @@
       "start_seconds": 42,
       "crossfade_seconds": 1.5,
       "wav_sha256": "912fb98ea5db9c57c940fd5027d44b36c4f2d81b75af2f1589dad8065d4943cf"
+    },
+    "y2k-bubble": {
+      "title": "Carefree",
+      "artist": "Kevin MacLeod",
+      "isrc": "USUAN1400037",
+      "bpm": "96",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400037",
+      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Carefree.mp3",
+      "source_sha256": "8433b770a630d9b1594fd484442c677907ece899a4d149954cd2e74fd733e311",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "instruments": "Ukulele, Guitar, Marimba, Glockenspiel, Percussion",
+      "seconds": 30,
+      "start_seconds": 38,
+      "crossfade_seconds": 1.5,
+      "wav_sha256": "3c0a9142e0d880ae6a24043959b80652f1b1bc720081e039cf24a094b543ae02"
     }
   }
 }
