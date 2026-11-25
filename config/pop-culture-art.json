@@ -155,6 +155,16 @@
       "sha256": "211a3ac19f00112d7f76d19310aa1763939cead0225869a201c28a3049b40349",
       "origin": "Original editable named-object fan-art overlay; raster export used by the native packer",
       "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
+    },
+    "source/art/pop-culture/bounty-terminal-lore.svg": {
+      "sha256": "0dd0d0dc2ea6bb79a9da5eaf17113a3182bd0dc4ac50f4cb8babc83b55fa1128",
+      "origin": "Original editable named-object fan-art overlay; raster export used by the native packer",
+      "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
+    },
+    "source/art/pop-culture/bounty-terminal-lore.png": {
+      "sha256": "c28187763f5ba8b0dc1145144bd9e9ca6b626e4e9828c194771144daa620e1ae",
+      "origin": "Original editable named-object fan-art overlay; raster export used by the native packer",
+      "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
     }
   }
 }

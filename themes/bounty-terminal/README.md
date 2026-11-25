@@ -6,6 +6,14 @@ Navy jazz-print compositions, mustard tickets, rust-orange frames, teal inserts 
 
 [Home](home-preview.png) · [Settings](settings-preview.png)
 
+## Icon key
+
+- **Games:** Swordfish II.
+- **Applications:** Ed's goggles.
+- **Audio:** Jazz record.
+- **Settings and System:** Ein.
+- **Home:** Ein.
+
 ## Install
 
 Use **Gloam 1.3.0 or later**. Copy this complete folder to

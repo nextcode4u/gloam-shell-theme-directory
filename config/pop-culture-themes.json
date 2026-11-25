@@ -245,7 +245,20 @@
         "slide-right"
       ],
       "header": "Bounty Terminal",
-      "radius": 0
+      "radius": 0,
+      "lore_scope": "Original 1998 Cowboy Bebop anime interpretation, not the live-action redesign. Spike keeps his blue suit/yellow shirt; Swordfish II is red, Ed has red goggles, and Ein is a tan-and-white corgi. The jazz/dossier collage is decorative, not a literal cockpit or episode frame.",
+      "lore_references": [
+        "https://www.cowboy-bebop.net/",
+        "https://en.wikipedia.org/wiki/Spike_Spiegel"
+      ],
+      "lore_icons": true,
+      "icon_guide": {
+        "Games": "Swordfish II",
+        "Applications": "Ed's goggles",
+        "Audio": "Jazz record",
+        "Settings and System": "Ein",
+        "Home": "Ein"
+      }
     },
     "rainy-night-stop": {
       "alias": "ghibli",
