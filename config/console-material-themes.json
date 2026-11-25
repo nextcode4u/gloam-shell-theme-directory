@@ -136,6 +136,40 @@
       "music_start": 38,
       "fan_theme": true,
       "reference": "https://wiibrew.org/wiki/Homebrew_Channel"
+    },
+    "dreamcast-spiral": {
+      "name": "Dreamcast Spiral",
+      "header": "Dreamcast",
+      "inspiration": "Japanese and North American Dreamcast hardware",
+      "description": "Warm white enamel, orange trim, blue-sky artwork and VMU-inspired storage icons.",
+      "colors": [
+        "#f3f2e9",
+        "#fffdf3",
+        "#9aaeb2",
+        "#303f4d",
+        "#546573",
+        "#b34517",
+        "#fff8ea"
+      ],
+      "layout": "portrait",
+      "view": "classic",
+      "size": "medium",
+      "tabs": "numbered",
+      "body": "sourcesans3",
+      "heading": "outfit",
+      "material": "spiral",
+      "secondary": [
+        "#63abc8",
+        "#cf6b27"
+      ],
+      "splash": [
+        "reveal",
+        "slide-right"
+      ],
+      "music": "Wallpaper",
+      "music_start": 35,
+      "fan_theme": true,
+      "reference": "https://www.sega.jp/history/hard/dreamcast/"
     }
   }
 }

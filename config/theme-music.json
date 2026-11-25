@@ -485,6 +485,22 @@
       "start_seconds": 38,
       "crossfade_seconds": 1.5,
       "wav_sha256": "eefcf537bb5dd39c7c7f28fac96fb4e784f9dc5900de0499cb0685481587f960"
+    },
+    "dreamcast-spiral": {
+      "title": "Wallpaper",
+      "artist": "Kevin MacLeod",
+      "isrc": "USUAN1100843",
+      "bpm": 92,
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100843",
+      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Wallpaper.mp3",
+      "source_sha256": "9fa810e5193c88f1b360537366f210f16c2588106d5292f0659e9957fa274f96",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "instruments": "Synths, Drum Kit, Guitar",
+      "seconds": 30,
+      "start_seconds": 35,
+      "crossfade_seconds": 1.5,
+      "wav_sha256": "5306cce6ef06d832de5b90eecae3d0426c3de026783e13fb2f04f2aea8090b6e"
     }
   }
 }

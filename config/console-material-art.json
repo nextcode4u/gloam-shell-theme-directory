@@ -40,6 +40,16 @@
       "sha256": "31064d6fe0f9c6e865ef71a538405e27be2bae55d7e1408437cef7f269623fa1",
       "origin": "Original agent-assisted illustration for this collection",
       "rights": "CC0-1.0 project-held rights only; underlying hardware and trademark rights remain with their owners"
+    },
+    "source/art/console-materials/dreamcast-spiral-panorama.png": {
+      "sha256": "477a8e8f90fa8862cd0e6d5ca780c084c105467b6e95215a8bdb730e7960e33b",
+      "origin": "Original agent-assisted illustration for this collection",
+      "rights": "CC0-1.0 project-held rights only; underlying hardware and trademark rights remain with their owners"
+    },
+    "source/art/console-materials/dreamcast-spiral-icons.png": {
+      "sha256": "d8b262a24ade57cf50745b98bd9d701b20eb97b12dc041f42c3b06ac7057c6ea",
+      "origin": "Original agent-assisted illustration for this collection",
+      "rights": "CC0-1.0 project-held rights only; underlying hardware and trademark rights remain with their owners"
     }
   }
 }
