@@ -1,10 +1,18 @@
 # Forest Journal
 
-Teal forest shadows, moss-green leather, cream field notes, brass fittings and scarlet bookmarks.
+Ocarina of Time's Great Deku Tree, Navi and forest inventory, with cream field notes, teal shadows and brass details.
 
 ![Two-screen renderer preview](preview.png)
 
 [Home](home-preview.png) · [Settings](settings-preview.png)
+
+## Icon key
+
+- **Games:** Deku Shield.
+- **Applications:** Navi.
+- **Audio:** Ocarina of Time.
+- **Settings and System:** Triforce.
+- **Home:** Kokiri Emerald.
 
 ## Install
 

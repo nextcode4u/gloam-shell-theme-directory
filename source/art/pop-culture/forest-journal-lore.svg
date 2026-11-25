@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512">
+<title>forest-journal: named-object icon overlay</title>
+<desc>Original fan-art glyphs. Project-held rights are CC0; underlying franchise rights remain reserved. Transparent cells retain the base atlas artwork.</desc>
+<g stroke="#62583f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<g id="cell-1" transform="translate(128 0)"><title>Deku Shield</title><path d="M26 19Q64 8 101 19L99 77Q86 105 64 119Q42 105 28 77Z" fill="#9b7048"/>
+<path d="M36 26Q33 61 40 85M91 26Q94 63 86 88" fill="none" stroke="#6a523c" stroke-width="2"/>
+<path d="M64 37Q85 31 84 53Q81 75 58 69Q38 63 48 46Q56 34 67 44Q76 52 65 57Q54 59 59 50" fill="none" stroke="#ad5144" stroke-width="8"/>
+<path d="M56 72L69 93L76 87" fill="none" stroke="#ad5144" stroke-width="7"/></g>
+<g id="cell-2" transform="translate(256 0)"><title>Navi</title><path d="M53 60Q7 5 18 52Q19 70 48 72Q16 105 42 111Q61 106 62 81M75 60Q121 5 110 52Q110 71 80 72Q113 105 86 111Q67 105 66 81" fill="#b6d9d5" stroke="#5f99ad" stroke-width="2"/>
+<circle cx="64" cy="69" r="19" fill="#e3f4e1" stroke="#79bbce" stroke-width="3"/></g>
+<g id="cell-3" transform="translate(384 0)"><title>Ocarina of Time</title><path d="M20 69Q19 40 56 32Q70 26 80 38L101 18L112 29L92 53Q112 72 91 91Q59 118 28 94Q16 83 20 69Z" fill="#508cb5"/>
+<path d="M37 56Q49 42 64 41" fill="none" stroke="#87bad0" stroke-width="4"/>
+<g fill="#253b51"><circle cx="44" cy="68" r="4"/><circle cx="59" cy="61" r="4"/><circle cx="74" cy="61" r="4"/><circle cx="48" cy="84" r="4"/><circle cx="65" cy="78" r="4"/></g>
+<path d="M87 37L92 42L85 44Z" fill="#dfbf66" stroke-width="1"/></g>
+<g id="cell-12" transform="translate(0 384)"><title>Triforce</title><path d="M64 13L39 56H89Z M39 56L14 100H64Z M89 56L64 100H114Z" fill="#d6b75e" stroke="#816a3f" stroke-width="2"/>
+<path d="M64 23L45 55M39 66L20 99M89 66L70 99" fill="none" stroke="#f1d88a" stroke-width="2"/></g>
+<g id="cell-15" transform="translate(384 384)"><title>Kokiri Emerald</title><path d="M64 11Q27 40 47 69L64 61L81 69Q101 40 64 11Z" fill="#c0a45b"/>
+<path d="M27 105Q68 115 69 78L53 67L39 62Q9 68 27 105Z M101 105Q61 115 59 78L76 67L90 62Q119 68 101 105Z" fill="#c0a45b"/>
+<path d="M64 22L50 45L64 61L78 45Z M26 81L31 99L52 95L57 76L41 71Z M102 81L97 99L76 95L71 76L87 71Z" fill="#4f9366"/>
+<path d="M64 27L64 55M33 80L49 89M95 80L79 89" stroke="#9dc688" stroke-width="2"/></g>
+</g></svg>

@@ -176,7 +176,7 @@
       "alias": "zelda",
       "name": "Forest Journal",
       "inspiration": "The Legend of Zelda",
-      "description": "Teal forest shadows, moss-green leather, cream field notes, brass fittings and scarlet bookmarks.",
+      "description": "Ocarina of Time's Great Deku Tree, Navi and forest inventory, with cream field notes, teal shadows and brass details.",
       "colors": [
         "#f1e5c7",
         "#faf0d7",
@@ -203,7 +203,19 @@
       "radius": 3,
       "heading_size": 12,
       "heading_baseline": 12,
-      "heading_weight": 500
+      "heading_weight": 500,
+      "lore_scope": "Ocarina of Time forest-and-inventory study with the Great Deku Tree, Navi, Deku Shield, Ocarina of Time, Triforce and Kokiri Emerald. The interface groups objects from the game rather than depicting inventory at one story moment.",
+      "lore_references": [
+        "https://m1.nintendo.net/docvc/NUS/USA/CZLE/CZLE_E.pdf"
+      ],
+      "lore_icons": true,
+      "icon_guide": {
+        "Games": "Deku Shield",
+        "Applications": "Navi",
+        "Audio": "Ocarina of Time",
+        "Settings and System": "Triforce",
+        "Home": "Kokiri Emerald"
+      }
     },
     "bounty-terminal": {
       "alias": "bebop",

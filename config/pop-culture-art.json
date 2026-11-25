@@ -42,8 +42,8 @@
       "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
     },
     "source/art/pop-culture/forest-journal-panorama.png": {
-      "sha256": "174425c41cef86e7913277f55fc3bf184fa830abe0ab88bed4cfb2838b0677e4",
-      "origin": "Original agent-assisted illustration for this collection",
+      "sha256": "c4764281e7176b1733ecb81fe4759132074b0a06ece40b1b7fbd9feed5da965d",
+      "origin": "Original reference-guided fan illustration; references retained outside the public tree",
       "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
     },
     "source/art/pop-culture/forest-journal-icons.png": {
@@ -143,6 +143,16 @@
     },
     "source/art/pop-culture/moonlight-letters-lore.png": {
       "sha256": "5a8071ec1e4d3c2e7b2948cef32c9f9eb8bb97c45f32604996ccdb9f6ed55c94",
+      "origin": "Original editable named-object fan-art overlay; raster export used by the native packer",
+      "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
+    },
+    "source/art/pop-culture/forest-journal-lore.svg": {
+      "sha256": "f2d05c3a0b01f7da70116fdbb29acbecbf967e581196696ac395e793af1e7dcb",
+      "origin": "Original editable named-object fan-art overlay; raster export used by the native packer",
+      "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
+    },
+    "source/art/pop-culture/forest-journal-lore.png": {
+      "sha256": "211a3ac19f00112d7f76d19310aa1763939cead0225869a201c28a3049b40349",
       "origin": "Original editable named-object fan-art overlay; raster export used by the native packer",
       "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
     }
