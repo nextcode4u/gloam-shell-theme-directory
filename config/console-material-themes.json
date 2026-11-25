@@ -271,6 +271,39 @@
       "music": "Carefree",
       "music_start": 38,
       "fan_theme": false
+    },
+    "deep-sea-observatory": {
+      "name": "Deep Sea Observatory",
+      "header": "Deep Sea",
+      "inspiration": "original underwater observatory design",
+      "description": "A deep-ocean viewing window, copper instruments, coral controls and seafoam glass with warm amber selections.",
+      "colors": [
+        "#081e2e",
+        "#102f43",
+        "#719daa",
+        "#eff5e7",
+        "#b9ced1",
+        "#e9b16b",
+        "#2b2630"
+      ],
+      "layout": "scene",
+      "view": "extended",
+      "size": "medium",
+      "tabs": "labels",
+      "body": "ibmplexsanscondensed",
+      "heading": "atkinsonhyperlegible",
+      "material": "observatory",
+      "secondary": [
+        "#64cbbb",
+        "#db7972"
+      ],
+      "splash": [
+        "fade",
+        "reveal"
+      ],
+      "music": "Enchanted Valley",
+      "music_start": 42,
+      "fan_theme": false
     }
   }
 }

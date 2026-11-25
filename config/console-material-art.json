@@ -80,6 +80,16 @@
       "sha256": "3e6aa95507c3fc8de8248afa115374bb26f04fda7d63ab9b25477d9b562eb74a",
       "origin": "Original agent-assisted illustration for this collection",
       "rights": "CC0-1.0 project-held rights only; underlying hardware and trademark rights remain with their owners"
+    },
+    "source/art/console-materials/deep-sea-observatory-panorama.png": {
+      "sha256": "5a74024f8a393490c37cbf4c8d2382d8157133c4e6b56eb6ff96ac06b350fd27",
+      "origin": "Original agent-assisted illustration for this collection",
+      "rights": "CC0-1.0 project-held rights only; underlying hardware and trademark rights remain with their owners"
+    },
+    "source/art/console-materials/deep-sea-observatory-icons.png": {
+      "sha256": "b9114b41df9424a783716e39ac76212264312b699244886f317a6913b428a294",
+      "origin": "Original agent-assisted illustration for this collection",
+      "rights": "CC0-1.0 project-held rights only; underlying hardware and trademark rights remain with their owners"
     }
   }
 }

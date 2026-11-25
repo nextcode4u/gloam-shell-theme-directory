@@ -549,6 +549,22 @@
       "start_seconds": 38,
       "crossfade_seconds": 1.5,
       "wav_sha256": "3c0a9142e0d880ae6a24043959b80652f1b1bc720081e039cf24a094b543ae02"
+    },
+    "deep-sea-observatory": {
+      "title": "Enchanted Valley",
+      "artist": "Kevin MacLeod",
+      "isrc": "USUAN1200093",
+      "bpm": "117",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200093",
+      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Enchanted%20Valley.mp3",
+      "source_sha256": "a8db733238ff78fb6a38f1ec802d52efe4cfb7487d4c5a63e50479a8df81eaf9",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "instruments": "Celesta, Clarinet, Flute, Alto Flute, Bass Clarinet, Violins, Cellos",
+      "seconds": 30,
+      "start_seconds": 42,
+      "crossfade_seconds": 1.5,
+      "wav_sha256": "8e6ffcfa5464a48c051d78ed311881ac4256a21665c7395a69bd411945796af4"
     }
   }
 }
