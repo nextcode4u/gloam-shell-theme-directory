@@ -1,0 +1,310 @@
+{
+  "format": 1,
+  "themes": {
+    "midnight-calling": {
+      "alias": "persona",
+      "name": "Midnight Calling",
+      "inspiration": "Persona 5",
+      "description": "Printed calling cards, vermilion torn paper, cyan night-sky accents and angular black-and-cream controls.",
+      "colors": [
+        "#181b26",
+        "#252633",
+        "#d7b780",
+        "#fff2d7",
+        "#cfbdab",
+        "#f45645",
+        "#171922"
+      ],
+      "layout": "scene",
+      "view": "extended",
+      "size": "medium",
+      "tabs": "labels",
+      "body": "sourcesans3",
+      "heading": "archivoblack",
+      "material": "print",
+      "music": "Acid Trumpet",
+      "music_start": 18,
+      "splash": [
+        "reveal",
+        "slide-left"
+      ],
+      "header": "Midnight",
+      "radius": 0
+    },
+    "nerv-interface": {
+      "alias": "evangelion",
+      "name": "Nerv Interface",
+      "inspiration": "Neon Genesis Evangelion",
+      "description": "Ivory instrument panels, plum enamel, orange hazard details and restrained green indicators.",
+      "colors": [
+        "#eee9d8",
+        "#faf4e3",
+        "#4a3e56",
+        "#27242e",
+        "#62566a",
+        "#603b76",
+        "#fff6df"
+      ],
+      "layout": "dossier",
+      "view": "classic",
+      "size": "medium",
+      "tabs": "numbered",
+      "body": "ibmplexsanscondensed",
+      "heading": "barlowsemicondensed",
+      "material": "instrument",
+      "music": "Hitman",
+      "music_start": 24,
+      "splash": [
+        "reveal-down",
+        "reveal"
+      ],
+      "header": "Nerv Interface",
+      "radius": 2
+    },
+    "evening-post": {
+      "alias": "animal-crossing",
+      "name": "Evening Post",
+      "inspiration": "Animal Crossing",
+      "description": "Dusk village scenery, cream postal stationery, teal fabric, red wax seals and leaf-green highlights.",
+      "colors": [
+        "#f6edcf",
+        "#fff8e5",
+        "#8a7651",
+        "#343d34",
+        "#5b6457",
+        "#306d62",
+        "#fff8e5"
+      ],
+      "layout": "journal",
+      "view": "extended",
+      "size": "medium",
+      "tabs": "labels",
+      "body": "nunito",
+      "heading": "kalam",
+      "material": "post",
+      "music": "Carefree",
+      "music_start": 30,
+      "splash": [
+        "fade",
+        "slide-up"
+      ],
+      "header": "Evening Post",
+      "radius": 4
+    },
+    "moonlight-letters": {
+      "alias": "sailor-moon",
+      "name": "Moonlight Letters",
+      "inspiration": "Sailor Moon",
+      "description": "Indigo skies, blush stationery, pearl enamel, rose ribbons and delicate golden celestial details.",
+      "colors": [
+        "#191e3b",
+        "#29304b",
+        "#c7ac74",
+        "#fff1d6",
+        "#d1c7dc",
+        "#edbad4",
+        "#24263e"
+      ],
+      "layout": "portrait",
+      "view": "classic",
+      "size": "medium",
+      "tabs": "labels",
+      "body": "quicksand",
+      "heading": "cormorantgaramond",
+      "material": "celestial",
+      "music": "Moonlight Hall",
+      "music_start": 36,
+      "splash": [
+        "fade",
+        "zoom-out"
+      ],
+      "header": "Moonlight",
+      "radius": 6
+    },
+    "forest-journal": {
+      "alias": "zelda",
+      "name": "Forest Journal",
+      "inspiration": "The Legend of Zelda",
+      "description": "Teal forest shadows, moss-green leather, cream field notes, brass fittings and scarlet bookmarks.",
+      "colors": [
+        "#f1e5c7",
+        "#faf0d7",
+        "#8f7a4f",
+        "#283e36",
+        "#526756",
+        "#38665c",
+        "#fff2d8"
+      ],
+      "layout": "panorama",
+      "view": "shelf",
+      "size": "large",
+      "tabs": "numbered",
+      "body": "atkinsonhyperlegible",
+      "heading": "cinzel",
+      "material": "forest",
+      "music": "Enchanted Valley",
+      "music_start": 30,
+      "splash": [
+        "fade",
+        "slide-right"
+      ],
+      "header": "Forest Journal",
+      "radius": 3,
+      "heading_size": 12,
+      "heading_baseline": 12,
+      "heading_weight": 500
+    },
+    "bounty-terminal": {
+      "alias": "bebop",
+      "name": "Bounty Terminal",
+      "inspiration": "Cowboy Bebop",
+      "description": "Navy jazz-print compositions, mustard tickets, rust-orange frames, teal inserts and bounty dossiers.",
+      "colors": [
+        "#1c293d",
+        "#283951",
+        "#bd8c60",
+        "#fff0cf",
+        "#ccbdab",
+        "#e4b958",
+        "#202638"
+      ],
+      "layout": "scene",
+      "view": "extended",
+      "size": "medium",
+      "tabs": "labels",
+      "body": "barlowsemicondensed",
+      "heading": "spacegrotesk",
+      "material": "jazz",
+      "music": "I Knew a Guy",
+      "music_start": 18,
+      "splash": [
+        "reveal",
+        "slide-right"
+      ],
+      "header": "Bounty Terminal",
+      "radius": 0
+    },
+    "rainy-night-stop": {
+      "alias": "ghibli",
+      "name": "Rainy Night Stop",
+      "inspiration": "My Neighbor Totoro",
+      "description": "Rain-painted blue-green woods, warm amber signs, red umbrella details and translucent ticket panels.",
+      "colors": [
+        "#152e39",
+        "#234450",
+        "#89a29e",
+        "#fff0d1",
+        "#cadacb",
+        "#e5b55c",
+        "#213a43"
+      ],
+      "layout": "spotlight",
+      "view": "classic",
+      "size": "medium",
+      "tabs": "labels",
+      "body": "publicsans",
+      "heading": "delius",
+      "material": "rain",
+      "music": "Evening Fall (Harp)",
+      "music_start": 12,
+      "splash": [
+        "fade",
+        "fade-zoom"
+      ],
+      "header": "Rainy Night Stop",
+      "radius": 5
+    },
+    "ink-exchange": {
+      "alias": "splatoon",
+      "name": "Ink Exchange",
+      "inspiration": "Splatoon",
+      "description": "Navy sticker-covered surfaces, coral labels, turquoise vinyl, purple ink and lime selection details.",
+      "colors": [
+        "#20243d",
+        "#303551",
+        "#66758d",
+        "#fff3da",
+        "#c4cfdb",
+        "#bbed70",
+        "#232b3f"
+      ],
+      "layout": "gallery",
+      "view": "grid",
+      "size": "large",
+      "tabs": "icons",
+      "body": "outfit",
+      "heading": "fredoka",
+      "material": "ink",
+      "music": "Funkorama",
+      "music_start": 24,
+      "splash": [
+        "reveal",
+        "slide-up"
+      ],
+      "header": "Ink Exchange",
+      "radius": 6
+    },
+    "grand-line-charts": {
+      "alias": "one-piece",
+      "name": "Grand Line Charts",
+      "inspiration": "One Piece",
+      "description": "Ocean charts, turquoise timber, red canvas, cream wanted posters and engraved brass navigation.",
+      "colors": [
+        "#f3e4bd",
+        "#fff1cf",
+        "#a57a49",
+        "#3d3530",
+        "#695948",
+        "#216b70",
+        "#fff2d4"
+      ],
+      "layout": "journal",
+      "view": "index",
+      "size": "medium",
+      "tabs": "numbered",
+      "body": "sourcesans3",
+      "heading": "ebgaramond",
+      "material": "nautical",
+      "music": "Folk Round",
+      "music_start": 16,
+      "splash": [
+        "reveal-down",
+        "slide-left"
+      ],
+      "header": "Grand Line",
+      "radius": 2,
+      "heading_size": 13,
+      "heading_baseline": 12
+    },
+    "land-of-ooo": {
+      "alias": "adventure-time",
+      "name": "Land of Ooo",
+      "inspiration": "Adventure Time",
+      "description": "Flat candy-kingdom scenery, mint cards, coral tabs, yellow details and bold hand-inked controls.",
+      "colors": [
+        "#e0f0d2",
+        "#f4f8df",
+        "#3c5a64",
+        "#263c4e",
+        "#526a65",
+        "#b93759",
+        "#fff4da"
+      ],
+      "layout": "scene",
+      "view": "extended",
+      "size": "large",
+      "tabs": "labels",
+      "body": "nunito",
+      "heading": "fredoka",
+      "material": "cartoon",
+      "music": "Happy Boy Theme",
+      "music_start": 2,
+      "splash": [
+        "reveal",
+        "zoom-out"
+      ],
+      "header": "Land of Ooo",
+      "radius": 5
+    }
+  }
+}

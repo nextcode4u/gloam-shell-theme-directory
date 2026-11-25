@@ -1,0 +1,105 @@
+{
+  "format": 1,
+  "sources": {
+    "source/art/pop-culture/midnight-calling-panorama.png": {
+      "sha256": "ac74562edcf9017f9af03ac762c8b21fa94332e1e82352dd997f03ea96ec3f12",
+      "origin": "Original agent-assisted illustration for this collection",
+      "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
+    },
+    "source/art/pop-culture/midnight-calling-icons.png": {
+      "sha256": "634471c4dbbb4a87cb6d68977b773996ab4cad790d43a7b79b654e4ed5ccda3a",
+      "origin": "Original agent-assisted illustration for this collection",
+      "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
+    },
+    "source/art/pop-culture/nerv-interface-panorama.png": {
+      "sha256": "388993c2061d08d87867b6d9688b2fbb749d9e0be46a089e35e02cab3b7c744a",
+      "origin": "Original agent-assisted illustration for this collection",
+      "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
+    },
+    "source/art/pop-culture/nerv-interface-icons.png": {
+      "sha256": "18fbf846060e3e898afe71058ee4b7873847e486cfcb1805a65120d5712c713c",
+      "origin": "Original agent-assisted illustration for this collection",
+      "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
+    },
+    "source/art/pop-culture/evening-post-panorama.png": {
+      "sha256": "d8c5ffd09f297c5fa40c916869781d4a28fc3c8d5fb8a69a1ff8b75158fe68cf",
+      "origin": "Original agent-assisted illustration for this collection",
+      "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
+    },
+    "source/art/pop-culture/evening-post-icons.png": {
+      "sha256": "9436705cf6226a8d4c5f81084b358d655df17465363690b796f725d734104223",
+      "origin": "Original agent-assisted illustration for this collection",
+      "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
+    },
+    "source/art/pop-culture/moonlight-letters-panorama.png": {
+      "sha256": "d016a22e230edd557b3c479fd515cbdc690f5f60c190c4db2031be99e2830638",
+      "origin": "Original agent-assisted illustration for this collection",
+      "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
+    },
+    "source/art/pop-culture/moonlight-letters-icons.png": {
+      "sha256": "67113722729b96b3100886f77f4ff9dacf030f341ec1ff49b3a6176d08e3c26f",
+      "origin": "Original agent-assisted illustration for this collection",
+      "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
+    },
+    "source/art/pop-culture/forest-journal-panorama.png": {
+      "sha256": "174425c41cef86e7913277f55fc3bf184fa830abe0ab88bed4cfb2838b0677e4",
+      "origin": "Original agent-assisted illustration for this collection",
+      "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
+    },
+    "source/art/pop-culture/forest-journal-icons.png": {
+      "sha256": "837ea46da719c881fd499b8d2093440f7ea0d117ec1b502f0133b0faecd0db25",
+      "origin": "Original agent-assisted illustration for this collection",
+      "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
+    },
+    "source/art/pop-culture/bounty-terminal-panorama.png": {
+      "sha256": "878cb47b66d20e69dd8cf16f6b66329f8a3a97f7ad63e532e5da3fa5e49a4c36",
+      "origin": "Original agent-assisted illustration for this collection",
+      "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
+    },
+    "source/art/pop-culture/bounty-terminal-icons.png": {
+      "sha256": "474483b06996d481da45de683d1146da5f280306631c2ec6b03913155549c2c1",
+      "origin": "Original agent-assisted illustration for this collection",
+      "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
+    },
+    "source/art/pop-culture/rainy-night-stop-panorama.png": {
+      "sha256": "fc3becfd4aba366a16498096d8c7de26b2cc63030553fc0294d17e715a6c5de7",
+      "origin": "Original agent-assisted illustration for this collection",
+      "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
+    },
+    "source/art/pop-culture/rainy-night-stop-icons.png": {
+      "sha256": "0a014f46843977df4de977fb3e96b93aee1ff9c196242846ea86d1d64b5741a1",
+      "origin": "Original agent-assisted illustration for this collection",
+      "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
+    },
+    "source/art/pop-culture/ink-exchange-panorama.png": {
+      "sha256": "9be285cd332dff00bb1cc3ccce711e0b5b483aa36d74001a24b611dd4a38075d",
+      "origin": "Original agent-assisted illustration for this collection",
+      "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
+    },
+    "source/art/pop-culture/ink-exchange-icons.png": {
+      "sha256": "a62742bfabffc08853792e7e8c27dc35cbd6f7a43392f20495723a67a194faa6",
+      "origin": "Original agent-assisted illustration for this collection",
+      "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
+    },
+    "source/art/pop-culture/grand-line-charts-panorama.png": {
+      "sha256": "0f61b4f7b8157d7b39c203dff6fb02edd7a752bc12201007c94170340cac60f6",
+      "origin": "Original agent-assisted illustration for this collection",
+      "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
+    },
+    "source/art/pop-culture/grand-line-charts-icons.png": {
+      "sha256": "c47f544d2bb3815a000544ea7f1f3514a597ece5e546e8085d7c8aa4783e887a",
+      "origin": "Original agent-assisted illustration for this collection",
+      "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
+    },
+    "source/art/pop-culture/land-of-ooo-panorama.png": {
+      "sha256": "5921e7ae1adefdcc7d90f86e3915a4a0c42a5c45cc62932c7fa919648bf8df46",
+      "origin": "Original agent-assisted illustration for this collection",
+      "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
+    },
+    "source/art/pop-culture/land-of-ooo-icons.png": {
+      "sha256": "3d7a2b9d267851d42190fdd4d889caf6c89066b6695046f5d1a520361b3ce881",
+      "origin": "Original agent-assisted illustration for this collection",
+      "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
+    }
+  }
+}
