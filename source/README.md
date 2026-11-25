@@ -27,6 +27,11 @@ Land of Ooo keeps its flat, editable icon geometry in
 Its named objects include BMO, the Enchiridion and Lumpy Space Princess;
 the wallpaper is a separate reference-guided illustration of the Candy Kingdom.
 
+Named-object `*-lore.svg` overlays have matching PNG exports. They replace selected
+atlas cells; remaining cells retain functional interface symbols. The editable
+geometry is authored by `tools/lore_icon_art.py`. Runtime packs contain only the
+prepared native icons, not SVG sources.
+
 ## BUUF exception
 
 `buuf/icons/` contains unchanged BUUF originals by mattahan, from the pinned

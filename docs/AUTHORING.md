@@ -252,3 +252,9 @@ convert -background none source/art/pop-culture/land-of-ooo-icons.svg -strip PNG
 
 Review the native-size icons and update the SVG/PNG hashes in
 `config/pop-culture-art.json` before rebuilding the pack.
+
+Named-object overlays for the other fan packs are editable in
+`tools/lore_icon_art.py`. Run `python tools/lore_icon_art.py --theme ID` with
+ImageMagick installed to export the retained `*-lore.svg` and `*-lore.png`.
+Normal builds use the PNG; transparent atlas cells keep the base functional icon.
+Review against the pack's reference scope, then refresh both source hashes.
