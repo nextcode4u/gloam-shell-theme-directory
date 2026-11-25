@@ -258,3 +258,22 @@ Named-object overlays for the other fan packs are editable in
 ImageMagick installed to export the retained `*-lore.svg` and `*-lore.png`.
 Normal builds use the PNG; transparent atlas cells keep the base functional icon.
 Review against the pack's reference scope, then refresh both source hashes.
+
+## Console and sculpted-material collection
+
+Profiles are in `config/console-material-themes.json`; reviewed retained artwork
+is pinned in `config/console-material-art.json`. Controls, complete shade fields,
+UI cues and bounded header accents are authored in `console_material_assets.py`.
+The prepared collection uses existing Gloam 1.3.0 capabilities.
+
+```sh
+python tools/build_console_materials.py --gloam /path/to/gloam
+python tools/render_previews.py --gloam /path/to/gloam --only mega-drive channel-board saturn-orbit homebrew-water dreamcast-spiral cube-indigo midnight-wave y2k-bubble deep-sea-observatory stained-glass --gallery docs/console-material-preview.png --columns 5
+python tools/package_collection.py
+```
+
+Use `--theme ID` for one pack. The build verifies retained artwork and licensed
+music; it never substitutes placeholder music. Fonts can be fetched explicitly
+with `--download-fonts`. Rebuild music from its pinned sources using the music
+authoring command above. `dist/gloam-console-material-themes.zip` contains these
+ten runtime packs. Individual downloads are also prepared by the gallery builder.

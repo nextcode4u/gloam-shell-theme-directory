@@ -20,6 +20,7 @@ from package_collection import package, ART_COLLECTION, STARTER_COLLECTION
 from build_collection import PROFILES
 from inspired_assets import SPECS as INSPIRED_SPECS
 from pop_culture_assets import SPECS as POP_SPECS
+from console_material_assets import SPECS as CONSOLE_SPECS
 
 
 class ThemeCollectionTests(unittest.TestCase):
@@ -137,7 +138,7 @@ class ThemeCollectionTests(unittest.TestCase):
         catalog = json.loads((ROOT / "catalog.json").read_text())
         self.assertEqual(
             {entry["id"] for entry in catalog["themes"]},
-            set(PROFILES) | set(INSPIRED_SPECS) | set(POP_SPECS),
+            set(PROFILES) | set(INSPIRED_SPECS) | set(POP_SPECS) | set(CONSOLE_SPECS),
         )
         for entry in catalog["themes"]:
             with self.subTest(theme=entry["id"]):

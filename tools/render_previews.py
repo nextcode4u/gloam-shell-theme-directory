@@ -11,8 +11,9 @@ from PIL import Image, ImageDraw, ImageFont
 from build_collection import ROOT, SPECS, PROFILES
 from inspired_assets import SPECS as INSPIRED_SPECS
 from pop_culture_assets import SPECS as POP_SPECS
+from console_material_assets import SPECS as CONSOLE_SPECS
 
-EXTRA_SPECS = INSPIRED_SPECS | POP_SPECS
+EXTRA_SPECS = INSPIRED_SPECS | POP_SPECS | CONSOLE_SPECS
 
 
 def collection_gallery(items, columns=4):
@@ -67,9 +68,13 @@ def main():
         ],
         check=True,
     )
-    shutil.copytree(
-        ROOT / "themes", sd / "_nds/dsi-frontend/themes", dirs_exist_ok=True
-    )
+    chosen = args.only or (tuple(PROFILES) + tuple(EXTRA_SPECS))
+    for theme in chosen:
+        shutil.copytree(
+            ROOT / "themes" / theme,
+            sd / "_nds/dsi-frontend/themes" / theme,
+            dirs_exist_ok=True,
+        )
     roms = sd / "roms"
     roms.mkdir(exist_ok=True)
     media = sd / "media"
@@ -90,7 +95,6 @@ def main():
     draw = ImageDraw.Draw(gallery)
     starters = Image.new("RGB", (256 * 3, 428), "#12171d")
     starter_draw = ImageDraw.Draw(starters)
-    chosen = args.only or (tuple(PROFILES) + tuple(EXTRA_SPECS))
     inspired = []
     captured = []
     selected_gallery = Image.new(

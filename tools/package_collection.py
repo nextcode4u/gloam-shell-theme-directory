@@ -8,8 +8,11 @@ import zipfile
 from build_collection import ROOT, SPECS, PROFILES
 from inspired_assets import SPECS as INSPIRED_SPECS
 from pop_culture_assets import SPECS as POP_SPECS
+from console_material_assets import SPECS as CONSOLE_SPECS
 
-ALL_THEMES = tuple(PROFILES) + tuple(INSPIRED_SPECS) + tuple(POP_SPECS)
+ALL_THEMES = (
+    tuple(PROFILES) + tuple(INSPIRED_SPECS) + tuple(POP_SPECS) + tuple(CONSOLE_SPECS)
+)
 INSPIRED_COLLECTION = tuple(INSPIRED_SPECS)
 
 ART_COLLECTION = tuple(SPECS)
@@ -52,18 +55,20 @@ def main():
     package(out / "gloam-starter-themes.zip", STARTER_COLLECTION)
     package(out / "gloam-desktop-device-themes.zip", INSPIRED_COLLECTION)
     package(out / "gloam-pop-culture-themes.zip", tuple(POP_SPECS))
+    package(out / "gloam-console-material-themes.zip", tuple(CONSOLE_SPECS))
     names = [f"{id}.zip" for id in ALL_THEMES] + [
         "gloam-art-collection.zip",
         "gloam-starter-themes.zip",
         "gloam-desktop-device-themes.zip",
         "gloam-pop-culture-themes.zip",
+        "gloam-console-material-themes.zip",
     ]
     (out / "SHA256SUMS").write_text(
         "".join(
             f"{hashlib.sha256((out/n).read_bytes()).hexdigest()}  {n}\n" for n in names
         )
     )
-    print(f"Packaged {len(ALL_THEMES)} themes and four collections in dist/")
+    print(f"Packaged {len(ALL_THEMES)} themes and five collections in dist/")
 
 
 if __name__ == "__main__":

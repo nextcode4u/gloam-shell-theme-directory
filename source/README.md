@@ -42,3 +42,10 @@ Son Of Oxayotl as well. These icons are **not CC0**.
 `art/buuf.png` and `art/buuf-bottom.png` are new agent-assisted Gloam supporting
 illustrations, not mattahan artwork; they and the adapted BUUF skins are offered under
 CC-BY-NC-SA-2.5 in this pack. Font/audio/code licenses remain separate.
+
+`art/console-materials/` holds the console and sculpted-material collection's
+paired-screen panorama masters and transparent 4×4 icon atlases. Native assets
+are prepared by `tools/build_console_materials.py`; reviewed source hashes are
+in `config/console-material-art.json`. These are original agent-assisted
+illustrations. Project-held rights use CC0-1.0; referenced hardware/interface
+designs retain their underlying rights. No official system assets are extracted.

@@ -84,3 +84,14 @@ their respective owners. No extracted official wallpaper, icons, character
 sprites, television clips or franchise/system audio is included. The dedication
 covers project-held rights only. See each pack's CREDITS.md and original font
 and music license texts; artwork hashes are in config/inspired-art.json.
+
+## Console and sculpted-material collection
+
+Mega Drive, Channel Board, Saturn Orbit, Homebrew Water, Dreamcast Spiral,
+Cube Indigo and Midnight Wave are unofficial hardware/interface studies.
+Y2K Bubble, Deep Sea Observatory and Stained Glass are original material studies.
+All use newly made illustrations and authored controls, not extracted official
+wallpapers, icons or startup audio. Project-held artwork rights and UI cues use
+CC0-1.0; underlying hardware designs, names and marks retain their owners' rights.
+Font notices (SIL OFL 1.1) and recorded music notices (CC-BY-4.0) accompany every
+pack. See each pack's CREDITS.md and MUSIC.md.
