@@ -30,6 +30,16 @@
       "sha256": "85fa098a22f66659ed5811898b329310aa42623885c593281a460f01ebb8a36b",
       "origin": "Original agent-assisted illustration for this collection",
       "rights": "CC0-1.0 project-held rights only; underlying hardware and trademark rights remain with their owners"
+    },
+    "source/art/console-materials/homebrew-water-panorama.png": {
+      "sha256": "76c638e30c13e1f054ee214c7864d3cdb530bf8b284d96398e6765a26a00e25d",
+      "origin": "Original agent-assisted illustration for this collection",
+      "rights": "CC0-1.0 project-held rights only; underlying hardware and trademark rights remain with their owners"
+    },
+    "source/art/console-materials/homebrew-water-icons.png": {
+      "sha256": "31064d6fe0f9c6e865ef71a538405e27be2bae55d7e1408437cef7f269623fa1",
+      "origin": "Original agent-assisted illustration for this collection",
+      "rights": "CC0-1.0 project-held rights only; underlying hardware and trademark rights remain with their owners"
     }
   }
 }

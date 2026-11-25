@@ -685,6 +685,24 @@
         "height": 16,
         "edge_shift": 2
       }
+    },
+    "homebrew-water": {
+      "body": {
+        "family": "quicksand",
+        "weight": 500,
+        "size": 11,
+        "baseline": 10,
+        "height": 12,
+        "edge_shift": 2
+      },
+      "heading": {
+        "family": "nunito",
+        "weight": 800,
+        "size": 13,
+        "baseline": 12,
+        "height": 16,
+        "edge_shift": 2
+      }
     }
   }
 }

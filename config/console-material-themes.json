@@ -102,6 +102,40 @@
       "music_start": 30,
       "fan_theme": true,
       "reference": "https://www.sega.jp/history/hard/segasaturn/"
+    },
+    "homebrew-water": {
+      "name": "Homebrew Water",
+      "header": "Homebrew",
+      "inspiration": "Wii Homebrew Channel",
+      "description": "Cobalt water, translucent bubbles, white application symbols and clear rounded homebrew cards.",
+      "colors": [
+        "#063b69",
+        "#0d4b7b",
+        "#7fb4d2",
+        "#f8fbff",
+        "#cfecf9",
+        "#d7eff9",
+        "#123d62"
+      ],
+      "layout": "scene",
+      "view": "extended",
+      "size": "medium",
+      "tabs": "labels",
+      "body": "quicksand",
+      "heading": "nunito",
+      "material": "water",
+      "secondary": [
+        "#6aceeb",
+        "#efad69"
+      ],
+      "splash": [
+        "fade",
+        "fade-zoom"
+      ],
+      "music": "Jellyfish in Space",
+      "music_start": 38,
+      "fan_theme": true,
+      "reference": "https://wiibrew.org/wiki/Homebrew_Channel"
     }
   }
 }

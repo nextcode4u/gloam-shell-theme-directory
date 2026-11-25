@@ -469,6 +469,22 @@
       "start_seconds": 30,
       "crossfade_seconds": 1.5,
       "wav_sha256": "cc1015ee44f4d86fcb9e8fc50959674e653aa52973f07980b5763bea94ad7202"
+    },
+    "homebrew-water": {
+      "title": "Jellyfish in Space",
+      "artist": "Kevin MacLeod",
+      "isrc": "USUAN1500030",
+      "bpm": 100,
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500030",
+      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Jellyfish%20in%20Space.mp3",
+      "source_sha256": "869dc137f5918da77944728d99d84b2597aeaafa25be5b45a7fd941c3e4b911c",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "instruments": "Guitar, Ocarina, Electric Piano, Bass, Synths, Percussion",
+      "seconds": 30,
+      "start_seconds": 38,
+      "crossfade_seconds": 1.5,
+      "wav_sha256": "eefcf537bb5dd39c7c7f28fac96fb4e784f9dc5900de0499cb0685481587f960"
     }
   }
 }
