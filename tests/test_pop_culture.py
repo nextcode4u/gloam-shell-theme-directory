@@ -68,6 +68,12 @@ class PopCultureTests(unittest.TestCase):
             for theme, spec in SPECS.items()
             if spec.get("vector_icons")
         )
+        expected.update(
+            f"source/art/pop-culture/{theme}-lore.{suffix}"
+            for theme, spec in SPECS.items()
+            if spec.get("lore_icons")
+            for suffix in ("svg", "png")
+        )
         self.assertEqual(set(sources), expected)
         for name, item in sources.items():
             self.assertEqual(

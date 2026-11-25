@@ -64,6 +64,8 @@ def verify_art(theme):
     names = [f"{theme}-panorama.png", f"{theme}-icons.png"]
     if SPECS[theme].get("vector_icons"):
         names.append(f"{theme}-icons.svg")
+    if SPECS[theme].get("lore_icons"):
+        names.extend((f"{theme}-lore.svg", f"{theme}-lore.png"))
     for name in names:
         path = f"source/art/pop-culture/{name}"
         if (
@@ -89,6 +91,12 @@ def artwork(theme, folder):
             ).save(folder / "backgrounds" / f"{screen}.png", optimize=True)
     with Image.open(ROOT / "source/art/pop-culture" / f"{theme}-icons.png") as source:
         source = source.convert("RGBA")
+        overlay = None
+        if SPECS[theme].get("lore_icons"):
+            with Image.open(
+                ROOT / "source/art/pop-culture" / f"{theme}-lore.png"
+            ) as image:
+                overlay = image.convert("RGBA")
         for name, index in CELLS.items():
             x, y = index % 4, index // 4
             tile = source.crop(
@@ -99,6 +107,17 @@ def artwork(theme, folder):
                     round((y + 1) * source.height / 4),
                 )
             )
+            if overlay is not None:
+                replacement = overlay.crop(
+                    (
+                        round(x * overlay.width / 4),
+                        round(y * overlay.height / 4),
+                        round((x + 1) * overlay.width / 4),
+                        round((y + 1) * overlay.height / 4),
+                    )
+                )
+                if replacement.getchannel("A").getbbox():
+                    tile = replacement
             icon = native_icon(tile)
             if name == "missing":
                 from PIL import ImageDraw
@@ -207,6 +226,25 @@ def documentation(theme, folder, font_notes):
             "Architecture and linework were checked against a "
             f"[show reference]({s['art_reference']}). The reference image is not "
             "included in the pack.\n\n"
+        )
+    if s.get("lore_scope"):
+        art_reference += "## Reference scope\n\n" + s["lore_scope"] + "\n\n"
+        art_reference += (
+            "Named props and characters are identified in the icon key. Other "
+            "pictograms are original interface symbols, not claims about "
+            "equipment or menus within the story.\n\n"
+        )
+    if s.get("lore_icons"):
+        art_reference += (
+            f"Named-object drawings are editable in `source/art/pop-culture/{theme}-lore.svg`. "
+            "Its retained PNG overlays individual atlas cells during preparation. "
+            "No SVG renderer is used on the console.\n\n"
+        )
+    if s.get("lore_references"):
+        art_reference += (
+            "References checked:\n\n"
+            + "\n".join(f"- {url}" for url in s["lore_references"])
+            + "\n\n"
         )
     (folder / "README.md").write_text(
         f"""# {s['name']}

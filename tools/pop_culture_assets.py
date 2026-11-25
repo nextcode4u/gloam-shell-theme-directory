@@ -367,7 +367,7 @@ def ambient(theme, frame):
                 (16, 24),
                 (9, 21),
             ],
-            fill=rgba(c["accent"]),
+            fill=rgba("#f2ede3"),
         )
         d.line((11, 16, 14, 17), fill=rgba(c["ink"]), width=2)
         d.line((18, 17, 21, 16), fill=rgba(c["ink"]), width=2)
@@ -390,11 +390,12 @@ def ambient(theme, frame):
         d.line((23 - r, 24, 23 + r, 24), fill=rgba(b))
         d.line((23, 24 - r, 23, 24 + r), fill=rgba(b))
     elif style == "forest":
-        for dx in (-8, 8):
-            py = 16 + int(3 * math.sin(phase))
-            d.ellipse((16 + dx - 5, py - 2, 16 + dx + 5, py + 3), fill=rgba(a, 170))
-        d.ellipse((13, 11, 19, 19), fill=rgba(b))
-        d.point((16, 23 + frame % 3), fill=rgba(c["accent"]))
+        # Navi has a luminous body and four pale blue wings.
+        spread = int(2 * math.sin(phase))
+        for x in (5, 19):
+            d.ellipse((x, 5 + spread, x + 8, 16), fill=rgba("#a3d8fa", 200))
+            d.ellipse((x + 1, 17, x + 7, 24 - spread), fill=rgba("#b6dffc", 175))
+        d.ellipse((12, 11, 20, 20), fill=rgba("#f5fcff"))
     elif style == "jazz":
         for i in range(4):
             h = 5 + int((1 + math.sin(phase + i)) * 6)
@@ -409,24 +410,37 @@ def ambient(theme, frame):
             py = (frame * 3 + i * 8) % 23
             d.line((5 + i * 10, py, 4 + i * 10, py + 3), fill=rgba(b), width=1)
     elif style == "ink":
-        d.ellipse((7, 6, 26, 25), fill=rgba(b))
-        d.polygon([(10, 18), (5, 28), (16, 23), (25, 29), (22, 17)], fill=rgba(b))
-        d.ellipse((11, 12, 15, 18), fill=rgba(c["surface"]))
-        d.ellipse((18, 12, 22, 18), fill=rgba(c["surface"]))
+        d.polygon(
+            [
+                (16, 3),
+                (28, 18),
+                (23, 18),
+                (24, 27),
+                (18, 24),
+                (16, 28),
+                (13, 24),
+                (8, 27),
+                (9, 18),
+                (4, 18),
+            ],
+            fill=rgba(b),
+        )
+        d.rounded_rectangle((9, 12, 23, 21), 4, fill=rgba("#253044"))
+        for x in (11, 18):
+            d.ellipse((x, 14, x + 4, 19), fill=rgba("#fff9e8"))
         d.point((4 + frame * 3, 4), fill=rgba(a))
     elif style == "nautical":
-        d.ellipse((5, 5, 27, 27), outline=rgba(b), width=2)
-        t = phase * 0.18
+        # A Log Pose is a glass globe on a wrist strap, with one magnetic needle.
+        d.rounded_rectangle((11, 1, 21, 31), 2, fill=rgba("#976039"))
+        d.ellipse((4, 4, 28, 28), fill=rgba("#c3e5e3", 180), outline=rgba(b), width=2)
+        t = math.sin(phase) * 0.3
         d.line(
             (16, 16, 16 + int(8 * math.sin(t)), 16 - int(8 * math.cos(t))),
-            fill=rgba(a),
+            fill=rgba("#bb4644"),
             width=2,
         )
-        d.line(
-            (16, 16, 16 - int(6 * math.sin(t)), 16 + int(6 * math.cos(t))),
-            fill=rgba(c["text"]),
-            width=2,
-        )
+        d.ellipse((14, 14, 18, 18), fill=rgba("#f4d39a"))
+        d.arc((7, 7, 24, 24), 205, 265, fill=rgba("#fff8e8"), width=2)
     else:
         # BMO keeps the game's identity even in the reserved 16px header accent.
         ink = rgba("#273d43")
