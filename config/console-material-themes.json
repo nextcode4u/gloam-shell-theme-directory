@@ -304,6 +304,39 @@
       "music": "Enchanted Valley",
       "music_start": 42,
       "fan_theme": false
+    },
+    "stained-glass": {
+      "name": "Stained Glass",
+      "header": "Stained Glass",
+      "inspiration": "original jewel-glass design",
+      "description": "Ruby, emerald, amber and sapphire glass divided by substantial dark leading, with jewel-like frames and icons.",
+      "colors": [
+        "#121d2d",
+        "#202b3e",
+        "#b4a379",
+        "#f9f0d5",
+        "#d0c6b5",
+        "#e9c46d",
+        "#2d2631"
+      ],
+      "layout": "journal",
+      "view": "index",
+      "size": "medium",
+      "tabs": "numbered",
+      "body": "literata",
+      "heading": "cinzel",
+      "material": "glass",
+      "secondary": [
+        "#5cb6a3",
+        "#b95076"
+      ],
+      "splash": [
+        "reveal",
+        "fade"
+      ],
+      "music": "Moonlight Hall",
+      "music_start": 48,
+      "fan_theme": false
     }
   }
 }

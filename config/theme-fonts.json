@@ -789,6 +789,24 @@
         "height": 16,
         "edge_shift": 2
       }
+    },
+    "stained-glass": {
+      "body": {
+        "family": "literata",
+        "weight": 500,
+        "size": 10,
+        "baseline": 10,
+        "height": 12,
+        "edge_shift": 2
+      },
+      "heading": {
+        "family": "cinzel",
+        "weight": 500,
+        "size": 12,
+        "baseline": 12,
+        "height": 16,
+        "edge_shift": 2
+      }
     }
   }
 }

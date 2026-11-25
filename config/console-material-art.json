@@ -90,6 +90,16 @@
       "sha256": "b9114b41df9424a783716e39ac76212264312b699244886f317a6913b428a294",
       "origin": "Original agent-assisted illustration for this collection",
       "rights": "CC0-1.0 project-held rights only; underlying hardware and trademark rights remain with their owners"
+    },
+    "source/art/console-materials/stained-glass-panorama.png": {
+      "sha256": "0840b7eb78bf8757b159da54e489d3766e4f33b5f654bde9505906ecc451f399",
+      "origin": "Original agent-assisted illustration for this collection",
+      "rights": "CC0-1.0 project-held rights only; underlying hardware and trademark rights remain with their owners"
+    },
+    "source/art/console-materials/stained-glass-icons.png": {
+      "sha256": "4341cc7f117eb23c69eb75b475dd3b6eb817eb35b0a496b489c7128d00731a78",
+      "origin": "Original agent-assisted illustration for this collection",
+      "rights": "CC0-1.0 project-held rights only; underlying hardware and trademark rights remain with their owners"
     }
   }
 }

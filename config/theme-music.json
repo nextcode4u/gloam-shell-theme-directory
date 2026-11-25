@@ -565,6 +565,22 @@
       "start_seconds": 42,
       "crossfade_seconds": 1.5,
       "wav_sha256": "8e6ffcfa5464a48c051d78ed311881ac4256a21665c7395a69bd411945796af4"
+    },
+    "stained-glass": {
+      "title": "Moonlight Hall",
+      "artist": "Kevin MacLeod",
+      "isrc": "USUAN1200095",
+      "bpm": "136",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200095",
+      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Moonlight%20Hall.mp3",
+      "source_sha256": "5decdbc9ec96d4c075825bfb10c2d00dbc854f72721eeba7c1f9e3aa70369060",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "instruments": "Celesta, Tuba, Choir, Oboe, Bassoon, Violins, Violas, Cellos, Basses, Flute, Piccolo, Timpani, Percussion",
+      "seconds": 30,
+      "start_seconds": 48,
+      "crossfade_seconds": 1.5,
+      "wav_sha256": "8810ab560cacd46e740917ed3d99255ff4a6af6666040e38fd3dbd1908ba8e84"
     }
   }
 }
