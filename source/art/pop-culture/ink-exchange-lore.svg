@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512">
+<title>ink-exchange: named-object icon overlay</title>
+<desc>Original fan-art glyphs. Project-held rights are CC0; underlying franchise rights remain reserved. Transparent cells retain the base atlas artwork.</desc>
+<g stroke="#303c59" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<g id="cell-1" transform="translate(128 0)"><title>Inkling squid emblem</title><path d="M64 13Q25 39 15 70L38 66L31 105L48 91L53 116L65 94L77 116L82 91L100 105L92 66L115 70Q104 37 64 13Z" fill="#bf7acb"/>
+<path d="M39 51Q65 38 89 51L87 76Q64 88 41 76Z" fill="#242f49"/>
+<ellipse cx="52" cy="64" rx="8" ry="12" fill="#f3f0d4"/><ellipse cx="77" cy="64" rx="8" ry="12" fill="#f3f0d4"/>
+<ellipse cx="54" cy="65" rx="3" ry="6" fill="#242f49"/><ellipse cx="75" cy="65" rx="3" ry="6" fill="#242f49"/></g>
+<g id="cell-2" transform="translate(256 0)"><title>Splat Roller</title><path d="M35 52V73H67V110H80V63H47V52" fill="none" stroke="#697d89" stroke-width="8"/>
+<rect x="14" y="16" width="99" height="36" rx="8" fill="#64c4c2"/>
+<path d="M22 22H105M21 46H106" stroke="#a4e68c" stroke-width="4"/>
+<path d="M67 90H81V116H67Z" fill="#ed8d83"/></g>
+<g id="cell-9" transform="translate(128 256)"><title>Ink tank</title><path d="M36 25Q64 10 95 25V99Q66 121 36 100Z" fill="#bddbd2"/>
+<path d="M43 47H89V96Q65 110 43 96Z" fill="#a3d75e"/>
+<path d="M38 25Q65 40 94 25M35 97Q65 116 95 97" fill="none" stroke="#3a4560" stroke-width="5"/>
+<path d="M53 14H80V28H53Z" fill="#6e6ba5"/>
+<path d="M34 49Q11 33 15 66L20 102M95 51Q115 39 113 76L107 101" fill="none" stroke="#3a4560" stroke-width="5"/></g>
+<g id="cell-12" transform="translate(0 384)"><title>Jellyfish</title><path d="M25 73Q12 45 36 23Q63 8 88 23Q115 42 102 73Q88 93 65 87Q42 95 25 73Z" fill="#84c7d4"/>
+<path d="M55 87L51 106L37 111M75 87L80 105L94 110" fill="none" stroke="#84c7d4" stroke-width="9"/>
+<path d="M57 88Q51 66 66 62Q80 65 73 89" fill="#84c7d4"/>
+<ellipse cx="46" cy="52" rx="3" ry="6" fill="#333e56"/><ellipse cx="84" cy="52" rx="3" ry="6" fill="#333e56"/></g>
+<g id="cell-15" transform="translate(384 384)"><title>Squid emblem</title><path d="M64 13Q25 39 15 70L38 66L31 105L48 91L53 116L65 94L77 116L82 91L100 105L92 66L115 70Q104 37 64 13Z" fill="#bf7acb"/>
+<path d="M39 51Q65 38 89 51L87 76Q64 88 41 76Z" fill="#242f49"/>
+<ellipse cx="52" cy="64" rx="8" ry="12" fill="#f3f0d4"/><ellipse cx="77" cy="64" rx="8" ry="12" fill="#f3f0d4"/>
+<ellipse cx="54" cy="65" rx="3" ry="6" fill="#242f49"/><ellipse cx="75" cy="65" rx="3" ry="6" fill="#242f49"/></g>
+</g></svg>

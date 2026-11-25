@@ -175,6 +175,16 @@
       "sha256": "6af376faa7df2d1782626c317c06379ec9c61bcc695140bbb372b75445023b6e",
       "origin": "Original editable named-object fan-art overlay; raster export used by the native packer",
       "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
+    },
+    "source/art/pop-culture/ink-exchange-lore.svg": {
+      "sha256": "c7b68464bb80f40fffd044c9af9006b829987038fec734ba58bc600354b66177",
+      "origin": "Original editable named-object fan-art overlay; raster export used by the native packer",
+      "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
+    },
+    "source/art/pop-culture/ink-exchange-lore.png": {
+      "sha256": "bb59d94e724ed665d933e3b32951e5edbf9d066858f9515960c37b42b30a37f6",
+      "origin": "Original editable named-object fan-art overlay; raster export used by the native packer",
+      "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
     }
   }
 }

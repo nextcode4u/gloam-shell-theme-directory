@@ -6,6 +6,14 @@ Navy sticker-covered surfaces, coral labels, turquoise vinyl, purple ink and lim
 
 [Home](home-preview.png) · [Settings](settings-preview.png)
 
+## Icon key
+
+- **Games:** Inkling squid emblem.
+- **Applications:** Splat Roller.
+- **Configuration:** Ink tank.
+- **Settings and System:** Jellyfish.
+- **Home:** Squid emblem.
+
 ## Install
 
 Use **Gloam 1.3.0 or later**. Copy this complete folder to

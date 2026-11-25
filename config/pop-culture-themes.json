@@ -335,7 +335,20 @@
         "slide-up"
       ],
       "header": "Ink Exchange",
-      "radius": 6
+      "radius": 6,
+      "lore_scope": "Splatoon player-and-gear interpretation. The illustrated player is an original Inkling design, not a named idol or a claimed official gear set. The squid emblem, Splat Roller, ink tank and jellyfish are distinct from the decorative UI stickers.",
+      "lore_references": [
+        "https://www.nintendo.com/jp/character/splatoon/en/world/index.html",
+        "https://splatoonwiki.org/wiki/Splat_Roller"
+      ],
+      "lore_icons": true,
+      "icon_guide": {
+        "Games": "Inkling squid emblem",
+        "Applications": "Splat Roller",
+        "Configuration": "Ink tank",
+        "Settings and System": "Jellyfish",
+        "Home": "Squid emblem"
+      }
     },
     "grand-line-charts": {
       "alias": "one-piece",
