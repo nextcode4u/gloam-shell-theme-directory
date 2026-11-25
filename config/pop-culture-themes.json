@@ -435,7 +435,12 @@
       },
       "art_reference": "https://adventuretime.fandom.com/wiki/Candy_Kingdom",
       "vector_icons": true,
-      "icon_preview": "docs/land-of-ooo-icons.png"
+      "icon_preview": "docs/land-of-ooo-icons.png",
+      "lore_scope": "Adventure Time Candy Kingdom study. The Enchiridion is a decorated book, BMO a rectangular console, LSP a lumpy cloud and Jake a stretching shortcut. Archives use a plain treasure chest; the picture icon shows Ice King's castle.",
+      "lore_references": [
+        "https://adventuretime.fandom.com/wiki/Candy_Kingdom",
+        "https://adventuretime.fandom.com/wiki/Enchiridion"
+      ]
     }
   }
 }

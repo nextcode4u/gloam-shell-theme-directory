@@ -23,6 +23,17 @@ The icons are code-authored flat vector drawings in `source/art/pop-culture/land
 
 Architecture and linework were checked against a [show reference](https://adventuretime.fandom.com/wiki/Candy_Kingdom). The reference image is not included in the pack.
 
+## Reference scope
+
+Adventure Time Candy Kingdom study. The Enchiridion is a decorated book, BMO a rectangular console, LSP a lumpy cloud and Jake a stretching shortcut. Archives use a plain treasure chest; the picture icon shows Ice King's castle.
+
+Named props and characters are identified in the icon key. Other pictograms are original interface symbols, not claims about equipment or menus within the story.
+
+References checked:
+
+- https://adventuretime.fandom.com/wiki/Candy_Kingdom
+- https://adventuretime.fandom.com/wiki/Enchiridion
+
 ## Fonts
 
 - Body: Nunito, 11px; line height 12.
