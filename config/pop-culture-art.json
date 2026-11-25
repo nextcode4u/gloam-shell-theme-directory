@@ -82,8 +82,8 @@
       "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
     },
     "source/art/pop-culture/grand-line-charts-panorama.png": {
-      "sha256": "0f61b4f7b8157d7b39c203dff6fb02edd7a752bc12201007c94170340cac60f6",
-      "origin": "Original agent-assisted illustration for this collection",
+      "sha256": "9da7d6c0d8cdcdb84af034746101590dabfe10704987d1bc490fbab1b8273478",
+      "origin": "Original reference-guided fan illustration; references retained outside the public tree",
       "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
     },
     "source/art/pop-culture/grand-line-charts-icons.png": {
@@ -183,6 +183,16 @@
     },
     "source/art/pop-culture/ink-exchange-lore.png": {
       "sha256": "bb59d94e724ed665d933e3b32951e5edbf9d066858f9515960c37b42b30a37f6",
+      "origin": "Original editable named-object fan-art overlay; raster export used by the native packer",
+      "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
+    },
+    "source/art/pop-culture/grand-line-charts-lore.svg": {
+      "sha256": "d72f476c3eab27eb45c61f91996a19d20f429c3d99cdacd9b1b39e865e8019b2",
+      "origin": "Original editable named-object fan-art overlay; raster export used by the native packer",
+      "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
+    },
+    "source/art/pop-culture/grand-line-charts-lore.png": {
+      "sha256": "ac538a88ecdc4a6b563bb691fb216aecbe5aa9cf5f92da285bb9e93c2ffbcee3",
       "origin": "Original editable named-object fan-art overlay; raster export used by the native packer",
       "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
     }

@@ -5,8 +5,8 @@ An unofficial One Piece-inspired theme by nextcode4u / Gloam project
 
 ## Artwork and controls
 
-The wallpaper and icon masters are original agent-assisted illustrations made
-for this pack, retained under `source/art/pop-culture/` in the theme repository.
+The wallpaper and icon masters were made specifically for this pack with agent
+assistance, retained under `source/art/pop-culture/` in the theme repository.
 Their hashes are recorded in `config/pop-culture-art.json`.
 No screenshots, extracted game graphics, television frames or franchise audio
 are included. Franchise characters, names and other underlying rights remain
@@ -18,6 +18,19 @@ https://creativecommons.org/publicdomain/zero/1.0/
 material fields and bounded accent. `tools/build_pop_culture.py` prepares
 native-size screens and icons with Gloam's checked converters. Source code and
 configuration use GPL-3.0-or-later; see the repository LICENSE.
+
+## Reference scope
+
+Pre-timeskip One Piece / Going Merry-era study. Luffy has his left-eye stitches; Going Merry has white sails and a sheep figurehead. Navigation uses the single-needle Log Pose. The paper maps are decorative.
+
+Named props and characters are identified in the icon key. Other pictograms are original interface symbols, not claims about equipment or menus within the story.
+
+Named-object drawings are editable in `source/art/pop-culture/grand-line-charts-lore.svg`. Its retained PNG overlays individual atlas cells during preparation. No SVG renderer is used on the console.
+
+References checked:
+
+- https://one-piece.com/character/Going_Merry/index.html
+- https://onepiece.fandom.com/wiki/Log_Pose
 
 ## Fonts
 

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512">
+<title>grand-line-charts: named-object icon overlay</title>
+<desc>Original fan-art glyphs. Project-held rights are CC0; underlying franchise rights remain reserved. Transparent cells retain the base atlas artwork.</desc>
+<g stroke="#4c4b3d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<g id="cell-0" transform="translate(0 0)"><title>Luffy's straw hat</title><ellipse cx="64" cy="88" rx="53" ry="22" fill="#dbbb72"/>
+<path d="M29 78L36 37Q63 14 94 37L101 78Q64 99 29 78Z" fill="#dfc381"/>
+<path d="M32 61Q64 80 97 61L100 77Q64 96 29 78Z" fill="#b85345"/>
+<path d="M40 43Q65 27 88 43M18 89Q62 117 110 88" fill="none" stroke="#ad925a" stroke-width="2"/></g>
+<g id="cell-1" transform="translate(128 0)"><title>Straw Hat Jolly Roger</title><path d="M17 31L110 104M17 104L110 31" stroke="#efe6d0" stroke-width="12"/>
+<circle cx="64" cy="61" r="31" fill="#efe6d0"/>
+<path d="M45 74H84V99H45Z" fill="#efe6d0"/>
+<circle cx="51" cy="60" r="8" fill="#283d43"/><circle cx="78" cy="60" r="8" fill="#283d43"/>
+<path d="M62 71L58 78H69ZM48 88H81M56 78V98M66 78V98M75 78V98" fill="none" stroke="#283d43" stroke-width="1.5"/>
+<path d="M34 37Q65 20 96 37L90 18Q65 5 41 18Z" fill="#d9bc77"/>
+<path d="M35 31H95V42H35Z" fill="#b55646"/>
+<path d="M23 44Q65 54 106 44" stroke="#d9bc77" stroke-width="8"/></g>
+<g id="cell-9" transform="translate(128 256)"><title>Single-needle Log Pose</title><path d="M44 9H86V119H44Z" fill="#96744f"/>
+<circle cx="65" cy="65" r="40" fill="#c9a45c"/>
+<circle cx="65" cy="65" r="32" fill="#b6d9df"/>
+<path d="M42 47Q51 35 70 35" fill="none" stroke="#eef4de" stroke-width="4"/>
+<path d="M65 87V46L73 54M65 46L57 54" fill="none" stroke="#b5544b" stroke-width="3"/>
+<path d="M43 91Q65 102 88 91" fill="none" stroke="#7397aa" stroke-width="1.5"/></g>
+<g id="cell-12" transform="translate(0 384)"><title>Single-needle Log Pose</title><path d="M44 9H86V119H44Z" fill="#96744f"/>
+<circle cx="65" cy="65" r="40" fill="#c9a45c"/>
+<circle cx="65" cy="65" r="32" fill="#b6d9df"/>
+<path d="M42 47Q51 35 70 35" fill="none" stroke="#eef4de" stroke-width="4"/>
+<path d="M65 87V46L73 54M65 46L57 54" fill="none" stroke="#b5544b" stroke-width="3"/>
+<path d="M43 91Q65 102 88 91" fill="none" stroke="#7397aa" stroke-width="1.5"/></g>
+<g id="cell-15" transform="translate(384 384)"><title>Going Merry</title><path d="M15 86H114L96 116H39Z" fill="#a47c50"/>
+<path d="M63 13V94" stroke="#795e42" stroke-width="4"/>
+<path d="M29 25H82L87 72Q58 79 24 72Z" fill="#efe8d1"/>
+<path d="M91 34L111 77H91Z" fill="#efe8d1"/>
+<path d="M27 81H109" stroke="#795e42" stroke-width="2"/>
+<path d="M96 89L111 72" stroke="#a47c50" stroke-width="8"/>
+<ellipse cx="110" cy="68" rx="10" ry="12" fill="#e7dfc1"/>
+<path d="M104 60Q90 50 97 43Q107 40 104 52M115 60Q125 52 120 45" fill="none" stroke="#aa8b65" stroke-width="4"/>
+<circle cx="113" cy="66" r="2" fill="#354441"/>
+<circle cx="55" cy="51" r="11" fill="#e6dfc8"/>
+<path d="M44 41H67L63 35H48Z" fill="#d9bc77"/><path d="M43 43H68" stroke="#b55646" stroke-width="3"/>
+<circle cx="51" cy="50" r="2" fill="#6d6452"/><circle cx="60" cy="50" r="2" fill="#6d6452"/>
+<path d="M48 57H63M52 55V61M58 55V61" stroke="#6d6452" stroke-width="1"/></g>
+</g></svg>

@@ -354,7 +354,7 @@
       "alias": "one-piece",
       "name": "Grand Line Charts",
       "inspiration": "One Piece",
-      "description": "Ocean charts, turquoise timber, red canvas, cream wanted posters and engraved brass navigation.",
+      "description": "Pre-timeskip Luffy, white-sailed Going Merry, a single-needle Log Pose and straw-hat navigation over ocean charts.",
       "colors": [
         "#f3e4bd",
         "#fff1cf",
@@ -380,7 +380,20 @@
       "header": "Grand Line",
       "radius": 2,
       "heading_size": 13,
-      "heading_baseline": 12
+      "heading_baseline": 12,
+      "lore_scope": "Pre-timeskip One Piece / Going Merry-era study. Luffy has his left-eye stitches; Going Merry has white sails and a sheep figurehead. Navigation uses the single-needle Log Pose. The paper maps are decorative.",
+      "lore_references": [
+        "https://one-piece.com/character/Going_Merry/index.html",
+        "https://onepiece.fandom.com/wiki/Log_Pose"
+      ],
+      "lore_icons": true,
+      "icon_guide": {
+        "Folders": "Luffy's straw hat",
+        "Games": "Straw Hat Jolly Roger",
+        "Configuration": "Single-needle Log Pose",
+        "Settings and System": "Single-needle Log Pose",
+        "Home": "Going Merry"
+      }
     },
     "land-of-ooo": {
       "alias": "adventure-time",

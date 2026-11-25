@@ -1,10 +1,18 @@
 # Grand Line Charts
 
-Ocean charts, turquoise timber, red canvas, cream wanted posters and engraved brass navigation.
+Pre-timeskip Luffy, white-sailed Going Merry, a single-needle Log Pose and straw-hat navigation over ocean charts.
 
 ![Two-screen renderer preview](preview.png)
 
 [Home](home-preview.png) · [Settings](settings-preview.png)
+
+## Icon key
+
+- **Folders:** Luffy's straw hat.
+- **Games:** Straw Hat Jolly Roger.
+- **Configuration:** Single-needle Log Pose.
+- **Settings and System:** Single-needle Log Pose.
+- **Home:** Going Merry.
 
 ## Install
 
