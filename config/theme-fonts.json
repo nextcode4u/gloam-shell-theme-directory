@@ -737,6 +737,24 @@
         "height": 16,
         "edge_shift": 2
       }
+    },
+    "midnight-wave": {
+      "body": {
+        "family": "arimo",
+        "size": 11,
+        "baseline": 10,
+        "height": 12,
+        "edge_shift": 2,
+        "weight": 400
+      },
+      "heading": {
+        "family": "publicsans",
+        "weight": 500,
+        "size": 13,
+        "baseline": 14,
+        "height": 16,
+        "edge_shift": 2
+      }
     }
   }
 }

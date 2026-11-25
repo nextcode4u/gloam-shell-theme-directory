@@ -60,6 +60,16 @@
       "sha256": "870f4b59ff2ed7b21c84758728eafd414130de8ccc4c28fa45edcf44d64de8f1",
       "origin": "Original agent-assisted illustration for this collection",
       "rights": "CC0-1.0 project-held rights only; underlying hardware and trademark rights remain with their owners"
+    },
+    "source/art/console-materials/midnight-wave-panorama.png": {
+      "sha256": "83410377bcca83f1fd4129733a6de0be9fec34571d128763ab31d6810632c16b",
+      "origin": "Original agent-assisted illustration for this collection",
+      "rights": "CC0-1.0 project-held rights only; underlying hardware and trademark rights remain with their owners"
+    },
+    "source/art/console-materials/midnight-wave-icons.png": {
+      "sha256": "13ee5b9685e9a3880726938a3f9efa9b83ebc035e48d8dde323cc852b2d80fbf",
+      "origin": "Original agent-assisted illustration for this collection",
+      "rights": "CC0-1.0 project-held rights only; underlying hardware and trademark rights remain with their owners"
     }
   }
 }

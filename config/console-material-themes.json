@@ -204,6 +204,40 @@
       "music_start": 44,
       "fan_theme": true,
       "reference": "https://en-americas-support.nintendo.com/app/answers/detail/a_id/16961/"
+    },
+    "midnight-wave": {
+      "name": "Midnight Wave",
+      "header": "Midnight Wave",
+      "inspiration": "PSP-era portable media interfaces",
+      "description": "Black glass, ivory wave ribbons, luminous category symbols and restrained silver media controls.",
+      "colors": [
+        "#0c1018",
+        "#1e2430",
+        "#8b879c",
+        "#f6f4ef",
+        "#bbc7d1",
+        "#e6ddce",
+        "#28313d"
+      ],
+      "layout": "gallery",
+      "view": "classic",
+      "size": "small",
+      "tabs": "icons",
+      "body": "arimo",
+      "heading": "publicsans",
+      "material": "wave",
+      "secondary": [
+        "#62b8c8",
+        "#b5a3cd"
+      ],
+      "splash": [
+        "fade",
+        "slide-up"
+      ],
+      "music": "Dreams Become Real",
+      "music_start": 42,
+      "fan_theme": true,
+      "reference": "https://www.playstation.com/en-us/playstation-history/2000-ps2-psp/"
     }
   }
 }

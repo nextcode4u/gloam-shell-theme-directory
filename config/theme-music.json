@@ -517,6 +517,22 @@
       "start_seconds": 44,
       "crossfade_seconds": 1.5,
       "wav_sha256": "884ca79c9f74d34457dd031ba96a1a9e48112a9106e25f5b0b5d5f93530daaea"
+    },
+    "midnight-wave": {
+      "title": "Dreams Become Real",
+      "artist": "Kevin MacLeod",
+      "isrc": "USUAN1500027",
+      "bpm": 60,
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500027",
+      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Dreams%20Become%20Real.mp3",
+      "source_sha256": "a8ea5df5f969ed8d898af7fe07eb4712233f03e9d83f7ebcc88d1c851f3171b0",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "instruments": "Piano, Synths",
+      "seconds": 30,
+      "start_seconds": 42,
+      "crossfade_seconds": 1.5,
+      "wav_sha256": "912fb98ea5db9c57c940fd5027d44b36c4f2d81b75af2f1589dad8065d4943cf"
     }
   }
 }
