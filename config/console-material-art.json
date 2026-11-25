@@ -50,6 +50,16 @@
       "sha256": "d8b262a24ade57cf50745b98bd9d701b20eb97b12dc041f42c3b06ac7057c6ea",
       "origin": "Original agent-assisted illustration for this collection",
       "rights": "CC0-1.0 project-held rights only; underlying hardware and trademark rights remain with their owners"
+    },
+    "source/art/console-materials/cube-indigo-panorama.png": {
+      "sha256": "5093c612c7e3de99856c222fe46aab9d79e78c165a58e8c222a0cd63ab0b0bcf",
+      "origin": "Original agent-assisted illustration for this collection",
+      "rights": "CC0-1.0 project-held rights only; underlying hardware and trademark rights remain with their owners"
+    },
+    "source/art/console-materials/cube-indigo-icons.png": {
+      "sha256": "870f4b59ff2ed7b21c84758728eafd414130de8ccc4c28fa45edcf44d64de8f1",
+      "origin": "Original agent-assisted illustration for this collection",
+      "rights": "CC0-1.0 project-held rights only; underlying hardware and trademark rights remain with their owners"
     }
   }
 }

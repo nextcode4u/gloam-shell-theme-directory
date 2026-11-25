@@ -501,6 +501,22 @@
       "start_seconds": 35,
       "crossfade_seconds": 1.5,
       "wav_sha256": "5306cce6ef06d832de5b90eecae3d0426c3de026783e13fb2f04f2aea8090b6e"
+    },
+    "cube-indigo": {
+      "title": "Concentration",
+      "artist": "Kevin MacLeod",
+      "isrc": "USUAN1700022",
+      "bpm": null,
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700022",
+      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Concentration.mp3",
+      "source_sha256": "cf0bf5d2fb3dbaf6dd2e8db07fff3b31eee9d3d1d121f99f68c01209ef03e4b5",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "instruments": "Synths, Electric Piano",
+      "seconds": 30,
+      "start_seconds": 44,
+      "crossfade_seconds": 1.5,
+      "wav_sha256": "884ca79c9f74d34457dd031ba96a1a9e48112a9106e25f5b0b5d5f93530daaea"
     }
   }
 }

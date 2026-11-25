@@ -170,6 +170,40 @@
       "music_start": 35,
       "fan_theme": true,
       "reference": "https://www.sega.jp/history/hard/dreamcast/"
+    },
+    "cube-indigo": {
+      "name": "Cube Indigo",
+      "header": "Cube",
+      "inspiration": "Nintendo GameCube hardware and cube menus",
+      "description": "Sculpted indigo cubes, graphite panels, silver fittings and multicolored controller accents.",
+      "colors": [
+        "#171626",
+        "#2f2a48",
+        "#9485b9",
+        "#faf3dd",
+        "#d4cce8",
+        "#b9a5e6",
+        "#241b3b"
+      ],
+      "layout": "dossier",
+      "view": "grid",
+      "size": "large",
+      "tabs": "icons",
+      "body": "barlowsemicondensed",
+      "heading": "archivoblack",
+      "material": "cube",
+      "secondary": [
+        "#e5b846",
+        "#57b6aa"
+      ],
+      "splash": [
+        "reveal-down",
+        "zoom-out"
+      ],
+      "music": "Concentration",
+      "music_start": 44,
+      "fan_theme": true,
+      "reference": "https://en-americas-support.nintendo.com/app/answers/detail/a_id/16961/"
     }
   }
 }

@@ -721,6 +721,22 @@
         "edge_shift": 2,
         "weight": 650
       }
+    },
+    "cube-indigo": {
+      "body": {
+        "family": "barlowsemicondensed",
+        "size": 11,
+        "baseline": 10,
+        "height": 12,
+        "edge_shift": 2
+      },
+      "heading": {
+        "family": "archivoblack",
+        "size": 14,
+        "baseline": 14,
+        "height": 16,
+        "edge_shift": 2
+      }
     }
   }
 }
