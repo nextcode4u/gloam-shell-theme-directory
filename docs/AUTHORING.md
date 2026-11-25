@@ -41,7 +41,7 @@ original synthesized UI cues are generated separately. Music is converted offlin
 to bounded mono PCM16 WAV files under Gloam’s 1 MiB cap. Preserve each track’s
 credits and redistribution terms when rebuilding or replacing audio.
 
-Packaging writes nine individual ZIPs, illustrated/starter collection ZIPs and SHA256SUMS under `dist/`.
+Packaging writes individual theme ZIPs, collection ZIPs and SHA256SUMS under `dist/`.
 Paths are ready for extraction into an SD root. Each archive contains its theme
 credits, font license, GPL notice and licensing summary. Source masters, previews,
 build tools and testing fixtures are excluded from runtime packs.
