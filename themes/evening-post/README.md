@@ -1,10 +1,19 @@
 # Evening Post
 
-Dusk village scenery, cream postal stationery, teal fabric, red wax seals and leaf-green highlights.
+Wild World's clock-front Town Hall at dusk, postal stationery, furniture-leaf games, Bells bags and K.K.'s guitar.
 
 ![Two-screen renderer preview](preview.png)
 
 [Home](home-preview.png) · [Settings](settings-preview.png)
+
+## Icon key
+
+- **Folders:** Letter.
+- **Games:** Furniture leaf.
+- **Audio:** K.K.'s acoustic guitar.
+- **Archives:** Bells bag.
+- **Settings and System:** Town Hall clock.
+- **Home:** Wild World Town Hall.
 
 ## Install
 

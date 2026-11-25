@@ -89,7 +89,7 @@
       "alias": "animal-crossing",
       "name": "Evening Post",
       "inspiration": "Animal Crossing",
-      "description": "Dusk village scenery, cream postal stationery, teal fabric, red wax seals and leaf-green highlights.",
+      "description": "Wild World's clock-front Town Hall at dusk, postal stationery, furniture-leaf games, Bells bags and K.K.'s guitar.",
       "colors": [
         "#f6edcf",
         "#fff8e5",
@@ -113,7 +113,21 @@
         "slide-up"
       ],
       "header": "Evening Post",
-      "radius": 4
+      "radius": 4,
+      "lore_scope": "Animal Crossing: Wild World Town Hall and postal-stationery study. Postal services belong at Town Hall. The furniture leaf, Bells bag and K.K.'s acoustic guitar appear as separate object icons.",
+      "lore_references": [
+        "https://www.nintendo.com/eu/media/downloads/games_8/emanuals/nintendo_ds_21/Manual_NintendoDS_AnimalCrossingWildWorld_EN.pdf",
+        "https://nookipedia.com/wiki/Town_Hall"
+      ],
+      "lore_icons": true,
+      "icon_guide": {
+        "Folders": "Letter",
+        "Games": "Furniture leaf",
+        "Audio": "K.K.'s acoustic guitar",
+        "Archives": "Bells bag",
+        "Settings and System": "Town Hall clock",
+        "Home": "Wild World Town Hall"
+      }
     },
     "moonlight-letters": {
       "alias": "sailor-moon",

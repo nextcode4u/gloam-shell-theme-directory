@@ -22,8 +22,8 @@
       "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
     },
     "source/art/pop-culture/evening-post-panorama.png": {
-      "sha256": "d8c5ffd09f297c5fa40c916869781d4a28fc3c8d5fb8a69a1ff8b75158fe68cf",
-      "origin": "Original agent-assisted illustration for this collection",
+      "sha256": "c8e91a973ab7467b591613e63cceedef4f352bad54b84f3ded1a3e30b37fd036",
+      "origin": "Original reference-guided fan illustration; references retained outside the public tree",
       "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
     },
     "source/art/pop-culture/evening-post-icons.png": {
@@ -123,6 +123,16 @@
     },
     "source/art/pop-culture/nerv-interface-lore.png": {
       "sha256": "16049f601c951c2680d3fe232d1795a48de787bf8ec3422c74d871aa869e6fcc",
+      "origin": "Original editable named-object fan-art overlay; raster export used by the native packer",
+      "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
+    },
+    "source/art/pop-culture/evening-post-lore.svg": {
+      "sha256": "529b5d86825b1f4b458b337de633c945b34261c1ea2bc28b6e7b2b48fe4c2390",
+      "origin": "Original editable named-object fan-art overlay; raster export used by the native packer",
+      "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
+    },
+    "source/art/pop-culture/evening-post-lore.png": {
+      "sha256": "05f86b0283bf606ca57a456ad83991b964574f5f00e23d3f5429a94629be84e4",
       "origin": "Original editable named-object fan-art overlay; raster export used by the native packer",
       "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
     }

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512">
+<title>evening-post: named-object icon overlay</title>
+<desc>Original fan-art glyphs. Project-held rights are CC0; underlying franchise rights remain reserved. Transparent cells retain the base atlas artwork.</desc>
+<g stroke="#53644d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<g id="cell-0" transform="translate(0 0)"><title>Letter</title><path d="M13 30L110 23L116 99L19 108Z" fill="#f0e3bb"/>
+<path d="M13 30L65 67L110 23M19 108L51 71M116 99L80 65" fill="none" stroke="#7e8f6a" stroke-width="2"/>
+<circle cx="66" cy="67" r="12" fill="#b66b59"/><path d="M65 73Q52 63 68 58Q78 64 65 73Z" fill="#d3ad77" stroke-width="1.2"/></g>
+<g id="cell-1" transform="translate(128 0)"><title>Furniture leaf</title><path d="M104 19Q42 8 21 48Q12 66 25 88Q41 113 73 106Q102 97 105 66L87 64L96 46Z" fill="#6aa255"/>
+<path d="M31 112Q55 79 91 36M57 78L41 58M70 62L88 67" fill="none" stroke="#315f42" stroke-width="4"/></g>
+<g id="cell-3" transform="translate(384 0)"><title>K.K.'s acoustic guitar</title><path d="M57 15H74V63Q95 60 98 76Q112 99 90 113Q65 126 39 111Q18 95 36 76Q40 62 57 63Z" fill="#bb8e58"/>
+<path d="M61 13H70V83H61Z" fill="#6b5b42"/>
+<circle cx="65" cy="85" r="12" fill="#3e4a40"/>
+<path d="M52 105H78" stroke="#5b5040" stroke-width="5"/>
+<path d="M63 21V106M66 21V106M69 21V106" stroke="#e9d5ad" stroke-width="1"/>
+<path d="M57 20L49 20M57 29L49 29M74 20L81 20M74 29L81 29" stroke="#a3a79a" stroke-width="3"/></g>
+<g id="cell-10" transform="translate(256 256)"><title>Bells bag</title><path d="M43 18L53 30H78L88 17L67 24Z" fill="#bca26b"/>
+<path d="M51 31Q37 46 27 74Q17 107 64 117Q110 111 103 81Q94 49 79 31Z" fill="#ceb57a"/>
+<path d="M47 34H82" stroke="#7f7051" stroke-width="5"/>
+<path d="M66 52L72 68L89 69L77 81L82 98L66 88L50 98L54 81L42 70L59 68Z" fill="#8f6a47" stroke-width="1.5"/></g>
+<g id="cell-12" transform="translate(0 384)"><title>Town Hall clock</title><path d="M18 28L64 7L110 28V112H18Z" fill="#c9b188"/>
+<circle cx="64" cy="60" r="35" fill="#f1ecd4"/><path d="M64 35V60L79 69" fill="none" stroke="#4c6658" stroke-width="4"/>
+<path d="M64 30V35M64 86V91M34 60H39M89 60H94" stroke="#4c6658" stroke-width="2"/></g>
+<g id="cell-15" transform="translate(384 384)"><title>Wild World Town Hall</title><path d="M14 49H115V113H14Z" fill="#bd8b62"/>
+<path d="M8 49L24 28H103L120 49Z" fill="#696576"/>
+<path d="M46 30L65 16L86 30V50H46Z" fill="#c9bda4"/>
+<path d="M41 31L65 11L90 31" fill="none" stroke="#686574" stroke-width="6"/>
+<circle cx="65" cy="33" r="10" fill="#e8e5ce"/>
+<path d="M65 25V33L69 36" fill="none" stroke="#515f59" stroke-width="1.6"/>
+<path d="M23 58H43V99H23ZM86 58H107V99H86Z" fill="#4b4b55"/>
+<path d="M52 58H78V113H52Z" fill="#60585b"/>
+<path d="M11 114H117" stroke="#d5c8a6" stroke-width="5"/></g>
+</g></svg>
