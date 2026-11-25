@@ -175,6 +175,9 @@ int main(int argc, char **argv)
                 app.reduced_motion = false;
             }
         }
+    /* Bounds tests leave the last view/size active; show the pack's defaults. */
+    app_category(&app, CATEGORY_GAMES);
+    preview_defaults();
     app.advanced_settings = true;
     settings_open(&app);
     draw();

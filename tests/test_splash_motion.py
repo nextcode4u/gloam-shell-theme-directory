@@ -183,6 +183,7 @@ class MotionTests(unittest.TestCase):
             [
                 "cc",
                 "-std=c11",
+                "-D_DEFAULT_SOURCE",
                 "-g",
                 "-fsanitize=address,undefined",
                 "-ffunction-sections",
@@ -193,6 +194,7 @@ class MotionTests(unittest.TestCase):
                 "-I" + str(gloam / "third_party/lodepng"),
                 str(gloam / "arm9/source/splash.c"),
                 str(gloam / "arm9/source/image_decode.c"),
+                str(gloam / "arm9/source/image_input.c"),
                 str(ROOT / "tests/native_splash_preview.c"),
                 "-o",
                 str(executable),
