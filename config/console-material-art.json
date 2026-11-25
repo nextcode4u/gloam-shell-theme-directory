@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "sources": {
+    "source/art/console-materials/mega-drive-panorama.png": {
+      "sha256": "4acb171c719379769fc14a77d369056c41103e0e111da4b22105f3ea00251f59",
+      "origin": "Original agent-assisted illustration for this collection",
+      "rights": "CC0-1.0 project-held rights only; underlying hardware and trademark rights remain with their owners"
+    },
+    "source/art/console-materials/mega-drive-icons.png": {
+      "sha256": "0579f20a68c065e184983734a3aa8d9e76e9cbb018524010a6b77d562139a7b6",
+      "origin": "Original agent-assisted illustration for this collection",
+      "rights": "CC0-1.0 project-held rights only; underlying hardware and trademark rights remain with their owners"
+    }
+  }
+}

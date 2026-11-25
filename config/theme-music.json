@@ -421,6 +421,22 @@
       "start_seconds": 2,
       "crossfade_seconds": 1.5,
       "wav_sha256": "59d62fab51e55b98d2a2765aea663c9a8f1a719e8665e0f919e91746172eeffc"
+    },
+    "mega-drive": {
+      "title": "Space 1990",
+      "artist": "Kevin MacLeod",
+      "isrc": "USUAN1200108",
+      "bpm": 56,
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200108",
+      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Space%201990.mp3",
+      "source_sha256": "212392df6f4608f261f521e797283de29ef891dec4e2c77eb4ea145b437751e1",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "instruments": "Synths, Drum Kit, Bells",
+      "seconds": 30,
+      "start_seconds": 6,
+      "crossfade_seconds": 1.5,
+      "wav_sha256": "a3b12bc37b2988b5f5181b51d478c62aba4055965c039de6a52b312dcdb3ec26"
     }
   }
 }

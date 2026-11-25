@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "themes": {
+    "mega-drive": {
+      "name": "Mega Drive",
+      "header": "Mega Drive",
+      "inspiration": "Japanese Mega Drive Model 1",
+      "description": "Charcoal molded plastic, a circular silver cartridge surround, red trim and sculpted three-button hardware icons.",
+      "colors": [
+        "#121519",
+        "#24282f",
+        "#bbbbad",
+        "#f4f2e8",
+        "#c2cbd0",
+        "#f87880",
+        "#251b21"
+      ],
+      "layout": "gallery",
+      "view": "extended",
+      "size": "medium",
+      "tabs": "icons",
+      "body": "atkinsonhyperlegible",
+      "heading": "barlowsemicondensed",
+      "material": "hardware",
+      "secondary": [
+        "#307ca2",
+        "#bcae75"
+      ],
+      "splash": [
+        "reveal",
+        "slide-up"
+      ],
+      "music": "Space 1990",
+      "music_start": 6,
+      "fan_theme": true,
+      "reference": "https://www.sega.jp/history/hard/megadrive/"
+    }
+  }
+}
