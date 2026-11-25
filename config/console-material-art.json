@@ -20,6 +20,16 @@
       "sha256": "c076915327a211241a142147a5497e30e5c1db1dd719fc765c9d1037949a784b",
       "origin": "Original agent-assisted illustration for this collection",
       "rights": "CC0-1.0 project-held rights only; underlying hardware and trademark rights remain with their owners"
+    },
+    "source/art/console-materials/saturn-orbit-panorama.png": {
+      "sha256": "19775331cf119b9821d5ac080f96a5d27ee5b1d348028dd201d5b0c5c66e0634",
+      "origin": "Original agent-assisted illustration for this collection",
+      "rights": "CC0-1.0 project-held rights only; underlying hardware and trademark rights remain with their owners"
+    },
+    "source/art/console-materials/saturn-orbit-icons.png": {
+      "sha256": "85fa098a22f66659ed5811898b329310aa42623885c593281a460f01ebb8a36b",
+      "origin": "Original agent-assisted illustration for this collection",
+      "rights": "CC0-1.0 project-held rights only; underlying hardware and trademark rights remain with their owners"
     }
   }
 }

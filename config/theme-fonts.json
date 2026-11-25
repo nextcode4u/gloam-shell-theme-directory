@@ -667,6 +667,24 @@
         "height": 16,
         "edge_shift": 2
       }
+    },
+    "saturn-orbit": {
+      "body": {
+        "family": "publicsans",
+        "weight": 500,
+        "size": 11,
+        "baseline": 10,
+        "height": 12,
+        "edge_shift": 2
+      },
+      "heading": {
+        "family": "spacegrotesk",
+        "weight": 650,
+        "size": 14,
+        "baseline": 14,
+        "height": 16,
+        "edge_shift": 2
+      }
     }
   }
 }

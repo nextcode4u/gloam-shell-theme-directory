@@ -68,6 +68,40 @@
       "music_start": 5,
       "fan_theme": true,
       "reference": "https://csassets.nintendo.com/noaext/image/private/t_KA_PDF/WiiChEng?_a=DATAg1AAZAA0"
+    },
+    "saturn-orbit": {
+      "name": "Saturn Orbit",
+      "header": "Saturn",
+      "inspiration": "Japanese Sega Saturn Model 1",
+      "description": "Cool gray casing, cobalt controls, chartreuse details and an orbital backdrop paired with optical-disc icons.",
+      "colors": [
+        "#dce1e5",
+        "#edf0f1",
+        "#6c7e96",
+        "#22334b",
+        "#4b586a",
+        "#254c83",
+        "#f8fff8"
+      ],
+      "layout": "panorama",
+      "view": "shelf",
+      "size": "large",
+      "tabs": "labels",
+      "body": "publicsans",
+      "heading": "spacegrotesk",
+      "material": "orbital",
+      "secondary": [
+        "#5c78b5",
+        "#b3c65e"
+      ],
+      "splash": [
+        "fade",
+        "slide-left"
+      ],
+      "music": "Dream Culture",
+      "music_start": 30,
+      "fan_theme": true,
+      "reference": "https://www.sega.jp/history/hard/segasaturn/"
     }
   }
 }
