@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512">
+<title>rainy-night-stop: named-object icon overlay</title>
+<desc>Original fan-art glyphs. Project-held rights are CC0; underlying franchise rights remain reserved. Transparent cells retain the base atlas artwork.</desc>
+<g stroke="#445d61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<g id="cell-0" transform="translate(0 0)"><title>Leaf-wrapped seed parcel</title><path d="M18 44Q32 17 73 24L111 46L103 101Q63 122 26 100Z" fill="#719374"/>
+<path d="M18 44L63 76L111 46M26 100L63 76L103 101" fill="none" stroke="#405d59" stroke-width="2"/>
+<path d="M63 25V109M21 66L107 67" fill="none" stroke="#c9b48b" stroke-width="3"/>
+<path d="M63 65Q41 45 39 60Q43 75 63 65Q85 45 89 60Q84 75 63 65Z" fill="none" stroke="#c9b48b" stroke-width="2"/></g>
+<g id="cell-1" transform="translate(128 0)"><title>Totoro</title><path d="M34 40L30 9Q43 7 51 32M77 32Q86 8 97 9L94 41" fill="#899695"/>
+<path d="M33 35Q13 54 17 87Q20 115 64 119Q108 115 112 87Q116 54 94 35Q64 20 33 35Z" fill="#899695"/>
+<ellipse cx="64" cy="82" rx="34" ry="31" fill="#e4dbbc"/>
+<circle cx="45" cy="44" r="6" fill="#edf0d8"/><circle cx="84" cy="44" r="6" fill="#edf0d8"/>
+<circle cx="46" cy="45" r="2" fill="#2f4147"/><circle cx="83" cy="45" r="2" fill="#2f4147"/>
+<path d="M60 50L68 50L64 54Z" fill="#2f4147"/>
+<path d="M45 76L50 71L55 76M59 73L64 68L69 73M73 76L78 71L83 76M40 88L45 83L50 88M54 86L59 81L64 86M68 86L73 81L78 86M82 88L87 83L92 88" fill="none" stroke="#7f8b88" stroke-width="3"/>
+<path d="M34 50L10 47M34 55L9 57M94 50L118 47M94 55L119 57" stroke-width="1.5"/></g>
+<g id="cell-2" transform="translate(256 0)"><title>Acorns</title><path d="M25 49Q20 92 45 111Q73 92 68 49Z" fill="#b88b59"/>
+<ellipse cx="46" cy="49" rx="25" ry="15" fill="#78674a"/>
+<path d="M44 34Q40 20 49 15" fill="none" stroke="#78674a" stroke-width="5"/>
+<path d="M77 71Q68 98 86 115Q110 109 110 84Z" fill="#c89f68"/>
+<ellipse cx="94" cy="75" rx="22" ry="12" fill="#7d7050"/>
+<path d="M94 64L101 51" stroke="#7d7050" stroke-width="4"/></g>
+<g id="cell-3" transform="translate(384 0)"><title>Totoro's ocarina</title><path d="M16 69Q21 43 57 40L76 48L102 28L115 39L91 62Q108 86 82 101Q50 119 26 96Q12 85 16 69Z" fill="#8b8371"/>
+<path d="M30 64Q45 51 57 53" fill="none" stroke="#b4ad91" stroke-width="3"/>
+<circle cx="44" cy="76" r="4" fill="#445d61"/><circle cx="59" cy="69" r="4" fill="#445d61"/>
+<circle cx="73" cy="74" r="4" fill="#445d61"/><circle cx="55" cy="90" r="4" fill="#445d61"/></g>
+<g id="cell-4" transform="translate(0 128)"><title>Film symbol</title><path d="M14 22H114V108H14Z" fill="#526b76"/>
+<path d="M23 40H105V90H23Z" fill="#a9c4bd"/>
+<path d="M27 28H37M49 28H59M71 28H81M93 28H103M27 101H37M49 101H59M71 101H81M93 101H103" stroke="#dce1c9" stroke-width="5"/>
+<path d="M30 74L53 49L75 69L92 51L102 88H26Z" fill="#698e83"/></g>
+<g id="cell-8" transform="translate(0 256)"><title>Save disk</title><path d="M22 15H94L110 31V114H20V18Z" fill="#82989c"/>
+<path d="M37 16H87V58H37Z" fill="#e1e4cb"/><path d="M70 22H82V51H70Z" fill="#536c75"/>
+<path d="M33 75H96V112H33Z" fill="#c0d1c5"/><path d="M42 87H85M42 99H76" stroke="#687e79" stroke-width="2"/></g>
+<g id="cell-10" transform="translate(256 256)"><title>Acorns</title><path d="M25 49Q20 92 45 111Q73 92 68 49Z" fill="#b88b59"/>
+<ellipse cx="46" cy="49" rx="25" ry="15" fill="#78674a"/>
+<path d="M44 34Q40 20 49 15" fill="none" stroke="#78674a" stroke-width="5"/>
+<path d="M77 71Q68 98 86 115Q110 109 110 84Z" fill="#c89f68"/>
+<ellipse cx="94" cy="75" rx="22" ry="12" fill="#7d7050"/>
+<path d="M94 64L101 51" stroke="#7d7050" stroke-width="4"/></g>
+<g id="cell-12" transform="translate(0 384)"><title>Soot sprite</title><path d="M21 51L15 40L33 43L34 29L46 36L56 23L64 34L79 26L81 41L100 38L96 55L111 64L97 75L104 92L86 93L78 110L66 100L52 112L44 98L26 102L28 85L12 79L23 65Z" fill="#33474b"/>
+<ellipse cx="49" cy="63" rx="11" ry="13" fill="#e7ecd4"/><ellipse cx="77" cy="63" rx="11" ry="13" fill="#e7ecd4"/>
+<ellipse cx="51" cy="63" rx="3" ry="5" fill="#293c43"/><ellipse cx="75" cy="63" rx="3" ry="5" fill="#293c43"/></g>
+<g id="cell-14" transform="translate(256 384)"><title>Small Totoros</title><path d="M22 46L20 14L36 35L49 14L49 46Q69 87 43 113Q6 110 13 76Z" fill="#b3d3df"/>
+<ellipse cx="35" cy="85" rx="15" ry="21" fill="#e7ead8"/>
+<circle cx="29" cy="52" r="4" fill="#eef2de"/><circle cx="42" cy="52" r="4" fill="#eef2de"/>
+<circle cx="30" cy="52" r="1.5" fill="#314954"/><circle cx="41" cy="52" r="1.5" fill="#314954"/>
+<path d="M78 63L75 39L87 55L100 39L100 63Q118 101 96 116Q68 117 69 91Z" fill="#edf0dd"/>
+<circle cx="83" cy="71" r="2" fill="#314954"/><circle cx="96" cy="71" r="2" fill="#314954"/></g>
+<g id="cell-15" transform="translate(384 384)"><title>Catbus</title><path d="M15 56L15 23L32 39Q45 34 57 44L109 45Q119 60 111 93H36Q12 90 15 56Z" fill="#b2945f"/>
+<path d="M28 45L29 21L44 43" fill="#b2945f"/>
+<path d="M48 54H104V74H48Z" fill="#e1d59a"/>
+<path d="M61 54V74M76 54V74M91 54V74" stroke="#635d47" stroke-width="3"/>
+<path d="M25 91L20 110M41 91L36 113M57 91L52 113M73 91L68 113M89 91L84 113M105 89L100 110" stroke="#b2945f" stroke-width="7"/>
+<ellipse cx="23" cy="60" rx="6" ry="9" fill="#e6d579"/><ellipse cx="39" cy="60" rx="6" ry="9" fill="#e6d579"/>
+<path d="M18 76Q32 91 44 76L44 86Q29 99 18 86Z" fill="#f0e3bd" stroke-width="1.3"/>
+<path d="M26 84V91M34 84V92M14 50L8 48M15 65L6 66" stroke-width="1.2"/>
+<path d="M114 80Q127 79 119 61" fill="none" stroke="#b2945f" stroke-width="5"/></g>
+</g></svg>

@@ -264,7 +264,7 @@
       "alias": "ghibli",
       "name": "Rainy Night Stop",
       "inspiration": "My Neighbor Totoro",
-      "description": "Rain-painted blue-green woods, warm amber signs, red umbrella details and translucent ticket panels.",
+      "description": "Gray Totoro and the borrowed umbrella at a rainy stop, with seed parcels, soot sprites, acorns and Catbus icons.",
       "colors": [
         "#152e39",
         "#234450",
@@ -288,7 +288,24 @@
         "fade-zoom"
       ],
       "header": "Rainy Night Stop",
-      "radius": 5
+      "radius": 5,
+      "lore_scope": "My Neighbor Totoro rainy bus-stop study. Gray Totoro holds the borrowed umbrella with a small leaf on his head. Seed parcels, acorns, soot sprites, small Totoros and Catbus provide the named-object icons.",
+      "lore_references": [
+        "https://www.ghibli.jp/works/totoro/"
+      ],
+      "lore_icons": true,
+      "icon_guide": {
+        "Folders": "Leaf-wrapped seed parcel",
+        "Games": "Totoro",
+        "Applications": "Acorns",
+        "Audio": "Totoro's ocarina",
+        "Video": "Film symbol",
+        "Save": "Save disk",
+        "Archives": "Acorns",
+        "Settings and System": "Soot sprite",
+        "Chat": "Small Totoros",
+        "Home": "Catbus"
+      }
     },
     "ink-exchange": {
       "alias": "splatoon",

@@ -1,10 +1,23 @@
 # Rainy Night Stop
 
-Rain-painted blue-green woods, warm amber signs, red umbrella details and translucent ticket panels.
+Gray Totoro and the borrowed umbrella at a rainy stop, with seed parcels, soot sprites, acorns and Catbus icons.
 
 ![Two-screen renderer preview](preview.png)
 
 [Home](home-preview.png) · [Settings](settings-preview.png)
+
+## Icon key
+
+- **Folders:** Leaf-wrapped seed parcel.
+- **Games:** Totoro.
+- **Applications:** Acorns.
+- **Audio:** Totoro's ocarina.
+- **Video:** Film symbol.
+- **Save:** Save disk.
+- **Archives:** Acorns.
+- **Settings and System:** Soot sprite.
+- **Chat:** Small Totoros.
+- **Home:** Catbus.
 
 ## Install
 

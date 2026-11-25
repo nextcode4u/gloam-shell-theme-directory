@@ -62,8 +62,8 @@
       "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
     },
     "source/art/pop-culture/rainy-night-stop-panorama.png": {
-      "sha256": "fc3becfd4aba366a16498096d8c7de26b2cc63030553fc0294d17e715a6c5de7",
-      "origin": "Original agent-assisted illustration for this collection",
+      "sha256": "492b608c086bef34a7730553c860ff10f55d37a288c97d3f9a9e0c66647b6642",
+      "origin": "Original reference-guided fan illustration; references retained outside the public tree",
       "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
     },
     "source/art/pop-culture/rainy-night-stop-icons.png": {
@@ -163,6 +163,16 @@
     },
     "source/art/pop-culture/bounty-terminal-lore.png": {
       "sha256": "c28187763f5ba8b0dc1145144bd9e9ca6b626e4e9828c194771144daa620e1ae",
+      "origin": "Original editable named-object fan-art overlay; raster export used by the native packer",
+      "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
+    },
+    "source/art/pop-culture/rainy-night-stop-lore.svg": {
+      "sha256": "5130459c0e092787e5c7580a176e2b2abf679d9799d806b10d62ff9cf88463b0",
+      "origin": "Original editable named-object fan-art overlay; raster export used by the native packer",
+      "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
+    },
+    "source/art/pop-culture/rainy-night-stop-lore.png": {
+      "sha256": "6af376faa7df2d1782626c317c06379ec9c61bcc695140bbb372b75445023b6e",
       "origin": "Original editable named-object fan-art overlay; raster export used by the native packer",
       "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
     }
