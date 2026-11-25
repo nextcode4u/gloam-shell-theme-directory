@@ -61,8 +61,11 @@ def font_profiles():
 
 def verify_art(theme):
     manifest = json.loads((ROOT / "config/pop-culture-art.json").read_text())["sources"]
-    for suffix in ("panorama", "icons"):
-        path = f"source/art/pop-culture/{theme}-{suffix}.png"
+    names = [f"{theme}-panorama.png", f"{theme}-icons.png"]
+    if SPECS[theme].get("vector_icons"):
+        names.append(f"{theme}-icons.svg")
+    for name in names:
+        path = f"source/art/pop-culture/{name}"
         if (
             path not in manifest
             or hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
@@ -180,6 +183,31 @@ def configuration(theme):
 
 def documentation(theme, folder, font_notes):
     s = SPECS[theme]
+    icon_key = ""
+    if s.get("icon_guide"):
+        icon_key = "## Icon key\n\n"
+        if s.get("icon_preview"):
+            icon_key += f"![Object icons](../../{s['icon_preview']})\n\n"
+        icon_key += (
+            "\n".join(
+                f"- **{role}:** {subject}." for role, subject in s["icon_guide"].items()
+            )
+            + "\n\n"
+        )
+    art_reference = ""
+    if s.get("vector_icons"):
+        art_reference += (
+            f"The icons are code-authored flat vector drawings in "
+            f"`source/art/pop-culture/{theme}-icons.svg`. The adjacent PNG atlas "
+            "is its raster export. Normal builds use the retained PNG; editable "
+            "geometry stays in the source tree.\n\n"
+        )
+    if s.get("art_reference"):
+        art_reference += (
+            "Architecture and linework were checked against a "
+            f"[show reference]({s['art_reference']}). The reference image is not "
+            "included in the pack.\n\n"
+        )
     (folder / "README.md").write_text(
         f"""# {s['name']}
 
@@ -189,7 +217,7 @@ def documentation(theme, folder, font_notes):
 
 [Home](home-preview.png) · [Settings](settings-preview.png)
 
-## Install
+{icon_key}## Install
 
 Use **Gloam 1.3.0 or later**. Copy this complete folder to
 `/_nds/dsi-frontend/themes/{theme}/`, then open **START → Appearance → Theme**.
@@ -219,8 +247,8 @@ An unofficial {s['inspiration']}-inspired theme by nextcode4u / Gloam project
 
 ## Artwork and controls
 
-The wallpaper and icon masters are original agent-assisted illustrations made
-for this pack, retained under `source/art/pop-culture/` in the theme repository.
+The wallpaper and icon masters were made specifically for this pack with agent
+assistance, retained under `source/art/pop-culture/` in the theme repository.
 Their hashes are recorded in `config/pop-culture-art.json`.
 No screenshots, extracted game graphics, television frames or franchise audio
 are included. Franchise characters, names and other underlying rights remain
@@ -233,7 +261,7 @@ material fields and bounded accent. `tools/build_pop_culture.py` prepares
 native-size screens and icons with Gloam's checked converters. Source code and
 configuration use GPL-3.0-or-later; see the repository LICENSE.
 
-## Fonts
+{art_reference}## Fonts
 
 {chr(10).join(font_notes)}
 

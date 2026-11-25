@@ -58,7 +58,17 @@ class PopCultureTests(unittest.TestCase):
         sources = json.loads((ROOT / "config/pop-culture-art.json").read_text())[
             "sources"
         ]
-        self.assertEqual(len(sources), 20)
+        expected = {
+            f"source/art/pop-culture/{theme}-{suffix}.png"
+            for theme in SPECS
+            for suffix in ("panorama", "icons")
+        }
+        expected.update(
+            f"source/art/pop-culture/{theme}-icons.svg"
+            for theme, spec in SPECS.items()
+            if spec.get("vector_icons")
+        )
+        self.assertEqual(set(sources), expected)
         for name, item in sources.items():
             self.assertEqual(
                 hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), item["sha256"]

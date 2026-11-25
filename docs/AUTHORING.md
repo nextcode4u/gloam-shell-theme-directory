@@ -242,3 +242,13 @@ recorded music; use the existing pinned music rebuild command to reproduce it.
 Native previews require Gloam 1.3.0 host objects. ZIPs retain notices and exclude
 screenshots and source masters. `dist/gloam-pop-culture-themes.zip` contains the
 ten complete runtime packs; the gallery also prepares individual downloads.
+
+Land of Ooo's icon atlas has an editable SVG master. Normal builds use the
+retained PNG and need no SVG renderer. To export a changed master with ImageMagick:
+
+```sh
+convert -background none source/art/pop-culture/land-of-ooo-icons.svg -strip PNG32:source/art/pop-culture/land-of-ooo-icons.png
+```
+
+Review the native-size icons and update the SVG/PNG hashes in
+`config/pop-culture-art.json` before rebuilding the pack.

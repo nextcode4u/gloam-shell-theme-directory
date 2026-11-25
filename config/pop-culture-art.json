@@ -92,13 +92,18 @@
       "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
     },
     "source/art/pop-culture/land-of-ooo-panorama.png": {
-      "sha256": "5921e7ae1adefdcc7d90f86e3915a4a0c42a5c45cc62932c7fa919648bf8df46",
-      "origin": "Original agent-assisted illustration for this collection",
+      "sha256": "a0f901b23cdb10a4224467b9eb8d125b85a089a84e5d5b76a4abb0687d5f8c7b",
+      "origin": "Original agent-assisted background illustration",
       "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
     },
     "source/art/pop-culture/land-of-ooo-icons.png": {
-      "sha256": "3d7a2b9d267851d42190fdd4d889caf6c89066b6695046f5d1a520361b3ce881",
-      "origin": "Original agent-assisted illustration for this collection",
+      "sha256": "8a125a9dca0df3d41f585c9670c20515355f8e472c648321f0d73c7147dd29ed",
+      "origin": "Original editable vector icon drawings; SVG master and raster atlas",
+      "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
+    },
+    "source/art/pop-culture/land-of-ooo-icons.svg": {
+      "sha256": "5659e468390668be64752fd4f3a3294e0f81426e48f90738e17027276a3d5d83",
+      "origin": "Original editable vector icon drawings; SVG master and raster atlas",
       "rights": "CC0-1.0 project-held rights only; franchise rights remain with their owners"
     }
   }

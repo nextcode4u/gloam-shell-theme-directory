@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512">
+  <title>Land of Ooo: Adventure Time object icons</title>
+  <desc>Original editable fan illustrations. Project-held rights only are CC0; underlying franchise rights remain reserved. Sixteen 128-pixel cells, arranged row-major.</desc>
+  <g stroke="#273431" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Folder: Finn's backpack. -->
+    <g id="backpack">
+      <path d="M30 49Q23 13 41 18L50 45M79 44Q88 11 102 22L100 61" fill="none" stroke="#3b6b35" stroke-width="8"/>
+      <path d="M25 58Q24 30 64 30Q104 29 105 59L102 93Q100 113 64 115Q27 113 25 93Z" fill="#4d873c"/>
+      <path d="M25 58Q24 30 64 30Q103 29 105 59Q101 82 65 83Q29 81 25 58Z" fill="#a5cf67"/>
+      <circle cx="65" cy="80" r="7" fill="#a5cf67"/>
+      <path d="M31 86L33 101M97 86L96 102" fill="none" stroke="#396b35" stroke-width="2"/>
+    </g>
+    <!-- Games: BMO, a console with limbs, never a gamepad. -->
+    <g id="bmo" transform="translate(128 0)">
+      <path d="M38 61Q24 57 20 65M96 59Q105 50 111 55M51 103L51 116L44 116M82 103L82 116L89 116" fill="none" stroke-width="3.5"/>
+      <path d="M38 19L88 17L98 24L98 102L88 108L38 105Z" fill="#4da58e"/>
+      <rect x="31" y="18" width="61" height="88" rx="5" fill="#69c5a6"/>
+      <rect x="39" y="26" width="45" height="34" rx="3" fill="#d5edc8"/>
+      <ellipse cx="50" cy="40" rx="1.9" ry="2.7" fill="#273431" stroke="none"/>
+      <ellipse cx="73" cy="40" rx="1.9" ry="2.7" fill="#273431" stroke="none"/>
+      <path d="M55 47Q62 54 69 47" fill="none" stroke-width="2"/>
+      <path d="M45 69H51V76H58V82H51V89H45V82H38V76H45Z" fill="#f2d353" stroke-width="1.7"/>
+      <circle cx="78" cy="74" r="6" fill="#e45c57" stroke-width="1.7"/>
+      <path d="M67 84L74 95H60Z" fill="#519c70" stroke-width="1.7"/>
+      <circle cx="83" cy="94" r="3.6" fill="#528db5" stroke-width="1.5"/>
+      <path d="M38 97H47" fill="none" stroke-width="2"/>
+    </g>
+    <!-- Apps: Bubblegum's laboratory flask. -->
+    <g id="science-flask" transform="translate(256 0)">
+      <path d="M49 16H79V23H74V52L103 95Q110 111 94 113H34Q18 110 25 96L54 52V23H49Z" fill="#c7e3e8"/>
+      <path d="M43 74H85L100 99Q104 106 94 107H34Q25 105 29 99Z" fill="#e980b8" stroke-width="1.7"/>
+      <circle cx="61" cy="87" r="5" fill="#f5bddb" stroke-width="1.5"/>
+      <circle cx="77" cy="98" r="3" fill="#f5bddb" stroke-width="1.5"/>
+      <path d="M56 23H72M32 100L43 81" fill="none" stroke="#eef7f0" stroke-width="2"/>
+    </g>
+    <!-- Audio: Marceline's axe bass. -->
+    <g id="axe-bass" transform="translate(384 0)">
+      <g>
+        <path d="M48 64Q39 73 23 68Q26 91 43 94L35 112Q58 115 65 102Q72 116 95 112L87 94Q105 88 106 69Q88 74 79 63L73 81H55Z" fill="#bd333c"/>
+        <path d="M58 16H73L75 74H56Z" fill="#4a4245"/>
+        <path d="M57 11H74L76 27H57Z" fill="#b4343c"/>
+        <path d="M59 15L51 15M59 23L51 23M73 15L81 15M74 23L82 23" fill="none" stroke="#aeb7b8" stroke-width="3"/>
+        <path d="M62 27V96M65 27V96M68 27V96M71 27V96" stroke="#e1d7cb" stroke-width="1"/>
+        <path d="M57 98H75" stroke="#d8d3c5" stroke-width="4"/>
+        <circle cx="83" cy="99" r="3" fill="#d5d5c5" stroke-width="1.3"/>
+      </g>
+    </g>
+    <!-- Video: the tree fort's ordinary television. -->
+    <g id="television" transform="translate(0 128)">
+      <path d="M56 31L38 10M69 31L92 12" fill="none"/>
+      <path d="M30 102L28 113M94 102L97 113" fill="none" stroke-width="5"/>
+      <rect x="13" y="32" width="103" height="72" rx="11" fill="#5e6261"/>
+      <rect x="21" y="41" width="68" height="54" rx="9" fill="#9ab1a9"/>
+      <circle cx="103" cy="51" r="5.5" fill="#b3b7ae"/>
+      <circle cx="103" cy="68" r="5.5" fill="#b3b7ae"/>
+      <path d="M97 83H109M97 88H109M98 93H108" stroke-width="1.7"/>
+    </g>
+    <!-- Books: the Enchiridion's closed, decorated cover. -->
+    <g id="enchiridion" transform="translate(128 128)">
+      <path d="M24 18L92 12L101 19L100 112L30 119L22 111Z" fill="#71573e"/>
+      <path d="M29 103L97 97V112L31 118Z" fill="#ece1bc" stroke-width="1.5"/>
+      <path d="M29 16L99 11L98 104L29 111Z" fill="#bea37b"/>
+      <path d="M30 17L42 16L31 29ZM87 13L98 12L98 25ZM30 97L30 110L43 108ZM86 104L98 91L98 104Z" fill="#d0d1bd" stroke-width="1.3"/>
+      <path d="M43 28Q64 22 84 26M48 34H79" fill="none" stroke-width="1.4"/>
+      <circle cx="64" cy="66" r="24" fill="#cab48a" stroke="#756d54" stroke-width="1.6"/>
+      <path d="M62 41L66 40L67 82L64 94L61 82Z" fill="#d6d4bd" stroke-width="1.3"/>
+      <path d="M57 44L71 43M64 35L64 43" stroke="#986d45" stroke-width="3"/>
+      <path d="M43 65Q39 54 49 53Q58 53 57 63L54 68V74H45V68Z" fill="#e9e2c8" stroke-width="1.2"/>
+      <circle cx="46" cy="61" r="1.5" fill="#394136" stroke="none"/>
+      <circle cx="52" cy="60" r="1.5" fill="#394136" stroke="none"/>
+      <path d="M48 68V73M52 68V73" stroke-width="1"/>
+      <g fill="#806982" stroke-width="1">
+        <circle cx="77" cy="59" r="3"/><circle cx="82" cy="61" r="3"/>
+        <circle cx="74" cy="64" r="3"/><circle cx="80" cy="66" r="3"/><circle cx="77" cy="71" r="3"/>
+      </g>
+      <path d="M76 53Q74 48 79 47" fill="none" stroke="#586b40" stroke-width="1.4"/>
+      <g stroke-width="1">
+        <path d="M44 44L48 40L52 44L48 48Z" fill="#ca7169"/>
+        <path d="M79 40L83 44L79 48L75 44Z" fill="#6f9a7f"/>
+        <path d="M37 67L40 63L44 66L40 71Z" fill="#8aa0b1"/>
+        <path d="M85 76L89 72L93 76L89 81Z" fill="#bd8baf"/>
+        <path d="M44 86L49 81L53 86L49 91Z" fill="#c6a958"/>
+        <path d="M76 88L80 83L84 88L80 93Z" fill="#b78067"/>
+      </g>
+    </g>
+    <!-- Text: plain parchment; no unrelated character decoration. -->
+    <g id="parchment" transform="translate(256 128)">
+      <path d="M32 15H92Q104 16 103 30V102Q102 113 91 114H27Q17 111 20 102Q24 96 34 99V32Q20 33 19 24Q19 15 32 15Z" fill="#f2e7be"/>
+      <path d="M32 15Q43 17 42 25Q41 32 34 32M34 99Q44 105 36 113" fill="none" stroke-width="1.7"/>
+      <path d="M47 45L88 43M46 57H87M46 69L83 71M47 82H74" fill="none" stroke="#7c7960" stroke-width="2"/>
+    </g>
+    <!-- Pictures: a separate Ice Kingdom scene, never a chest. -->
+    <g id="ice-kingdom-picture" transform="translate(384 128)">
+      <rect x="12" y="17" width="104" height="95" rx="3" fill="#c0a57a"/>
+      <path d="M19 25H109V104H19Z" fill="#b9e4ef" stroke-width="1.5"/>
+      <path d="M20 96L34 64L41 84L50 34L61 75L73 26L86 77L96 55L108 102H20Z" fill="#6aaac7" stroke-width="1.7"/>
+      <path d="M26 103L38 81L48 86L55 57L62 82L73 48L83 89L94 79L108 104Z" fill="#dceff0" stroke-width="1.5"/>
+      <path d="M57 103V89Q64 78 72 89V103Z" fill="#345773" stroke-width="1.6"/>
+      <path d="M25 40Q35 33 41 40M86 44Q93 38 101 43" fill="none" stroke="#f5fbef" stroke-width="3"/>
+    </g>
+    <!-- Save: a recognizably simple disk. -->
+    <g id="save-disk" transform="translate(0 256)">
+      <path d="M22 18H96L109 32V112H20V20Z" fill="#638eaf"/>
+      <path d="M39 18H88V58H39Z" fill="#e8e6ce" stroke-width="1.8"/>
+      <path d="M72 22H83V51H72Z" fill="#696e71" stroke-width="1.5"/>
+      <path d="M35 76H94V111H35Z" fill="#d4dfd0" stroke-width="1.7"/>
+      <path d="M43 86H84M43 95H76" stroke="#778b85" stroke-width="1.7"/>
+    </g>
+    <!-- Configuration: Bubblegum's lab notebook. -->
+    <g id="lab-notebook" transform="translate(128 256)">
+      <path d="M24 16H88V110H25Q16 108 17 99V25Q17 16 24 16Z" fill="#d981b0"/>
+      <path d="M29 16V110" fill="none" stroke="#7b5b79" stroke-width="3"/>
+      <path d="M36 35H77M36 45H67" fill="none" stroke="#f1d1df" stroke-width="3"/>
+      <path d="M76 56H98V64H95V104Q86 117 79 104V64H76Z" fill="#a7d3cc" stroke-width="2"/>
+      <path d="M83 80H91V102Q87 109 83 102Z" fill="#75b16c" stroke-width="1.2"/>
+    </g>
+    <!-- Archive: ordinary dungeon chest. -->
+    <g id="dungeon-chest" transform="translate(256 256)">
+      <path d="M16 61Q17 27 42 25H87Q111 28 112 61V106H16Z" fill="#a56c43"/>
+      <path d="M16 61H112V106H16Z" fill="#855733"/>
+      <path d="M28 28L29 105M99 30L99 105M16 63H111" fill="none" stroke="#d1ac56" stroke-width="6"/>
+      <path d="M42 33Q33 44 35 56M48 80H89M43 94H88" fill="none" stroke="#694b31" stroke-width="1.5"/>
+      <path d="M54 54H75V82H54Z" fill="#d2ad57" stroke-width="1.7"/>
+      <circle cx="64" cy="65" r="3.5" fill="#3b3b32" stroke="none"/>
+      <path d="M64 66V73" stroke="#3b3b32" stroke-width="3"/>
+    </g>
+    <!-- Shortcut: Jake's own elastic arm points right. -->
+    <g id="jake-pointing" transform="translate(384 256)">
+      <path d="M31 91L26 109M64 94L65 111" fill="none" stroke="#d59924" stroke-width="7"/>
+      <path d="M76 67Q93 68 101 61L116 61Q122 63 116 66H108Q120 68 117 72Q117 76 110 76L90 77L74 84" fill="#e8b336"/>
+      <path d="M27 39Q12 50 21 65M69 41Q82 47 78 62" fill="#e8b336"/>
+      <path d="M18 63Q15 30 44 28Q73 26 77 57V83Q72 104 46 104Q18 103 18 83Z" fill="#edbd43"/>
+      <ellipse cx="34" cy="54" rx="8" ry="11" fill="#f8f3df"/>
+      <ellipse cx="58" cy="54" rx="8" ry="11" fill="#f8f3df"/>
+      <ellipse cx="37" cy="55" rx="3" ry="5" fill="#273431" stroke="none"/>
+      <ellipse cx="61" cy="55" rx="3" ry="5" fill="#273431" stroke="none"/>
+      <path d="M45 64Q32 62 29 73Q26 84 34 85Q42 86 45 77Q49 86 57 85Q67 85 63 74Q59 64 45 64Z" fill="#edbd43"/>
+      <ellipse cx="46" cy="68" rx="5.5" ry="4" fill="#273431" stroke="none"/>
+      <path d="M43 87Q49 91 54 87" fill="none" stroke-width="1.6"/>
+    </g>
+    <!-- Settings/System: LSP's irregular cloud silhouette, not gear teeth. -->
+    <g id="lumpy-space-princess" transform="translate(0 384)">
+      <path d="M35 108Q21 115 17 101Q5 100 10 86Q0 77 13 66Q3 53 17 43Q15 26 32 25Q39 10 53 20Q66 5 80 20Q98 14 104 30Q119 33 112 49Q126 57 116 71Q126 85 112 93Q115 110 98 110Q90 123 76 115Q62 126 50 115Q38 121 35 108Z" fill="#b18dcd"/>
+      <path d="M65 26L69 35L79 36L71 43L74 53L65 47L56 53L59 43L51 36L61 35Z" fill="#f2d15f" stroke-width="1.7"/>
+      <path d="M42 61L52 62M77 62L86 61" fill="none" stroke-width="1.6"/>
+      <circle cx="49" cy="65" r="2" fill="#273431" stroke="none"/>
+      <circle cx="79" cy="65" r="2" fill="#273431" stroke="none"/>
+      <path d="M60 79Q66 75 72 79M40 88Q49 101 77 91M88 87Q80 101 51 91" fill="none" stroke-width="2"/>
+    </g>
+    <!-- Camera: plain functional prop. -->
+    <g id="camera" transform="translate(128 384)">
+      <path d="M19 42H39L45 28H76L83 42H109V104H19Z" fill="#7f8e8d"/>
+      <path d="M19 44H109V54H19Z" fill="#4d6466"/>
+      <circle cx="64" cy="76" r="23" fill="#d1dace"/>
+      <circle cx="64" cy="76" r="16" fill="#649da9"/>
+      <circle cx="64" cy="76" r="10" fill="#315d71" stroke-width="1.5"/>
+      <path d="M88 33H101V42H88Z" fill="#cf807e"/>
+      <rect x="25" y="59" width="12" height="7" rx="1" fill="#c9e2d8" stroke-width="1.3"/>
+    </g>
+    <!-- Chat: uncomplicated bubbles, no characters glued onto a prop. -->
+    <g id="chat" transform="translate(256 384)">
+      <path d="M45 40Q100 29 111 56Q120 90 85 95L72 114L67 95Q36 94 34 73Z" fill="#a8cdd7"/>
+      <path d="M21 19Q75 9 87 40Q96 71 59 78L31 99L36 77Q7 73 8 45Q8 28 21 19Z" fill="#e5a0c0"/>
+      <path d="M27 43H66M27 53H54" stroke="#7d6686" stroke-width="2"/>
+    </g>
+    <!-- Home: the tree fort, with rooms inside a tree rather than a cupcake. -->
+    <g id="tree-fort" transform="translate(384 384)">
+      <path d="M51 56L43 114H86L77 50Z" fill="#9f7851"/>
+      <path d="M46 94H89L97 116H35Z" fill="#8a6b4a"/>
+      <path d="M43 42Q24 45 17 33Q9 16 28 11Q37 0 53 11Q63 0 78 10Q99 4 108 21Q124 29 108 43Q93 51 77 45Q64 59 43 42Z" fill="#7fac5b"/>
+      <path d="M27 36Q43 40 51 30M73 18Q85 13 95 22" fill="none" stroke="#5f8d4a" stroke-width="1.6"/>
+      <path d="M31 53H92V80H31Z" fill="#b99a69"/>
+      <path d="M27 53L62 41L97 53Z" fill="#789b52"/>
+      <rect x="40" y="61" width="15" height="13" fill="#a8d3d6" stroke-width="1.7"/>
+      <path d="M47 62V74M41 68H54" fill="none" stroke-width="1.3"/>
+      <path d="M68 81V66Q74 58 81 66V81Z" fill="#594b39"/>
+      <path d="M87 78L98 111M91 88H100M94 98H103M96 106H106" fill="none" stroke="#c4b07e" stroke-width="2"/>
+      <path d="M60 92V114" stroke="#4e4938" stroke-width="3"/>
+    </g>
+  </g>
+</svg>

@@ -428,15 +428,23 @@ def ambient(theme, frame):
             width=2,
         )
     else:
-        d.polygon(
-            [(7, 23), (9, 7), (14, 11), (17, 6), (24, 24)],
-            fill=rgba(a),
-            outline=rgba(c["text"]),
-        )
-        d.ellipse((12, 14, 14, 16), fill=rgba(c["text"]))
-        d.ellipse((18, 14, 20, 16), fill=rgba(c["text"]))
-        d.arc((13, 16, 20, 21), 0, 180, fill=rgba(c["text"]))
-        d.point((26, 5 + frame % 4), fill=rgba(b))
+        # BMO keeps the game's identity even in the reserved 16px header accent.
+        ink = rgba("#273d43")
+        d.rounded_rectangle((8, 3, 25, 27), 2, fill=rgba("#58bba5"), outline=ink)
+        d.rounded_rectangle((10, 6, 23, 16), 1, fill=rgba("#d1efca"), outline=ink)
+        for x in (13, 20):
+            if frame == 4:
+                d.line((x - 1, 10, x + 1, 10), fill=ink)
+            else:
+                d.point((x, 10), fill=ink)
+        d.arc((14, 10, 19, 14), 0, 180, fill=ink)
+        d.line((11, 21, 15, 21), fill=rgba("#f6cd4f"))
+        d.line((13, 19, 13, 23), fill=rgba("#f6cd4f"))
+        d.ellipse((20, 19, 23, 22), fill=rgba("#d95166"))
+        d.line((12, 28, 12, 30), fill=ink)
+        d.line((21, 28, 21, 30), fill=ink)
+        d.line((7, 19, 4, 19 + round(2 * math.sin(phase))), fill=ink)
+        d.line((26, 19, 28, 16 + round(2 * math.sin(phase))), fill=ink)
     return coverage(im)
 
 

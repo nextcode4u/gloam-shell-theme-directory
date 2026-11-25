@@ -1,10 +1,22 @@
 # Land of Ooo
 
-Flat candy-kingdom scenery, mint cards, coral tabs, yellow details and bold hand-inked controls.
+Adventure Time's tiered Candy Kingdom, cotton-candy trees, BMO games, the Enchiridion book and cloud-shaped LSP settings.
 
 ![Two-screen renderer preview](preview.png)
 
 [Home](home-preview.png) · [Settings](settings-preview.png)
+
+## Icon key
+
+![Object icons](../../docs/land-of-ooo-icons.png)
+
+- **Folders:** Finn's green backpack.
+- **Games:** BMO.
+- **Books:** the Enchiridion.
+- **Settings and System:** Lumpy Space Princess.
+- **Archives:** a plain dungeon treasure chest.
+- **Pictures:** Ice King's castle landscape.
+- **Home:** Finn and Jake's tree fort.
 
 ## Install
 

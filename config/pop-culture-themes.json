@@ -280,7 +280,7 @@
       "alias": "adventure-time",
       "name": "Land of Ooo",
       "inspiration": "Adventure Time",
-      "description": "Flat candy-kingdom scenery, mint cards, coral tabs, yellow details and bold hand-inked controls.",
+      "description": "Adventure Time's tiered Candy Kingdom, cotton-candy trees, BMO games, the Enchiridion book and cloud-shaped LSP settings.",
       "colors": [
         "#e0f0d2",
         "#f4f8df",
@@ -304,7 +304,19 @@
         "zoom-out"
       ],
       "header": "Land of Ooo",
-      "radius": 5
+      "radius": 5,
+      "icon_guide": {
+        "Folders": "Finn's green backpack",
+        "Games": "BMO",
+        "Books": "the Enchiridion",
+        "Settings and System": "Lumpy Space Princess",
+        "Archives": "a plain dungeon treasure chest",
+        "Pictures": "Ice King's castle landscape",
+        "Home": "Finn and Jake's tree fort"
+      },
+      "art_reference": "https://adventuretime.fandom.com/wiki/Candy_Kingdom",
+      "vector_icons": true,
+      "icon_preview": "docs/land-of-ooo-icons.png"
     }
   }
 }

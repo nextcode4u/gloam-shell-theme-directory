@@ -5,8 +5,8 @@ An unofficial Adventure Time-inspired theme by nextcode4u / Gloam project
 
 ## Artwork and controls
 
-The wallpaper and icon masters are original agent-assisted illustrations made
-for this pack, retained under `source/art/pop-culture/` in the theme repository.
+The wallpaper and icon masters were made specifically for this pack with agent
+assistance, retained under `source/art/pop-culture/` in the theme repository.
 Their hashes are recorded in `config/pop-culture-art.json`.
 No screenshots, extracted game graphics, television frames or franchise audio
 are included. Franchise characters, names and other underlying rights remain
@@ -18,6 +18,10 @@ https://creativecommons.org/publicdomain/zero/1.0/
 material fields and bounded accent. `tools/build_pop_culture.py` prepares
 native-size screens and icons with Gloam's checked converters. Source code and
 configuration use GPL-3.0-or-later; see the repository LICENSE.
+
+The icons are code-authored flat vector drawings in `source/art/pop-culture/land-of-ooo-icons.svg`. The adjacent PNG atlas is its raster export. Normal builds use the retained PNG; editable geometry stays in the source tree.
+
+Architecture and linework were checked against a [show reference](https://adventuretime.fandom.com/wiki/Candy_Kingdom). The reference image is not included in the pack.
 
 ## Fonts
 

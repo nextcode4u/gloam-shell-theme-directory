@@ -22,6 +22,11 @@ Reviewed hashes are in `config/pop-culture-art.json`. These are new unofficial
 illustrations. Project-held CC0 rights do not cover underlying franchise rights;
 see each pack's credits. Prompts and discarded artwork remain outside the tree.
 
+Land of Ooo keeps its flat, editable icon geometry in
+`art/pop-culture/land-of-ooo-icons.svg`, with a PNG atlas for native preparation.
+Its named objects include BMO, the Enchiridion and Lumpy Space Princess;
+the wallpaper is a separate reference-guided illustration of the Candy Kingdom.
+
 ## BUUF exception
 
 `buuf/icons/` contains unchanged BUUF originals by mattahan, from the pinned
