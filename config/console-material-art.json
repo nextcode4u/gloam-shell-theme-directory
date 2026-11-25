@@ -10,6 +10,16 @@
       "sha256": "0579f20a68c065e184983734a3aa8d9e76e9cbb018524010a6b77d562139a7b6",
       "origin": "Original agent-assisted illustration for this collection",
       "rights": "CC0-1.0 project-held rights only; underlying hardware and trademark rights remain with their owners"
+    },
+    "source/art/console-materials/channel-board-panorama.png": {
+      "sha256": "8aaf73ecd7d708809c08c267b19fa7ba5997c034d7d9b1dfd206cced9c9ce75b",
+      "origin": "Original agent-assisted illustration for this collection",
+      "rights": "CC0-1.0 project-held rights only; underlying hardware and trademark rights remain with their owners"
+    },
+    "source/art/console-materials/channel-board-icons.png": {
+      "sha256": "c076915327a211241a142147a5497e30e5c1db1dd719fc765c9d1037949a784b",
+      "origin": "Original agent-assisted illustration for this collection",
+      "rights": "CC0-1.0 project-held rights only; underlying hardware and trademark rights remain with their owners"
     }
   }
 }

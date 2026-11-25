@@ -437,6 +437,22 @@
       "start_seconds": 6,
       "crossfade_seconds": 1.5,
       "wav_sha256": "a3b12bc37b2988b5f5181b51d478c62aba4055965c039de6a52b312dcdb3ec26"
+    },
+    "channel-board": {
+      "title": "Local Forecast - Elevator",
+      "artist": "Kevin MacLeod",
+      "isrc": "USUAN1300012",
+      "bpm": 82,
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300012",
+      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Local%20Forecast%20-%20Elevator.mp3",
+      "source_sha256": "8c46b44e65324bc339fbbc3e770611d671f6c74a40f3ec8dd50332c082b25cc9",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "instruments": "Piano, Bass, Drum Kit, Electric Piano, Flute, Trumpet, Percussion, Guitar",
+      "seconds": 30,
+      "start_seconds": 5,
+      "crossfade_seconds": 1.5,
+      "wav_sha256": "29c451f0f509158c8f34c4817525d6625bb9f079b288dd0a9e69325a2399529a"
     }
   }
 }

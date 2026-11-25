@@ -34,6 +34,40 @@
       "music_start": 6,
       "fan_theme": true,
       "reference": "https://www.sega.jp/history/hard/megadrive/"
+    },
+    "channel-board": {
+      "name": "Channel Board",
+      "header": "Channels",
+      "inspiration": "Wii Menu",
+      "description": "Pearl-white channel tiles, soft cyan edges, rounded controls and a bright household-console interface.",
+      "colors": [
+        "#f5f7f8",
+        "#ffffff",
+        "#8aa9b9",
+        "#253d4e",
+        "#46616c",
+        "#157390",
+        "#ffffff"
+      ],
+      "layout": "spotlight",
+      "view": "grid",
+      "size": "large",
+      "tabs": "icons",
+      "body": "nunito",
+      "heading": "quicksand",
+      "material": "channels",
+      "secondary": [
+        "#389cb9",
+        "#f0aa65"
+      ],
+      "splash": [
+        "fade",
+        "zoom-out"
+      ],
+      "music": "Local Forecast - Elevator",
+      "music_start": 5,
+      "fan_theme": true,
+      "reference": "https://csassets.nintendo.com/noaext/image/private/t_KA_PDF/WiiChEng?_a=DATAg1AAZAA0"
     }
   }
 }
