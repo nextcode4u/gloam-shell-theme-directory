@@ -3,6 +3,7 @@
 """Validate packs with an existing Gloam host build and capture real UI previews."""
 
 import argparse
+import json
 from pathlib import Path
 import shutil
 import subprocess
@@ -14,6 +15,10 @@ from pop_culture_assets import SPECS as POP_SPECS
 from console_material_assets import SPECS as CONSOLE_SPECS
 
 EXTRA_SPECS = INSPIRED_SPECS | POP_SPECS | CONSOLE_SPECS
+# Contributed catalog entries do not need a hard-coded generator profile.
+for item in json.loads((ROOT / "catalog.json").read_text())["themes"]:
+    if item["id"] not in PROFILES:
+        EXTRA_SPECS.setdefault(item["id"], {"name": item["name"]})
 
 
 def collection_gallery(items, columns=4):

@@ -4,14 +4,15 @@
 
 from pathlib import Path
 import hashlib
+import json
 import zipfile
 from build_collection import ROOT, SPECS, PROFILES
 from inspired_assets import SPECS as INSPIRED_SPECS
 from pop_culture_assets import SPECS as POP_SPECS
 from console_material_assets import SPECS as CONSOLE_SPECS
 
-ALL_THEMES = (
-    tuple(PROFILES) + tuple(INSPIRED_SPECS) + tuple(POP_SPECS) + tuple(CONSOLE_SPECS)
+ALL_THEMES = tuple(
+    item["id"] for item in json.loads((ROOT / "catalog.json").read_text())["themes"]
 )
 INSPIRED_COLLECTION = tuple(INSPIRED_SPECS)
 

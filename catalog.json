@@ -588,6 +588,22 @@
       "minimum_gloam_commit": "8c9019ed70714de81abfbf098c1e66da0305b794",
       "minimum_gloam_version": "1.3.0",
       "source": "https://github.com/nextcode4u/gloam-shell-theme-directory/tree/main/themes/stained-glass"
+    },
+    {
+      "id": "danielle-plaid",
+      "name": "Danielle Plaid",
+      "author": "nextcode4u / Gloam project (agent-assisted)",
+      "description": "Cream, blush and charcoal checks with sewn rose selections, playful lettering and matching enamel icons. Music can be imported locally.",
+      "path": "themes/danielle-plaid",
+      "theme_format": 2,
+      "origin": "Original Gloam theme",
+      "source": "https://github.com/nextcode4u/gloam-shell-theme-directory/tree/main/themes/danielle-plaid",
+      "configuration_license": "GPL-3.0-or-later",
+      "asset_license": "CC0-1.0 original artwork and UI cues; Apache-2.0 Chewy font; SIL OFL 1.1 Atkinson Hyperlegible font. No recording bundled.",
+      "credits": "themes/danielle-plaid/CREDITS.md",
+      "requires_gloam": "Gloam 1.3.0 or later, with theme format 2",
+      "preview": "themes/danielle-plaid/preview.png",
+      "minimum_gloam_version": "1.3.0"
     }
   ]
 }

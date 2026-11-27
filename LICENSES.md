@@ -95,3 +95,10 @@ wallpapers, icons or startup audio. Project-held artwork rights and UI cues use
 CC0-1.0; underlying hardware designs, names and marks retain their owners' rights.
 Font notices (SIL OFL 1.1) and recorded music notices (CC-BY-4.0) accompany every
 pack. See each pack's CREDITS.md and MUSIC.md.
+
+## Danielle Plaid
+
+Original plaid, icons, component skins, motion, splash and UI cues use CC0-1.0.
+Chewy headings retain Apache-2.0; Atkinson Hyperlegible retains SIL OFL 1.1.
+Their notices accompany the pack. Background music is a local import; no
+recording from the owner's private SD theme is distributed here.
