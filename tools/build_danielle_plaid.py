@@ -475,7 +475,7 @@ def build(download=False):
     config = """[theme]
 version=2
 name=Danielle Plaid
-header=Danielle Plaid
+header=Gloam Shell NDX
 
 [colors]
 background=#fff8ee
