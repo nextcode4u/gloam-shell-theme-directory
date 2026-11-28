@@ -18,43 +18,109 @@ from theme_schema import COLORS
 from theme_validate import inside, font_info
 
 
-
 def content_preview(project, top, palette, mode):
     """Illustrative fixture for the bounded native content presets."""
     p = palette
     draw = theme_draw(project, top)
     if mode == "smart":
         mode = "folder"
-    title = "sd:/roms" if mode == "folder" else "Home activity" if mode == "activity" else "Adventure"
+    title = (
+        "sd:/roms"
+        if mode == "folder"
+        else "Home activity" if mode == "activity" else "Adventure"
+    )
     text(draw, (12, 31), title, p["text"], 232, size=13)
     if mode == "context":
         skin(project, top, "card-selected", (10, 51, 74, 111), p["surface"])
         top.alpha_composite(icon(project, "folder", 40), (22, 61))
-        for y, value, color in ((54, "Nintendo DS", p["accent"]),
-                                 (70, "Header selects launch route", p["text"]),
-                                 (86, "Save slot: 0 / 2 overrides", p["muted"]),
-                                 (102, "Checked again at launch", p["muted"])):
+        for y, value, color in (
+            (54, "Nintendo DS", p["accent"]),
+            (70, "Header selects launch route", p["text"]),
+            (86, "Save slot: 0 / 2 overrides", p["muted"]),
+            (102, "Checked again at launch", p["muted"]),
+        ):
             text(draw, (82, y), value, color, 160, size=10)
-        text(draw, (12, 117), "Example studio / Adventure / 2026", p["text"], 232, size=10)
-        text(draw, (12, 131), "Optional title description / Y: details", p["muted"], 232, size=10)
+        text(
+            draw,
+            (12, 117),
+            "Example studio / Adventure / 2026",
+            p["text"],
+            232,
+            size=10,
+        )
+        text(
+            draw,
+            (12, 131),
+            "Optional title description / Y: details",
+            p["muted"],
+            232,
+            size=10,
+        )
     elif mode == "neighbors":
         for i in range(3):
             selected = i == 1
             x, y, w, h = (89, 50, 78, 79) if selected else (12 + i * 82, 60, 66, 61)
-            skin(project, top, "card-selected" if selected else "card", (x, y, x+w, y+h), p["surface"])
-            size = min(w-20, h-20)
-            top.alpha_composite(icon(project, "folder", size), (x+(w-size)//2, y+(h-size)//2))
+            skin(
+                project,
+                top,
+                "card-selected" if selected else "card",
+                (x, y, x + w, y + h),
+                p["surface"],
+            )
+            size = min(w - 20, h - 20)
+            top.alpha_composite(
+                icon(project, "folder", size),
+                (x + (w - size) // 2, y + (h - size) // 2),
+            )
         text(draw, (12, 132), "2 / 6", p["muted"], 232, size=10)
     else:
-        text(draw, (12, 52), "12 files / 3 folders" if mode == "folder" else "3 pins / 2 collections / 4 requests", p["text"], 232, size=10)
+        text(
+            draw,
+            (12, 52),
+            (
+                "12 files / 3 folders"
+                if mode == "folder"
+                else "3 pins / 2 collections / 4 requests"
+            ),
+            p["text"],
+            232,
+            size=10,
+        )
         if mode == "folder":
             text(draw, (12, 68), "DS/DSi 8 / Music 4", p["muted"], 232, size=10)
         for i in range(3):
             y = 87 if mode == "folder" else 72
-            skin(project, top, "card", (18+i*78, y, 82+i*78, y+45), p["surface"])
-            top.alpha_composite(icon(project, "folder", 24), (38+i*78, y+10))
-        text(draw, (12, 132), "Current folder / no recursive scan" if mode == "folder" else "Recent requests do not measure playtime", p["muted"], 232, size=10)
-    horizontal_tabs(project, top, p, 144 if project.data["config"].get("layout", {}).get("tab_style") == "icons" else 155)
+            skin(
+                project,
+                top,
+                "card",
+                (18 + i * 78, y, 82 + i * 78, y + 45),
+                p["surface"],
+            )
+            top.alpha_composite(icon(project, "folder", 24), (38 + i * 78, y + 10))
+        text(
+            draw,
+            (12, 132),
+            (
+                "Current folder / no recursive scan"
+                if mode == "folder"
+                else "Recent requests do not measure playtime"
+            ),
+            p["muted"],
+            232,
+            size=10,
+        )
+    horizontal_tabs(
+        project,
+        top,
+        p,
+        (
+            144
+            if project.data["config"].get("layout", {}).get("tab_style") == "icons"
+            else 155
+        ),
+    )
+
 
 COMPOSED_LAYOUTS = (
     "spotlight",
@@ -320,30 +386,39 @@ def horizontal_tabs(project, screen, palette, y):
         text(draw, (12, y + 20), "Games", palette["text"], 232)
 
 
-def browser_row_height(project, style, size):
-    """Match layout.h's list rows, including the extra space for component frames."""
+def browser_text_metrics(style, font_height=12):
+    line = max(13, font_height + 1)
+    height = (
+        max(26, line + font_height) if style == "extended" else max(12, font_height)
+    )
+    return height, line
+
+
+def browser_row_height(project, style, size, available=128, font_height=12):
+    """Match native complete-row fitting without a blank strip above the footer."""
     icon_pixels = {"small": 16, "medium": 24, "large": 32}[size]
+    text_height, _ = browser_text_metrics(style, font_height)
+    minimum = text_height + 2
+    content = text_height
     if style == "list":
-        height = 16
-    elif style == "extended":
-        height = {"small": 28, "medium": 34, "large": 40}[size]
+        minimum = max(16, minimum)
     else:
-        height = {"small": 18, "medium": 28, "large": 36}[size]
-    directory = project.data["config"].get("components", {}).get("directory", "")
-    framed = False
-    if directory:
-        for name in ("row", "row-selected"):
-            path = inside(project.theme, directory + "/" + name + ".png")
+        content = max(content, icon_pixels)
+        directory = project.data["config"].get("components", {}).get("directory", "")
+        framed = False
+        if directory:
+            path = inside(project.theme, directory + "/icon-frame.png")
             if path.is_file():
-                with Image.open(path) as image:
-                    framed |= image.size == (32, 32)
-    if framed:
-        content = 26 if style == "extended" else 12
-        if style != "list":
-            content = max(content, icon_pixels)
-        height = max(height, content + 8)
+                try:
+                    with Image.open(path) as image:
+                        framed = image.size == (32, 32)
+                except (OSError, ValueError):
+                    pass
+        minimum = max(minimum, icon_pixels + (4 if framed else 2))
     padding = int(project.data["config"].get("layout", {}).get("row_padding", "0"))
-    return height + (padding if 0 <= padding <= 12 else 0)
+    minimum = max(minimum, content + (padding if 0 <= padding <= 12 else 0))
+    rows = available // minimum
+    return available // rows if rows else minimum
 
 
 def render(project, sample="browser", view=None, selected=1, guides=False):
@@ -553,7 +628,9 @@ def render(project, sample="browser", view=None, selected=1, guides=False):
                 size=9,
             )
     else:
-        height = browser_row_height(project, style, icon_size)
+        font_height = getattr(d, "theme_fonts", {}).get("ui", ({}, 12))[1]
+        text_height, text_line = browser_text_metrics(style, font_height)
+        height = browser_row_height(project, style, icon_size, font_height=font_height)
         size = {"small": 16, "medium": 24, "large": 32}[icon_size]
         for i, label in enumerate(names[: 128 // height]):
             y = 41 + i * height
@@ -569,11 +646,11 @@ def render(project, sample="browser", view=None, selected=1, guides=False):
                     icon(project, "folder", size), (14, y + (height - size) // 2)
                 )
             x = 14 if style == "list" else 14 + size + 6
-            text_y = y + (height - (26 if style == "extended" else 12)) // 2
+            text_y = y + (height - text_height) // 2
             color = p.get("selection_text", p["ink"]) if i == selected else p["muted"]
             text(d, (x, text_y), label, color, 234 - x, size=11)
             if style == "extended":
-                text(d, (x, text_y + 13), "FOLDER", color, 234 - x, size=9)
+                text(d, (x, text_y + text_line), "FOLDER", color, 234 - x, size=9)
     text(
         d,
         (10, 178),

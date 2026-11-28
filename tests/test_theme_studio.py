@@ -248,10 +248,10 @@ class ThemeStudioTests(unittest.TestCase):
         components.mkdir()
         Image.new("RGBA", (32, 32), "#234555").save(components / "row.png")
         expected = {
-            "classic": (18, 28, 36),
-            "index": (18, 28, 36),
-            "extended": (28, 34, 40),
-            "list": (16, 16, 16),
+            "classic": {0: (18, 32, 42), 12: (32, 42, 64)},
+            "index": {0: (18, 32, 42), 12: (32, 42, 64)},
+            "extended": {0: (32, 32, 42), 12: (42, 42, 64)},
+            "list": {0: (16, 16, 16), 12: (25, 25, 25)},
         }
         for framed in (False, True):
             if framed:
@@ -262,7 +262,7 @@ class ThemeStudioTests(unittest.TestCase):
                 config["layout"]["row_padding"] = str(padding)
                 for style, heights in expected.items():
                     for size, pixels, base in zip(
-                        ("small", "medium", "large"), (16, 24, 32), heights
+                        ("small", "medium", "large"), (16, 24, 32), heights[padding]
                     ):
                         with self.subTest(
                             framed=framed, padding=padding, style=style, size=size
@@ -279,15 +279,7 @@ class ThemeStudioTests(unittest.TestCase):
                             if style == "list":
                                 self.assertEqual(red, [])
                                 continue
-                            height = (
-                                max(
-                                    base,
-                                    max(26 if style == "extended" else 12, pixels) + 8,
-                                )
-                                if framed
-                                else base
-                            )
-                            height += padding
+                            height = base
                             starts = [y for y in red if y - 1 not in red]
                             self.assertEqual(
                                 starts,
@@ -297,6 +289,32 @@ class ThemeStudioTests(unittest.TestCase):
                                 ],
                             )
                             self.assertEqual(len(red), len(starts) * pixels)
+
+    def test_browser_rows_fit_pathless_tabs_and_tall_fonts(self):
+        self.project.data["config"]["layout"]["row_padding"] = "2"
+        for available, size, count in [
+            (128, "large", 3),
+            (144, "large", 4),
+            (128, "medium", 4),
+            (144, "medium", 5),
+        ]:
+            height = theme_preview.browser_row_height(
+                self.project, "extended", size, available
+            )
+            self.assertEqual(available // height, count)
+            self.assertLess(available % height, count)
+        self.assertEqual(theme_preview.browser_text_metrics("extended", 16), (33, 17))
+        height = theme_preview.browser_row_height(
+            self.project, "extended", "medium", 128, 16
+        )
+        self.assertGreaterEqual(height, 35)
+        components = self.project.theme / "components"
+        components.mkdir(exist_ok=True)
+        (components / "icon-frame.png").write_bytes(b"not an image")
+        self.project.data["config"]["components"]["directory"] = "components"
+        self.assertEqual(
+            theme_preview.browser_row_height(self.project, "extended", "medium"), 32
+        )
 
     def test_motion_previews_decode_prepared_frames_and_keep_native_timing(self):
         gif = io.BytesIO()
@@ -410,14 +428,21 @@ class ThemeStudioTests(unittest.TestCase):
     def test_existing_theme_content_presets_are_preserved(self):
         from theme_schema import SCHEMA
         from theme_validate import parse_ini
-        self.assertEqual(SCHEMA["layout"]["top_content"]["choices"], ["theme", "neighbors", "smart"])
+
+        self.assertEqual(
+            SCHEMA["layout"]["top_content"]["choices"], ["theme", "neighbors", "smart"]
+        )
         for legacy in ("context", "folder", "activity", "layout"):
             raw = "[theme]\nversion=2\n[layout]\ntop_content=" + legacy + "\n"
             config = parse_ini(raw)
             self.assertEqual(config["layout"]["top_content"], legacy)
             self.project.update(raw=raw)
-            self.assertEqual(self.project.data["config"]["layout"]["top_content"], legacy)
-            self.assertIn("top_content=" + legacy, (self.project.theme / "theme.ini").read_text())
+            self.assertEqual(
+                self.project.data["config"]["layout"]["top_content"], legacy
+            )
+            self.assertIn(
+                "top_content=" + legacy, (self.project.theme / "theme.ini").read_text()
+            )
             self.assertEqual(self.project.state()["report"]["errors"], [])
 
     def test_optional_top_content_presets_preview_without_changing_legacy_layouts(self):
@@ -429,7 +454,10 @@ class ThemeStudioTests(unittest.TestCase):
                 config["layout"]["tab_style"] = tabs
                 self.project.update(config=config)
                 self.assertEqual(theme_preview.render(self.project).size, (256, 396))
-                self.assertIn("top_content=" + mode, (self.project.theme / "theme.ini").read_text())
+                self.assertIn(
+                    "top_content=" + mode,
+                    (self.project.theme / "theme.ini").read_text(),
+                )
         config = copy.deepcopy(self.project.data["config"])
         config["layout"].pop("top_content")
         config["layout"]["tab_style"] = "labels"

@@ -29,8 +29,8 @@
     },
     {
       "path": "tools/theme_preview.py",
-      "size": 28949,
-      "sha256": "149ca3ffe045dcd7a0954b89d8f30237ef5cf48b5d40d54639f1032e27d07261"
+      "size": 30229,
+      "sha256": "34a7310046ab20d789b395d3a94d3f5d494198ee96490b9e4bf32e20e5b2ceea"
     },
     {
       "path": "tools/theme_studio/index.html",
