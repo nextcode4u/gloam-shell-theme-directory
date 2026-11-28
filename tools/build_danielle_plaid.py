@@ -433,7 +433,7 @@ def intro(folder, heading):
                 outline=COLORS["stone"],
                 width=2,
             )
-            title = "Danielle Plaid" if screen == "top" else "Gloam Shell NDX"
+            title = "Gloam" if screen == "top" else "Shell NDX"
             font = ImageFont.truetype(str(heading), 26 if screen == "top" else 23)
             d.text((128, 96), title, font=font, anchor="mm", fill=COLORS["charcoal"])
             image.save(temp / (screen + ".png"))
@@ -508,7 +508,7 @@ top_content_opacity=100
 bottom_content_opacity=100
 view=extended
 icon_size=medium
-row_padding=3
+row_padding=2
 large_grid_columns=3
 
 [backgrounds]
