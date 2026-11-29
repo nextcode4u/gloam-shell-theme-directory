@@ -202,13 +202,22 @@ def reading_surface(theme, screen):
         layout = spec["layout"]
         tabs_y = 144 if spec["tabs"] == "icons" else 155
         if layout != "scene":
-            boxes = composition_boxes(
-                {
-                    "top_layout": layout,
-                    "tab_style": spec["tabs"],
-                    "tabs_position": "bottom",
+            # Poster predates the named compositions and has its own renderer.
+            # It must not fall through composition_boxes()'s Journal geometry.
+            if layout == "poster":
+                boxes = {
+                    "title": (12, 29, 232, 16),
+                    "information": (130, 53, 114, 90),
+                    "tabs": (0, tabs_y, 256, 32 if spec["tabs"] == "icons" else 20),
                 }
-            )
+            else:
+                boxes = composition_boxes(
+                    {
+                        "top_layout": layout,
+                        "tab_style": spec["tabs"],
+                        "tabs_position": "bottom",
+                    }
+                )
             tabs_y = boxes["tabs"][1]
             x, y, width, height = boxes["title"]
             # Match the actual bounded heading instead of tinting a broad band.
@@ -220,11 +229,17 @@ def reading_surface(theme, screen):
             info = boxes["information"]
             if info:
                 x, y, width, height = info
-                last_line = (
-                    66
-                    if height >= 78
-                    else 48 if height >= 60 else 30 if height >= 42 else 0
-                )
+                if layout == "poster":
+                    last_line = 78
+                else:
+                    last_line = next(
+                        (
+                            offset
+                            for minimum, offset in ((78, 66), (60, 48), (42, 30))
+                            if height >= minimum
+                        ),
+                        0,
+                    )
                 d.rounded_rectangle(
                     (x - 4, y - 3, x + width + 3, min(y + last_line + 15, tabs_y - 4)),
                     radius=4,

@@ -38,6 +38,16 @@ def contrast(a, b):
 
 
 class FandomCollectionTests(unittest.TestCase):
+    def test_poster_backings_follow_the_legacy_title_and_details_positions(self):
+        for theme, spec in SPECS.items():
+            if spec["layout"] != "poster":
+                continue
+            with self.subTest(theme=theme):
+                surface = reading_surface(theme, "top")
+                self.assertGreaterEqual(surface.getpixel((12, 35))[3], 235)
+                self.assertGreaterEqual(surface.getpixel((132, 136))[3], 235)
+                self.assertEqual(surface.getpixel((86, 80))[3], 0)
+
     def test_panel_skins_keep_rounded_cutouts_and_a_readable_material_fill(self):
         for theme, spec in SPECS.items():
             with self.subTest(theme=theme):
