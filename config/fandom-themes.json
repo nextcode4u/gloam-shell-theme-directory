@@ -125,6 +125,131 @@
           1247
         ]
       ]
+    },
+    "dragon-radar": {
+      "name": "Dragon Radar",
+      "inspiration": "Dragon Ball",
+      "style": "radar",
+      "layout": "gallery",
+      "tabs": "numbered",
+      "view": "grid",
+      "size": "medium",
+      "colors": [
+        "#112e35",
+        "#20454c",
+        "#80aaa1",
+        "#fff4dc",
+        "#d1e4d4",
+        "#b4e291",
+        "#34271a"
+      ],
+      "body": "nunito",
+      "heading": "fredoka",
+      "music_source": "dreamcast-spiral",
+      "splash": "radar",
+      "description": "Capsule machinery, orange Dragon Balls and turquoise glass; no borrowed anime soundtrack.",
+      "scope": "Kame House, Capsule Corporation, Flying Nimbus, Goku, Bulma and the four-star Dragon Ball.",
+      "reference_url": "",
+      "artwork": "generated-raster",
+      "ambient_role": "game",
+      "icon_boxes": [
+        [
+          0,
+          0,
+          316,
+          311
+        ],
+        [
+          316,
+          0,
+          631,
+          311
+        ],
+        [
+          631,
+          0,
+          947,
+          311
+        ],
+        [
+          947,
+          0,
+          1263,
+          311
+        ],
+        [
+          0,
+          311,
+          316,
+          623
+        ],
+        [
+          316,
+          311,
+          631,
+          623
+        ],
+        [
+          631,
+          311,
+          947,
+          623
+        ],
+        [
+          947,
+          311,
+          1263,
+          623
+        ],
+        [
+          0,
+          623,
+          316,
+          934
+        ],
+        [
+          316,
+          623,
+          631,
+          934
+        ],
+        [
+          631,
+          623,
+          947,
+          934
+        ],
+        [
+          947,
+          623,
+          1263,
+          934
+        ],
+        [
+          0,
+          934,
+          316,
+          1246
+        ],
+        [
+          316,
+          934,
+          631,
+          1246
+        ],
+        [
+          631,
+          934,
+          944,
+          1246
+        ],
+        [
+          944,
+          934,
+          1263,
+          1246
+        ]
+      ]
     }
   }
 }

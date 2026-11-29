@@ -766,6 +766,24 @@
       "home_preview": "themes/time-vortex/home-preview.png",
       "settings_preview": "themes/time-vortex/settings-preview.png",
       "minimum_gloam_version": "1.3.0"
+    },
+    {
+      "id": "dragon-radar",
+      "name": "Dragon Radar",
+      "author": "nextcode4u / Gloam project (agent-assisted)",
+      "description": "Capsule machinery, orange Dragon Balls and turquoise glass; no borrowed anime soundtrack.",
+      "path": "themes/dragon-radar",
+      "theme_format": 2,
+      "origin": "Unofficial fan-art collection",
+      "source": "https://github.com/nextcode4u/gloam-shell-theme-directory",
+      "configuration_license": "GPL-3.0-or-later",
+      "asset_license": "CC0-1.0 project-held artwork/UI-cue rights only; underlying franchise rights reserved; SIL OFL 1.1 fonts; CC-BY-4.0 music",
+      "credits": "themes/dragon-radar/CREDITS.md",
+      "requires_gloam": "Gloam 1.3.0 or later with theme format 2",
+      "preview": "themes/dragon-radar/preview.png",
+      "home_preview": "themes/dragon-radar/home-preview.png",
+      "settings_preview": "themes/dragon-radar/settings-preview.png",
+      "minimum_gloam_version": "1.3.0"
     }
   ]
 }
