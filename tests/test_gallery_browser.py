@@ -104,6 +104,15 @@ class GalleryJourneys(unittest.TestCase):
         self.expect(p.locator(".theme:visible")).to_have_count(2)
         self.expect(search).to_be_focused()
 
+    def test_first_click_after_typing_search_opens_the_theme(self):
+        p = self.page
+        p.goto(self.url)
+        p.get_by_role("searchbox", name="Find a theme").fill("paper")
+        self.expect(p.locator(".theme:visible")).to_have_count(1)
+        p.get_by_role("link", name="View Paper & ink", exact=True).click()
+        self.expect(p.locator(".main-preview img")).to_be_visible()
+        self.expect(p.get_by_role("heading", level=1)).to_have_text("Paper & ink")
+
     def test_preview_can_always_close_and_back_keeps_the_search(self):
         p = self.page
         p.goto(self.url + "?q=paper&sort=updated")

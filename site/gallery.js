@@ -39,8 +39,10 @@
     };
     filters.hidden = false;
     filters.addEventListener('submit', event => { event.preventDefault(); render(); });
-    filters.addEventListener('input', render);
-    filters.addEventListener('change', render);
+    query.addEventListener('input', render);
+    // A search-field blur also fires change. Reattaching cards during that
+    // event can swallow the first click on a theme or its download link.
+    sort.addEventListener('change', render);
     filters.addEventListener('reset', event => {
       event.preventDefault();
       query.value = '';
