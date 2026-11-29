@@ -117,6 +117,18 @@
       "sha256": "b4a5b0a78a34f71db36afef47064fd912870966986c3506f49abced2f6b3e010",
       "origin": "Agent-assisted generated raster master; see theme credits for any crop/composition adaptations"
     },
+    "source/art/fandom/deoxys-signal-icons.png": {
+      "sha256": "1e5ca78244b7d9e227e1dcbd3812935b96644e180fd22f9895c9a4e1a5aebafb",
+      "origin": "Agent-assisted generated orbital equipment atlas; licensed Deoxys illustration supplied as the visual reference."
+    },
+    "source/art/fandom/deoxys-signal-original.png": {
+      "sha256": "b719f00e634f861b89545c3307833698285d1761e054090bb890ccdadb9358b1",
+      "origin": "MadFanatic, Deoxys (2026); CC BY-NC-SA 3.0; https://www.newgrounds.com/art/view/madfanatic/deoxys; retrieved from artist Tumblr cross-post."
+    },
+    "source/art/fandom/deoxys-signal-panorama.png": {
+      "sha256": "8ba38d3d43d4dd147df4411ea73ed64393a46b735d64b214d9a86375d9240f74",
+      "origin": "Two cropped/resized adaptations of MadFanatic Deoxys illustration; source rectangles in config/fandom-themes.json; CC BY-NC-SA 3.0."
+    },
     "source/art/fandom/CC-BY-NC-SA-3.0.txt": {
       "sha256": "c6648565ca4a7b22b2cd06e739dfec031313d2f5ce5f31c5c994f6aec9f3fe5e",
       "origin": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported legal code"

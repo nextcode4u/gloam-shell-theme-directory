@@ -1823,6 +1823,159 @@
           1247
         ]
       ]
+    },
+    "deoxys-signal": {
+      "name": "Deoxys Signal",
+      "inspiration": "Pokémon",
+      "style": "gem",
+      "layout": "scene",
+      "tabs": "icons",
+      "view": "extended",
+      "size": "medium",
+      "colors": [
+        "#171a3a",
+        "#303458",
+        "#9ca7d0",
+        "#fff4d7",
+        "#dbe4ed",
+        "#a3dfec",
+        "#25233b"
+      ],
+      "body": "quicksand",
+      "heading": "spacegrotesk",
+      "music_source": "homebrew-water",
+      "splash": "signal",
+      "description": "MadFanatic’s Deoxys fan art frames an orbital observatory in cyan, hot pink, indigo and starlight yellow.",
+      "scope": "Deoxys and a fan-designed orbital research console. Equipment is a thematic interpretation, not a claim of canonical machinery.",
+      "reference_url": "https://www.newgrounds.com/art/view/madfanatic/deoxys",
+      "artwork": "mixed-raster",
+      "ambient_role": "application",
+      "art_sources": [
+        "source/art/fandom/deoxys-signal-original.png"
+      ],
+      "background_crops": [
+        [
+          0,
+          0,
+          1648,
+          1080
+        ],
+        [
+          550,
+          170,
+          1648,
+          993
+        ]
+      ],
+      "borrowed_art": {
+        "artist": "MadFanatic",
+        "title": "Deoxys",
+        "source": "https://www.newgrounds.com/art/view/madfanatic/deoxys",
+        "download_url": "https://madfanatic.tumblr.com/post/828586371143876608",
+        "license": "CC BY-NC-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+        "license_file": "source/art/fandom/CC-BY-NC-SA-3.0.txt",
+        "adaptation": "Cropped and resized illustration panels, prepared backgrounds, splash and renderer previews retain CC BY-NC-SA 3.0. The new equipment atlas is agent-assisted raster illustration using the fan art as a visual reference."
+      },
+      "art_note": "Backgrounds adapt MadFanatic’s Deoxys illustration. The equipment icon atlas is newly generated raster artwork, with angular cyan/pink observatory objects designed to accompany the original fan art.",
+      "icon_boxes": [
+        [
+          0,
+          0,
+          315,
+          312
+        ],
+        [
+          315,
+          0,
+          630,
+          312
+        ],
+        [
+          630,
+          0,
+          946,
+          312
+        ],
+        [
+          946,
+          0,
+          1261,
+          312
+        ],
+        [
+          0,
+          312,
+          315,
+          623
+        ],
+        [
+          315,
+          312,
+          630,
+          623
+        ],
+        [
+          630,
+          312,
+          946,
+          623
+        ],
+        [
+          946,
+          312,
+          1261,
+          623
+        ],
+        [
+          0,
+          623,
+          315,
+          935
+        ],
+        [
+          315,
+          623,
+          630,
+          935
+        ],
+        [
+          630,
+          623,
+          946,
+          935
+        ],
+        [
+          946,
+          623,
+          1261,
+          935
+        ],
+        [
+          0,
+          935,
+          315,
+          1247
+        ],
+        [
+          315,
+          935,
+          630,
+          1247
+        ],
+        [
+          630,
+          935,
+          943,
+          1247
+        ],
+        [
+          943,
+          935,
+          1261,
+          1247
+        ]
+      ]
     }
   }
 }

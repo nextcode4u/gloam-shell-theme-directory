@@ -1000,6 +1000,24 @@
       "home_preview": "themes/beyond-the-walls/home-preview.png",
       "settings_preview": "themes/beyond-the-walls/settings-preview.png",
       "minimum_gloam_version": "1.3.0"
+    },
+    {
+      "id": "deoxys-signal",
+      "name": "Deoxys Signal",
+      "author": "nextcode4u / Gloam project; background art by MadFanatic",
+      "description": "MadFanatic\u2019s Deoxys fan art frames an orbital observatory in cyan, hot pink, indigo and starlight yellow.",
+      "path": "themes/deoxys-signal",
+      "theme_format": 2,
+      "origin": "Unofficial fan-art collection",
+      "source": "https://github.com/nextcode4u/gloam-shell-theme-directory",
+      "configuration_license": "GPL-3.0-or-later",
+      "asset_license": "CC-BY-NC-SA-3.0 MadFanatic background/splash/preview adaptations; CC0-1.0 project-held equipment/control/UI-cue rights only; SIL OFL 1.1 fonts; CC-BY-4.0 music; underlying franchise rights reserved",
+      "credits": "themes/deoxys-signal/CREDITS.md",
+      "requires_gloam": "Gloam 1.3.0 or later with theme format 2",
+      "minimum_gloam_version": "1.3.0",
+      "preview": "themes/deoxys-signal/preview.png",
+      "home_preview": "themes/deoxys-signal/home-preview.png",
+      "settings_preview": "themes/deoxys-signal/settings-preview.png"
     }
   ]
 }
