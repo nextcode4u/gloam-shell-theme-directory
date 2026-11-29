@@ -1698,6 +1698,131 @@
         ]
       ],
       "art_note": "The background panels are cropped and composed from the painted scene inset and object artwork in the retained generated icon atlas. Source crop rectangles are recorded in config/fandom-themes.json. Icons are agent-assisted generated raster fan artwork."
+    },
+    "beyond-the-walls": {
+      "name": "Beyond the Walls",
+      "inspiration": "Attack on Titan",
+      "style": "military",
+      "layout": "dossier",
+      "tabs": "numbered",
+      "view": "extended",
+      "size": "small",
+      "colors": [
+        "#222f33",
+        "#394b4f",
+        "#9cacaa",
+        "#fff2d6",
+        "#dbe1d0",
+        "#c7d8c4",
+        "#382a18"
+      ],
+      "body": "ibmplexsanscondensed",
+      "heading": "cinzel",
+      "music_source": "phosphor",
+      "splash": "gate",
+      "description": "Survey Corps leather, weathered stone, pine green, brass and scarf-red accents.",
+      "scope": "Attack on Titan, Mikasa, Survey Corps, Wings of Freedom, ODM equipment and the walls.",
+      "reference_url": "",
+      "artwork": "generated-raster",
+      "ambient_role": "game",
+      "icon_boxes": [
+        [
+          0,
+          0,
+          315,
+          316
+        ],
+        [
+          315,
+          0,
+          630,
+          316
+        ],
+        [
+          630,
+          0,
+          946,
+          316
+        ],
+        [
+          946,
+          0,
+          1261,
+          316
+        ],
+        [
+          0,
+          316,
+          315,
+          623
+        ],
+        [
+          315,
+          316,
+          628,
+          623
+        ],
+        [
+          628,
+          316,
+          946,
+          623
+        ],
+        [
+          946,
+          316,
+          1261,
+          623
+        ],
+        [
+          0,
+          623,
+          315,
+          935
+        ],
+        [
+          315,
+          623,
+          630,
+          935
+        ],
+        [
+          630,
+          623,
+          946,
+          935
+        ],
+        [
+          946,
+          623,
+          1261,
+          935
+        ],
+        [
+          0,
+          935,
+          315,
+          1247
+        ],
+        [
+          315,
+          935,
+          630,
+          1247
+        ],
+        [
+          630,
+          935,
+          946,
+          1247
+        ],
+        [
+          946,
+          935,
+          1261,
+          1247
+        ]
+      ]
     }
   }
 }

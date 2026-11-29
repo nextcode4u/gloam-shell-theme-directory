@@ -1,6 +1,14 @@
 {
   "format": 1,
   "sources": {
+    "source/art/fandom/beyond-the-walls-icons.png": {
+      "sha256": "63743e83e69c50229d506a8f5d26d27041855c8a4f293ccdaaa990a8a90a90bb",
+      "origin": "Agent-assisted generated raster master; see theme credits for any crop/composition adaptations"
+    },
+    "source/art/fandom/beyond-the-walls-panorama.png": {
+      "sha256": "ea90add930f57613ec0914073046e19e1e4850f0b48530670b17f885435139bd",
+      "origin": "Agent-assisted generated raster master; see theme credits for any crop/composition adaptations"
+    },
     "source/art/fandom/crystal-temple-icons.png": {
       "sha256": "35920843be8e26ab95a6f099b0ced26b6491325124c0178f66f34db5b1aae2dc",
       "origin": "Agent-assisted generated raster master; see theme credits for any crop/composition adaptations"

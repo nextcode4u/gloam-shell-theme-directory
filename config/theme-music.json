@@ -933,6 +933,22 @@
       "start_seconds": 32.0,
       "crossfade_seconds": 1.0,
       "wav_sha256": "62af0176acf3374bfcc57bc63d91a28bfecfe9eb7ed4c4aee7252c6ed8b605ef"
+    },
+    "beyond-the-walls": {
+      "title": "Concentration",
+      "artist": "Kevin MacLeod",
+      "isrc": "USUAN1700022",
+      "bpm": null,
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700022",
+      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Concentration.mp3",
+      "source_sha256": "cf0bf5d2fb3dbaf6dd2e8db07fff3b31eee9d3d1d121f99f68c01209ef03e4b5",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "instruments": "Synths, Electric Piano",
+      "seconds": 30,
+      "start_seconds": 12,
+      "crossfade_seconds": 1.5,
+      "wav_sha256": "056b7307abe605ffc7b0a57321738974d124a93961c5994d15b35fa8c97b3a8f"
     }
   }
 }
