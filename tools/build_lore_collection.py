@@ -66,7 +66,7 @@ def configuration(theme):
     if s["layout"] == "scene":
         p["layout"].pop("tabs_position")
         p["layout"].update(
-            scene_cover_x="16",
+            scene_cover_x="184" if theme == "death-city" else "16",
             scene_cover_y="40",
             scene_cover_width="52",
             scene_cover_height="68",
@@ -148,6 +148,13 @@ are not physical DSi LCD measurements. See [credits](CREDITS.md) and [music](MUS
 """,
         encoding="utf-8",
     )
+    art_note = (
+        "The background and icon masters were generated with the built-in image tool, "
+        "visually reviewed, and prepared as raster assets for the DSi."
+        if s.get("artwork") == "generated-raster"
+        else "The background and icon masters are original editable vector illustrations, "
+        "prepared as raster assets for the DSi."
+    )
     (folder / "CREDITS.md").write_text(
         f"""# {s['name']} — credits
 
@@ -156,9 +163,8 @@ Unofficial {s['inspiration']} fan interpretation by nextcode4u / Gloam project
 
 ## Artwork
 
-The background and icon masters were created for this pack using original editable vector drawings and, for the Persona/Fullmetal
-backgrounds, the built-in image generation tool, then prepared for the DSi. Retained masters
-and SHA-256 hashes are under `source/art/lore/` and `config/lore-art.json`.
+{art_note} Retained masters and SHA-256 hashes are under
+`source/art/lore/` and `config/lore-art.json`.
 No game rips, television frames or franchise audio are included. Franchise names,
 characters and underlying rights remain with their owners. CC0-1.0 applies only
 to project-held rights in the new artwork and UI cues, not franchise rights:
@@ -190,6 +196,36 @@ original synthesized effects. The splash uses retained artwork and has no audio.
     )
 
 
+def icon_crop_boxes(spec, size):
+    """Validate source-space crops before Pillow can silently pad outside art."""
+    width, height = size
+    boxes = spec.get("icon_boxes")
+    if boxes is None:
+        return [
+            (
+                x * width // 4,
+                y * height // 4,
+                (x + 1) * width // 4,
+                (y + 1) * height // 4,
+            )
+            for y in range(4)
+            for x in range(4)
+        ]
+    if not isinstance(boxes, list) or len(boxes) != 16:
+        raise ValueError("Icon atlas needs exactly sixteen crop rectangles")
+    for box in boxes:
+        if (
+            not isinstance(box, list)
+            or len(box) != 4
+            or any(type(value) is not int for value in box)
+        ):
+            raise ValueError("Icon crops need four integer coordinates")
+        x0, y0, x1, y1 = box
+        if not (0 <= x0 < x1 <= width and 0 <= y0 < y1 <= height):
+            raise ValueError("Icon crop falls outside its retained atlas")
+    return boxes
+
+
 def build(theme, gloam, download=False):
     verify_art(theme)
     folder = ROOT / "themes" / theme
@@ -211,16 +247,9 @@ def build(theme, gloam, download=False):
             )
     with Image.open(ROOT / f"source/art/lore/{theme}-icons.png") as master:
         master = master.convert("RGBA")
+        boxes = icon_crop_boxes(SPECS[theme], master.size)
         for name, index in CELLS.items():
-            x, y = index % 4, index // 4
-            tile = master.crop(
-                (
-                    x * master.width // 4,
-                    y * master.height // 4,
-                    (x + 1) * master.width // 4,
-                    (y + 1) * master.height // 4,
-                )
-            )
+            tile = master.crop(boxes[index])
             image = native_icon(tile)
             if name == "missing":
                 from PIL import ImageDraw

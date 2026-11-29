@@ -280,9 +280,10 @@ ten runtime packs. Individual downloads are also prepared by the gallery builder
 
 ## Lore collection
 
-Nine independent fan packs use `config/lore-themes.json`. Their editable vector
-masters and two retained generated panoramas live under `source/art/lore/`;
-`config/lore-art.json` pins each source. Prompts and rejected drafts are excluded.
+Nine independent fan packs use `config/lore-themes.json`. Retained background
+and icon masters live under `source/art/lore/`; `config/lore-art.json` pins each
+source. The `artwork` field records whether a pack uses generated raster artwork
+or editable vectors. Prompts and rejected drafts are excluded.
 
 ```sh
 python tools/build_lore_collection.py --gloam /path/to/gloam
@@ -290,17 +291,17 @@ python tools/render_previews.py --gloam /path/to/gloam --only midnight-channel g
 python tools/package_collection.py
 ```
 
-`tools/lore_vector_art.py` exports the editable SVG masters with CairoSVG.
-`tools/fandom_objects.py`, `tools/fandom_scenes.py` and `tools/bikini_bottom_art.py`
-keep the franchise-specific drawings separate from runtime packaging.
-CairoSVG 2.8.2 from `requirements-dev.txt` preserves clipping and gradients.
-`death_city_art.py` owns Death City’s moon, academy and story objects.
-The moon master follows the supplied visual reference; that reference bitmap
-is not embedded or distributed.
-Normal pack builds use the retained PNGs and need no SVG renderer or image service.
-After an intentional source edit, review the native artwork and refresh its hash.
-Licensed recorded music and its original attribution remain pinned in the shared
-music manifest. `dist/gloam-lore-themes.zip` contains all nine runtime packs; the
-gallery also generates individual ZIPs. Native renderer checks exercise every
-view/icon-size combination, settings and controls, preview/apply/cancel and
-Reduced motion. Hardware readability still requires a physical DSi check.
+Background masters contain two equal 4:3 paintings stacked vertically. Icon
+masters contain a four-by-four grid on transparent alpha. Generated spacing can
+vary: `python tools/split_lore_atlas.py --apply` records candidate source crops
+in `icon_boxes`. Review these in the native previews; the tool measures gaps and
+does not alter artwork. Normal builds fit each crop into a 32px icon. Death City's moon crop
+also supplies its small header accent. Scene layout reserves the right preview
+box in that pack so it does not cover the painted moon on the left.
+
+Normal builds use the retained PNGs and need no SVG renderer or image service.
+After replacing a master, inspect its native preview and refresh its source hash.
+Licensed recordings and their attribution remain pinned in the music manifest.
+`dist/gloam-lore-themes.zip` contains all nine runtime packs; the gallery also
+prepares individual ZIPs. Native renderer checks cover all views and icon sizes,
+settings, preview/apply/cancel and Reduced motion. Check readability on a DSi too.

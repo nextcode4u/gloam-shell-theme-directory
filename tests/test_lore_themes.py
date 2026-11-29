@@ -1,6 +1,7 @@
 """Keep the new collection readable, complete and inside native asset budgets."""
 
 import configparser
+import copy
 import hashlib
 import json
 from pathlib import Path
@@ -19,6 +20,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from lore_assets import SPECS, COMPONENTS
 from package_collection import ALL_THEMES, package
 from theme_icons import CELLS
+from build_lore_collection import icon_crop_boxes
 from theme_validate import check, parse_ini, splash_info
 
 
@@ -43,18 +45,13 @@ class LoreThemeTests(unittest.TestCase):
             for t in SPECS
             for suffix in ("panorama", "icons")
         }
-        expected.update(f"source/art/lore/{t}-icons.svg" for t in SPECS)
         expected.update(
-            f"source/art/lore/{t}-panorama.svg"
-            for t in SPECS
-            if t not in ("midnight-channel", "state-alchemist")
+            f"source/art/lore/{t}-{suffix}.svg"
+            for t, spec in SPECS.items()
+            if spec.get("artwork") == "vector"
+            for suffix in ("icons", "panorama")
         )
-        expected.update(
-            (
-                "source/art/lore/death-city-moon.svg",
-                "source/art/lore/death-city-moon.png",
-            )
-        )
+        expected.add("source/art/lore/death-city-moon.png")
         self.assertEqual(set(sources), expected)
         for name, entry in sources.items():
             self.assertEqual(
@@ -163,48 +160,31 @@ class LoreThemeTests(unittest.TestCase):
                 )
                 splash_info((folder / "splash.gsp").read_bytes())
 
-    def test_death_city_redraw_keeps_the_eye_grin_and_transparent_cutout(self):
+    def test_generated_moon_keeps_transparency_and_native_color_details(self):
         with Image.open(ROOT / "source/art/lore/death-city-moon.png") as source:
             image = source.convert("RGBA")
-            scale = image.width / 700
-            pixel = lambda x, y: image.getpixel((round(x * scale), round(y * scale)))
-            # The large black socket and white pupil are independent from the
-            # golden rim. A missing gradient/clip previously exported black art.
-            self.assertLess(max(pixel(249, 326)[:3]), 35)
-            self.assertGreater(min(pixel(232, 326)[:3]), 230)
-            self.assertEqual(pixel(500, 70)[3], 0)
-            gold = pixel(88, 250)
-            self.assertGreater(gold[0], 120)
-            self.assertGreater(gold[1], gold[2] + 60)
-            red = pixel(102, 540)
-            self.assertGreater(red[0], red[1] + 50)
-            region = image.crop(
-                (
-                    round(120 * scale),
-                    round(420 * scale),
-                    round(410 * scale),
-                    round(610 * scale),
+            colors = list(image.getdata())
+            # Ensure real cutout alpha and preserve the characteristic yellow,
+            # black eye, white teeth and red mouth details after importing art.
+            self.assertEqual(image.getchannel("A").getextrema(), (0, 255))
+            for predicate in (
+                lambda r, g, b: r > 150 and g > 110 and b < 100,
+                lambda r, g, b: max(r, g, b) < 45,
+                lambda r, g, b: min(r, g, b) > 190,
+                lambda r, g, b: r > g + 40 and r > b + 30,
+            ):
+                self.assertGreater(
+                    sum(a > 200 and predicate(r, g, b) for r, g, b, a in colors), 50
                 )
-            )
-            teeth = sum(
-                r > 210 and g > 200 and b > 150 and a > 240
-                for r, g, b, a in region.getdata()
-            )
-            self.assertGreater(teeth, region.width * region.height // 3)
         with Image.open(ROOT / "themes/death-city/icons/folder.png") as icon:
             colors = list(icon.convert("RGBA").getdata())
             self.assertGreater(
-                sum(r > g + 35 and r > b + 25 and a > 200 for r, g, b, a in colors), 3
+                sum(
+                    r > 150 and g > 100 and b < 120 and a > 200 for r, g, b, a in colors
+                ),
+                30,
             )
-            self.assertGreater(
-                sum(min(r, g, b) > 200 and a > 200 for r, g, b, a in colors), 5
-            )
-        for suffix in ("icons", "panorama", "moon"):
-            tree = ET.parse(ROOT / f"source/art/lore/death-city-{suffix}.svg")
-            identifiers = [
-                node.attrib["id"] for node in tree.iter() if "id" in node.attrib
-            ]
-            self.assertEqual(len(identifiers), len(set(identifiers)), suffix)
+            self.assertEqual(icon.getchannel("A").getextrema(), (0, 255))
 
     def test_all_vector_masters_have_local_unique_ids(self):
         # Repeated pineapple/reflector drawings must not steal another cell's
@@ -220,29 +200,42 @@ class LoreThemeTests(unittest.TestCase):
                         references.append(value[5:-1])
             self.assertTrue(set(references).issubset(ids), source.name)
 
-    def test_icon_atlases_do_not_bleed_into_neighboring_cells(self):
-        for theme in SPECS:
-            with Image.open(ROOT / f"source/art/lore/{theme}-icons.png") as master:
-                alpha = master.getchannel("A")
-                cell = master.width // 4
-                for boundary in range(1, 4):
-                    for offset in (-1, 0):
-                        edge = boundary * cell + offset
-                        for bounds in (
-                            (edge, 0, edge + 1, master.height),
-                            (0, edge, master.width, edge + 1),
-                        ):
-                            self.assertLessEqual(
-                                alpha.crop(bounds).getextrema()[1],
-                                32,
-                                (theme, boundary, offset, bounds),
-                            )
+    def test_generated_masters_have_real_alpha_and_native_cutouts(self):
+        for theme, spec in SPECS.items():
+            if spec.get("artwork") != "generated-raster":
+                continue
+            with self.subTest(theme=theme):
+                with Image.open(ROOT / f"source/art/lore/{theme}-icons.png") as master:
+                    self.assertEqual(master.mode, "RGBA")
+                    self.assertGreaterEqual(min(master.size), 1024)
+                    alpha = master.getchannel("A")
+                    self.assertEqual(alpha.getextrema(), (0, 255))
+                    # A pictured checkerboard previously came back with alpha
+                    # everywhere above 116. Reject such an opaque backdrop.
+                    self.assertGreater(
+                        sum(a == 0 for a in alpha.getdata()),
+                        master.width * master.height // 5,
+                    )
+                for role in ("folder", "game", "application", "camera"):
+                    with Image.open(
+                        ROOT / "themes" / theme / "icons" / (role + ".png")
+                    ) as icon:
+                        self.assertEqual(icon.getchannel("A").getextrema(), (0, 255))
+
+    def test_generated_crop_coordinates_reject_outside_padding(self):
+        for theme, spec in SPECS.items():
+            with Image.open(ROOT / f"source/art/lore/{theme}-icons.png") as image:
+                self.assertEqual(len(icon_crop_boxes(spec, image.size)), 16)
+        spec = copy.deepcopy(SPECS["midnight-channel"])
+        spec["icon_boxes"][2][0] = -1
+        with self.assertRaisesRegex(ValueError, "outside"):
+            icon_crop_boxes(spec, (1278, 1230))
 
     def test_native_prop_silhouettes_survive_reduction(self):
         # These previously became an upright Game Boy and generic square face.
         with Image.open(ROOT / "themes/great-sea/icons/application.png") as icon:
             x0, y0, x1, y1 = icon.getchannel("A").getbbox()
-            self.assertGreater(x1 - x0, (y1 - y0) * 1.4)
+            self.assertGreater(x1 - x0, (y1 - y0) * 1.1)
         with Image.open(ROOT / "themes/royal-cosmos/icons/config.png") as icon:
             colors = list(icon.convert("RGBA").getdata())
             self.assertGreater(

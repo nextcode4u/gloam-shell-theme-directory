@@ -28,7 +28,26 @@
       "description": "Rainy Inaba broadcasts, CRT controls and bold television graphics.",
       "scope": "Persona 4: rainy Inaba, the Midnight Channel, Teddie, Investigation Team glasses, school bag and television equipment.",
       "header": "Midnight TV",
-      "reference_url": "https://persona.atlus.com/p4g/?lang=en"
+      "reference_url": "https://persona.atlus.com/p4g/?lang=en",
+      "artwork": "generated-raster",
+      "icon_boxes": [
+        [0, 0, 319, 345],
+        [319, 0, 614, 345],
+        [614, 0, 959, 345],
+        [959, 0, 1278, 345],
+        [0, 345, 319, 640],
+        [319, 345, 639, 640],
+        [639, 345, 958, 640],
+        [958, 345, 1278, 640],
+        [0, 640, 319, 928],
+        [319, 640, 639, 928],
+        [639, 640, 958, 928],
+        [958, 640, 1278, 928],
+        [0, 928, 320, 1230],
+        [320, 928, 639, 1230],
+        [639, 928, 958, 1230],
+        [958, 928, 1278, 1230]
+      ]
     },
     "great-sea": {
       "name": "Great Sea",
@@ -56,7 +75,26 @@
       ],
       "description": "An illustrated ocean voyage with nautical charts and cel-shaded instruments.",
       "scope": "The Wind Waker: Outset Island, King of Red Lions, Wind Waker baton, Picto Box, sea charts and the horizontal GBA Tingle Tuner.",
-      "reference_url": "https://www.zeldadungeon.net/gallery/displayimage.php?pid=8930"
+      "reference_url": "https://www.zeldadungeon.net/gallery/displayimage.php?pid=8930",
+      "artwork": "generated-raster",
+      "icon_boxes": [
+        [0, 0, 315, 324],
+        [315, 0, 630, 324],
+        [630, 0, 946, 324],
+        [946, 0, 1261, 324],
+        [0, 324, 315, 623],
+        [315, 324, 630, 623],
+        [630, 324, 946, 623],
+        [946, 324, 1261, 623],
+        [0, 623, 315, 931],
+        [315, 623, 630, 931],
+        [630, 623, 946, 931],
+        [946, 623, 1261, 931],
+        [0, 931, 315, 1247],
+        [315, 931, 630, 1247],
+        [630, 931, 946, 1247],
+        [946, 931, 1261, 1247]
+      ]
     },
     "royal-cosmos": {
       "name": "Royal Cosmos",
@@ -84,7 +122,26 @@
       ],
       "description": "Toy planets, colorful presents and rounded royal controls.",
       "scope": "Katamari series: the Prince, Ichigo, the King of All Cosmos, Royal Presents and a rolling Katamari. Small household objects follow the collectible-toy style.",
-      "reference_url": "https://www.bandainamcoent.asia/hk-tc/news/20230210-02"
+      "reference_url": "https://www.bandainamcoent.asia/hk-tc/news/20230210-02",
+      "artwork": "generated-raster",
+      "icon_boxes": [
+        [0, 0, 317, 334],
+        [317, 0, 634, 334],
+        [634, 0, 944, 334],
+        [944, 0, 1269, 334],
+        [0, 334, 317, 627],
+        [317, 334, 636, 627],
+        [636, 334, 953, 627],
+        [953, 334, 1269, 627],
+        [0, 627, 276, 922],
+        [276, 627, 635, 922],
+        [635, 627, 952, 922],
+        [952, 627, 1269, 922],
+        [0, 922, 295, 1240],
+        [295, 922, 622, 1240],
+        [622, 922, 931, 1240],
+        [931, 922, 1269, 1240]
+      ]
     },
     "egadd-lab": {
       "name": "E. Gadd's Lab",
@@ -112,7 +169,8 @@
       ],
       "description": "Ghostly laboratory glass, brass equipment and Poltergust-red details.",
       "scope": "Original Luigi's Mansion: E. Gadd, his laboratory, Poltergust 3000, Game Boy Horror, Boos, gallery frames and keys. No Gooigi or later vacuum models.",
-      "reference_url": "https://www.mariowiki.com/Poltergust_3000"
+      "reference_url": "https://www.mariowiki.com/Poltergust_3000",
+      "artwork": "vector"
     },
     "death-city": {
       "name": "Death City",
@@ -141,7 +199,26 @@
       "description": "A toothy yellow moon over a layered Death City skyline, DWMA architecture, dark cutout cards and red-stitched controls.",
       "scope": "Soul Eater: the supplied grinning moon reference, Death City and DWMA, Death mask, Soul scythe, Blair hat and soul orbs.",
       "header": "DEATH CITY",
-      "reference_url": "https://souleater.fandom.com/wiki/Death_Weapon_Meister_Academy"
+      "reference_url": "https://souleater.fandom.com/wiki/Death_Weapon_Meister_Academy",
+      "artwork": "generated-raster",
+      "icon_boxes": [
+        [0, 0, 313, 325],
+        [313, 0, 627, 325],
+        [627, 0, 940, 325],
+        [940, 0, 1254, 325],
+        [0, 325, 313, 627],
+        [313, 325, 627, 627],
+        [627, 325, 940, 627],
+        [940, 325, 1254, 627],
+        [0, 627, 298, 940],
+        [298, 627, 627, 940],
+        [627, 627, 940, 940],
+        [940, 627, 1254, 940],
+        [0, 940, 313, 1254],
+        [313, 940, 627, 1254],
+        [627, 940, 938, 1254],
+        [938, 940, 1254, 1254]
+      ]
     },
     "celestial-brush": {
       "name": "Celestial Brush",
@@ -169,7 +246,26 @@
       ],
       "description": "Ink-brush landscapes, vermilion lacquer and drifting blossoms.",
       "scope": "Okami: Amaterasu as a white wolf with red markings and Divine Retribution, Issun, Celestial Brush, scrolls and Konohana.",
-      "reference_url": "https://www.okaminow.org/okami/characters/"
+      "reference_url": "https://www.okaminow.org/okami/characters/",
+      "artwork": "generated-raster",
+      "icon_boxes": [
+        [0, 0, 317, 322],
+        [317, 0, 657, 322],
+        [657, 0, 944, 322],
+        [944, 0, 1268, 322],
+        [0, 322, 310, 638],
+        [310, 322, 634, 638],
+        [634, 322, 942, 638],
+        [942, 322, 1268, 638],
+        [0, 638, 306, 920],
+        [306, 638, 629, 920],
+        [629, 638, 937, 920],
+        [937, 638, 1268, 920],
+        [0, 920, 290, 1240],
+        [290, 920, 633, 1240],
+        [633, 920, 906, 1240],
+        [906, 920, 1268, 1240]
+      ]
     },
     "bikini-bottom": {
       "name": "Bikini Bottom",
@@ -197,7 +293,26 @@
       ],
       "description": "Undersea cartoon scenery, order-slip cards and coral controls.",
       "scope": "SpongeBob SquarePants: Conch Street in rock/moai/pineapple order, Jellyfish Fields, Gary, Magic Conch, ordinary silver spatula, net and Krabby Patty.",
-      "reference_url": "https://spongebob.fandom.com/wiki/Conch_Street/gallery"
+      "reference_url": "https://spongebob.fandom.com/wiki/Conch_Street/gallery",
+      "artwork": "generated-raster",
+      "icon_boxes": [
+        [0, 0, 316, 321],
+        [316, 0, 632, 321],
+        [632, 0, 949, 321],
+        [949, 0, 1265, 321],
+        [0, 321, 316, 643],
+        [316, 321, 632, 643],
+        [632, 321, 949, 643],
+        [949, 321, 1265, 643],
+        [0, 643, 316, 932],
+        [316, 643, 632, 932],
+        [632, 643, 949, 932],
+        [949, 643, 1265, 932],
+        [0, 932, 316, 1243],
+        [316, 932, 632, 1243],
+        [632, 932, 927, 1243],
+        [927, 932, 1265, 1243]
+      ]
     },
     "aperture-chamber": {
       "name": "Aperture Chamber",
@@ -226,7 +341,26 @@
       "description": "Clean test-chamber panels with orange/blue portals and worn edges.",
       "scope": "Portal 2: Aperture test chambers, Weighted Companion Cube, white-shell portal device, Wheatley, sentry turret, camera, radio and paired portals.",
       "header": "Aperture",
-      "reference_url": "https://www.thinkwithportals.com/media.php"
+      "reference_url": "https://www.thinkwithportals.com/media.php",
+      "artwork": "generated-raster",
+      "icon_boxes": [
+        [0, 0, 315, 312],
+        [315, 0, 633, 312],
+        [633, 0, 946, 312],
+        [946, 0, 1261, 312],
+        [0, 312, 315, 667],
+        [315, 312, 630, 667],
+        [630, 312, 946, 667],
+        [946, 312, 1261, 667],
+        [0, 667, 315, 935],
+        [315, 667, 630, 935],
+        [630, 667, 946, 935],
+        [946, 667, 1261, 935],
+        [0, 935, 315, 1247],
+        [315, 935, 630, 1247],
+        [630, 935, 946, 1247],
+        [946, 935, 1261, 1247]
+      ]
     },
     "state-alchemist": {
       "name": "State Alchemist",
@@ -254,7 +388,26 @@
       ],
       "description": "Military enamel, brass rivets and red-coat accents around alchemy artwork.",
       "scope": "Fullmetal Alchemist: Brotherhood: Alphonse armor, Edward automail, State Alchemist silver watch, Flamel symbol, research notes and workshop tools. The city/study scenes are original interpretations, not exact locations.",
-      "reference_url": "https://fma.fandom.com/wiki/Alphonse_Elric/Gallery"
+      "reference_url": "https://fma.fandom.com/wiki/Alphonse_Elric/Gallery",
+      "artwork": "generated-raster",
+      "icon_boxes": [
+        [0, 0, 315, 326],
+        [315, 0, 630, 326],
+        [630, 0, 946, 326],
+        [946, 0, 1261, 326],
+        [0, 326, 315, 630],
+        [315, 326, 630, 630],
+        [630, 326, 946, 630],
+        [946, 326, 1261, 630],
+        [0, 630, 310, 930],
+        [310, 630, 630, 930],
+        [630, 630, 955, 930],
+        [955, 630, 1261, 930],
+        [0, 930, 310, 1247],
+        [310, 930, 630, 1247],
+        [630, 930, 946, 1247],
+        [946, 930, 1261, 1247]
+      ]
     }
   }
 }

@@ -5,9 +5,8 @@ Unofficial Katamari Damacy fan interpretation by nextcode4u / Gloam project
 
 ## Artwork
 
-The background and icon masters were created for this pack using original editable vector drawings and, for the Persona/Fullmetal
-backgrounds, the built-in image generation tool, then prepared for the DSi. Retained masters
-and SHA-256 hashes are under `source/art/lore/` and `config/lore-art.json`.
+The background and icon masters were generated with the built-in image tool, visually reviewed, and prepared as raster assets for the DSi. Retained masters and SHA-256 hashes are under
+`source/art/lore/` and `config/lore-art.json`.
 No game rips, television frames or franchise audio are included. Franchise names,
 characters and underlying rights remain with their owners. CC0-1.0 applies only
 to project-held rights in the new artwork and UI cues, not franchise rights:

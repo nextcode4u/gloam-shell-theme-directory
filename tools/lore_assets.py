@@ -122,23 +122,6 @@ def death_city_component(name):
     return coverage(image)
 
 
-def death_city_ambient(frame):
-    # Reuse the detailed authored face; a tiny eyelid changes, not the backdrop.
-    from PIL import ImageOps
-
-    with Image.open(ROOT / "source/art/lore/death-city-moon.png") as source:
-        face = ImageOps.contain(
-            source.convert("RGBA"), (28, 28), Image.Resampling.LANCZOS
-        )
-    image = Image.new("RGBA", (32, 32))
-    image.alpha_composite(face, ((32 - face.width) // 2, (32 - face.height) // 2))
-    if frame in (6, 7):
-        draw = ImageDraw.Draw(image)
-        draw.ellipse((9, 13, 13, 17), fill="#d7ba3a")
-        draw.arc((9, 13, 13, 16), 10, 170, fill="#17140e", width=1)
-    return image
-
-
 def component(theme, name):
     if theme == "death-city":
         return death_city_component(name)
@@ -272,27 +255,11 @@ def reading_surface(theme, screen):
 
 
 def ambient(theme, frame):
-    if theme == "death-city":
-        return death_city_ambient(frame)
-    if theme == "aperture-chamber":
-        # An iris has eight broad blades, not a ring of generic activity dots.
-        image = Image.new("RGBA", (128, 128))
-        d = ImageDraw.Draw(image)
-        for i in range(8):
-            angle = i * math.tau / 8 + frame * math.tau / 64
-            points = []
-            for radius, offset in [(51, 0), (51, 0.58), (22, 1.04), (22, 0.35)]:
-                points.append(
-                    (
-                        64 + math.cos(angle + offset) * radius,
-                        64 + math.sin(angle + offset) * radius,
-                    )
-                )
-            d.polygon(points, fill=color("#66838d"))
-        return image.resize((32, 32), Image.Resampling.LANCZOS)
     # Reuse each pack's retained object art, with a bounded 1px float or rotation.
     # All eight prepared frames are still loaded once; no runtime file decoding.
     role = {
+        "death-city": "folder",
+        "aperture-chamber": "system-menu",
         "midnight-channel": "video",
         "great-sea": "system-menu",
         "royal-cosmos": "folder",
@@ -305,7 +272,7 @@ def ambient(theme, frame):
         sprite = ImageOps.contain(
             source.convert("RGBA"), (27, 27), Image.Resampling.LANCZOS
         )
-    if theme in ("royal-cosmos", "state-alchemist"):
+    if theme in ("royal-cosmos", "state-alchemist", "aperture-chamber"):
         sprite = sprite.rotate(frame * 45, resample=Image.Resampling.BICUBIC)
     image = Image.new("RGBA", (32, 32))
     bob = round(math.sin(frame * math.tau / 8))
