@@ -519,10 +519,45 @@ def render(project, sample="browser", view=None, selected=1, guides=False):
             icon(project, "folder", size), (x + (w - size) // 2, y + (h - size) // 2)
         )
         if composition == "scene":
-            skin(project, top, "panel", (7, 121, 249, 151), p["surface"])
-            text(d, (11, 123), "Adventure", p["text"], 232, size=13)
+            heading_height = (d.theme_fonts.get("heading") or ({}, 12))[1]
+            body_height = (d.theme_fonts.get("ui") or ({}, 12))[1]
+            icons = layout.get("tab_style") == "icons"
+            height = heading_height + 8 if icons else 34
+            padding = 4 if icons else (height - heading_height - body_height - 2) // 2
+            bottom_edge = 140 if icons else 153
+            panel_y = bottom_edge - height
+            heading_pack = d.theme_fonts.get("heading")
+            name_width = (
+                sum(heading_pack[0][ord(c)][0] for c in "Adventure")
+                if heading_pack
+                else 63
+            )
+            width = min(244, max(24, name_width + 12)) if icons else 244
+            x = (256 - width) // 2
+            skin(
+                project,
+                top,
+                "panel",
+                (x, panel_y, x + width, bottom_edge),
+                p["surface"],
+            )
+            text(
+                d,
+                (x + 6, panel_y + padding),
+                "Adventure",
+                p["text"],
+                width - 12,
+                size=13,
+            )
             if layout.get("tab_style") != "icons":
-                text(d, (11, 138), "FOLDER / Y: details", p["muted"], 232, size=9)
+                text(
+                    d,
+                    (12, panel_y + padding + heading_height + 2),
+                    "FOLDER / Y: details",
+                    p["muted"],
+                    232,
+                    size=9,
+                )
         elif boxes:
             tx, ty, tw, _ = boxes["title"]
             text(d, (tx, ty + 2), "Adventure", p["text"], tw, size=13)
