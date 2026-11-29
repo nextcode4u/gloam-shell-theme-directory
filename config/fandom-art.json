@@ -29,6 +29,14 @@
       "sha256": "14be3b83b1272a78c2b4a8090e34ec41de5b2faa3137d3c3b4dedb6ce69e4f18",
       "origin": "Agent-assisted generated raster master; see theme credits for any crop/composition adaptations"
     },
+    "source/art/fandom/mockingjay-icons.png": {
+      "sha256": "e77f7983525b650dba9f9fe2f633bb31c42c27c4ccf98ed95f294b814b36e489",
+      "origin": "Agent-assisted generated raster master; see theme credits for any crop/composition adaptations"
+    },
+    "source/art/fandom/mockingjay-panorama.png": {
+      "sha256": "05387294d150e97b4ff5b15f276339e615e36d2293e9ab050a0be07fba08bcd9",
+      "origin": "Agent-assisted generated raster master; see theme credits for any crop/composition adaptations"
+    },
     "source/art/fandom/night-shift-icons.png": {
       "sha256": "4acaf7f7bb900933ebfab525b81de45b04ff0c076491cb3b6af8f82aed23095d",
       "origin": "Agent-assisted generated raster master; see theme credits for any crop/composition adaptations"

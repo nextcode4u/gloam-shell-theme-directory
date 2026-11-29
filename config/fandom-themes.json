@@ -793,6 +793,131 @@
         ]
       ],
       "art_note": "The background panels are cropped and composed from the painted scene inset and object artwork in the retained generated icon atlas. Source crop rectangles are recorded in config/fandom-themes.json. Icons are agent-assisted generated raster fan artwork."
+    },
+    "mockingjay": {
+      "name": "Mockingjay",
+      "inspiration": "The Hunger Games",
+      "style": "metal",
+      "layout": "poster",
+      "tabs": "numbered",
+      "view": "extended",
+      "size": "medium",
+      "colors": [
+        "#212b2d",
+        "#374747",
+        "#a7aca0",
+        "#fff1d0",
+        "#dedfc8",
+        "#e5bd70",
+        "#342b18"
+      ],
+      "body": "literata",
+      "heading": "cinzel",
+      "music_source": "vesper",
+      "splash": "ember",
+      "description": "Forest slate, weathered metal, ember red and mockingjay gold.",
+      "scope": "District 12, Katniss, the mockingjay, bow, woodland and weathered field supplies.",
+      "reference_url": "",
+      "artwork": "generated-raster",
+      "ambient_role": "game",
+      "icon_boxes": [
+        [
+          0,
+          0,
+          315,
+          336
+        ],
+        [
+          315,
+          0,
+          630,
+          336
+        ],
+        [
+          630,
+          0,
+          946,
+          336
+        ],
+        [
+          946,
+          0,
+          1261,
+          336
+        ],
+        [
+          0,
+          336,
+          315,
+          633
+        ],
+        [
+          315,
+          336,
+          630,
+          633
+        ],
+        [
+          630,
+          336,
+          946,
+          633
+        ],
+        [
+          946,
+          336,
+          1261,
+          633
+        ],
+        [
+          0,
+          633,
+          315,
+          932
+        ],
+        [
+          315,
+          633,
+          630,
+          932
+        ],
+        [
+          630,
+          633,
+          946,
+          932
+        ],
+        [
+          946,
+          633,
+          1261,
+          932
+        ],
+        [
+          0,
+          932,
+          315,
+          1247
+        ],
+        [
+          315,
+          932,
+          630,
+          1247
+        ],
+        [
+          630,
+          932,
+          946,
+          1247
+        ],
+        [
+          946,
+          932,
+          1261,
+          1247
+        ]
+      ]
     }
   }
 }

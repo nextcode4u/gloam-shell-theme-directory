@@ -821,6 +821,22 @@
       "start_seconds": 24,
       "crossfade_seconds": 1.5,
       "wav_sha256": "5ee57bebebe738acb02ba609fcb36422855e84aeb76bbd145bf9ae068fc9e852"
+    },
+    "mockingjay": {
+      "title": "Danse Morialta",
+      "artist": "Kevin MacLeod",
+      "isrc": "USUAN1200026",
+      "bpm": 70,
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200026",
+      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Danse%20Morialta.mp3",
+      "source_sha256": "8f49ab8553a58269332201269db43ee46c09a49dac348a72fa8cc7834b32424e",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "instruments": "Piano",
+      "seconds": 27.428571428571427,
+      "start_seconds": 13.714285714285714,
+      "crossfade_seconds": 0.3,
+      "wav_sha256": "15bc50ca47d271163a90e2770b8d082d5ef2beb3f52ef999bcec69ed856ec172"
     }
   }
 }
