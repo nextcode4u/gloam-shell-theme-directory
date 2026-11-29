@@ -1,6 +1,14 @@
 {
   "format": 1,
   "sources": {
+    "source/art/fandom/crystal-temple-icons.png": {
+      "sha256": "35920843be8e26ab95a6f099b0ced26b6491325124c0178f66f34db5b1aae2dc",
+      "origin": "Agent-assisted generated raster master; see theme credits for any crop/composition adaptations"
+    },
+    "source/art/fandom/crystal-temple-panorama.png": {
+      "sha256": "a5071299bbae9868eb8092a4de84f933d89e7ec8b7e06abd3e787cd998bd0543",
+      "origin": "Agent-assisted generated raster master; see theme credits for any crop/composition adaptations"
+    },
     "source/art/fandom/digital-circus-icons.png": {
       "sha256": "90da93c04cbd96b6be8fec531703ac062c8ecd5de8bc40e576d1d875374b4985",
       "origin": "Agent-assisted generated raster master; see theme credits for any crop/composition adaptations"

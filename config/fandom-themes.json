@@ -1558,6 +1558,146 @@
           1246
         ]
       ]
+    },
+    "crystal-temple": {
+      "name": "Crystal Temple",
+      "inspiration": "Steven Universe",
+      "style": "gem",
+      "layout": "gallery",
+      "tabs": "icons",
+      "view": "extended",
+      "size": "medium",
+      "colors": [
+        "#243449",
+        "#3b4c64",
+        "#a4b4c9",
+        "#fff4dc",
+        "#dce3ec",
+        "#efc0dc",
+        "#3a291f"
+      ],
+      "body": "quicksand",
+      "heading": "delius",
+      "music_source": "aero-glass",
+      "splash": "gems",
+      "description": "Gemstone bevels, beach-sunset peach, seafoam and indigo.",
+      "scope": "Steven Universe, Beach City, Crystal Temple, Steven shield, Pearl spear, Lion and warp-pad gemstones.",
+      "reference_url": "",
+      "artwork": "generated-raster",
+      "ambient_role": "game",
+      "icon_boxes": [
+        [
+          0,
+          0,
+          315,
+          312
+        ],
+        [
+          315,
+          0,
+          630,
+          312
+        ],
+        [
+          630,
+          0,
+          946,
+          312
+        ],
+        [
+          946,
+          0,
+          1261,
+          312
+        ],
+        [
+          0,
+          312,
+          315,
+          623
+        ],
+        [
+          315,
+          312,
+          630,
+          623
+        ],
+        [
+          630,
+          312,
+          946,
+          623
+        ],
+        [
+          946,
+          312,
+          1261,
+          623
+        ],
+        [
+          0,
+          623,
+          315,
+          935
+        ],
+        [
+          315,
+          623,
+          630,
+          935
+        ],
+        [
+          630,
+          623,
+          946,
+          935
+        ],
+        [
+          946,
+          623,
+          1261,
+          935
+        ],
+        [
+          0,
+          935,
+          315,
+          1247
+        ],
+        [
+          315,
+          935,
+          630,
+          1247
+        ],
+        [
+          630,
+          935,
+          946,
+          1247
+        ],
+        [
+          946,
+          935,
+          1261,
+          1247
+        ]
+      ],
+      "background_crops": [
+        [
+          990,
+          382,
+          1228,
+          541
+        ],
+        [
+          990,
+          382,
+          1228,
+          541
+        ]
+      ],
+      "art_note": "The background panels are cropped and composed from the painted scene inset and object artwork in the retained generated icon atlas. Source crop rectangles are recorded in config/fandom-themes.json. Icons are agent-assisted generated raster fan artwork."
     }
   }
 }

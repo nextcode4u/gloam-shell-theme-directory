@@ -917,6 +917,22 @@
       "start_seconds": 11.707317073170731,
       "crossfade_seconds": 0.3,
       "wav_sha256": "162d08e25111a02e4d167d5357d20194874e59863ae8c143922ee9c7d8b61dd5"
+    },
+    "crystal-temple": {
+      "title": "Dreams Become Real",
+      "artist": "Kevin MacLeod",
+      "isrc": "USUAN1500027",
+      "bpm": 60,
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500027",
+      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Dreams%20Become%20Real.mp3",
+      "source_sha256": "a8ea5df5f969ed8d898af7fe07eb4712233f03e9d83f7ebcc88d1c851f3171b0",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "instruments": "Piano, Synths",
+      "seconds": 32.0,
+      "start_seconds": 32.0,
+      "crossfade_seconds": 1.0,
+      "wav_sha256": "62af0176acf3374bfcc57bc63d91a28bfecfe9eb7ed4c4aee7252c6ed8b605ef"
     }
   }
 }
