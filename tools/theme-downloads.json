@@ -15,7 +15,7 @@
     {
       "path": "tools/theme_schema.py",
       "size": 8324,
-      "sha256": "35a6d88328a7403de2fbbea6fac13ec96e93b04f0eca3df846ff5553fcd221f6"
+      "sha256": "d688fb7dcc62d8bdf745e3d9b9cc0e87d5a100bf81ad2c715aba2242f0fa9e79"
     },
     {
       "path": "tools/theme_validate.py",
@@ -29,8 +29,8 @@
     },
     {
       "path": "tools/theme_preview.py",
-      "size": 32290,
-      "sha256": "1b9eda91d3ce51faa81cb2e6d9353aef2a43d353bdaea23267f71d0c5782a5a7"
+      "size": 34978,
+      "sha256": "23228a74e03529bd5c535361bd406906af5d35d1b1f7c7ec2fe30d6f52bf1939"
     },
     {
       "path": "tools/theme_studio/index.html",
@@ -99,8 +99,8 @@
     },
     {
       "path": "docs/THEME_STUDIO.md",
-      "size": 17799,
-      "sha256": "e9e9e07e99538d3c5428e539660f62ca1a7f3c7edb875cf5dd8a3e7c3fc3973e"
+      "size": 17780,
+      "sha256": "5253aa46b0e20ec2009154e90e3cd2985ca42a27417488df082b4f8575edccac"
     },
     {
       "path": "LICENSE",

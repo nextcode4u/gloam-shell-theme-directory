@@ -118,7 +118,7 @@ SCHEMA = {
     },
     "components": {
         "directory": path("Optional 32×32 nine-slice / status / control PNGs."),
-        "border": number(0, 12, "6"),
+        "border": number(0, 12, "8"),
         "alpha": choice("binary coverage", "coverage"),
         "fill": choice("stretch tile", "stretch"),
         "controls": choice("off on", "on"),

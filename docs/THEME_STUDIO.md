@@ -95,7 +95,7 @@ effect over existing artwork. Imported source masters remain in the project.
 | Backgrounds | Image import, contain/cover/stretch/native fit, crop anchor, opacity and smooth/nearest resampling; separate wallpapers, reading surfaces and shade maps. |
 | Artwork editor | Brush, eraser, flood fill, line, rectangle, ellipse, gradient, text, eyedropper and layer movement. Visibility, opacity, blending, duplication and reordering; resize, rotate/flip, alpha quantization, PNG export and pixel/nine-slice guides. |
 | Icons | All file/system/tab slots; PNG import, geometric starters, pixel editing, sprite-sheet import/export and copying an asset to multiple slots. |
-| Components | All skin/status/control slots; independent artwork and paper/linen/glass/metal/wood/flat/gradient recipes; border, fill, controls and coverage settings. |
+| Components | All skin/status/control slots; texture recipes, screen-anchored material maps, tile/stretch fill, borders, controls and transparency. |
 | Fonts | Prepared DSFONT import or proportional TTF/OTF conversion with separate body/heading metrics, baseline, variable weight and bounded bearing adjustment. |
 | Audio | WAV conversion, mono mixdown, resampling, trim range, gain, fades and circular loop crossfade. Optional FFmpeg on PATH adds MP3/OGG/FLAC/M4A inputs. Embedded playback controls audition the result. |
 | Motion | Separate Play/Stop demonstrations for the 16×16 header accent and brief selection-edge gleam; GIF/PNG conversion, uniform frame timing and feedback controls. |

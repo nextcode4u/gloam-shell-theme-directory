@@ -244,46 +244,132 @@ def heading(draw, xy, value, fill, width=236):
     text(draw, (xy[0], xy[1] - (height - 12) // 2), value, fill, width, size=13)
 
 
+SLICED_SKINS = (
+    "header",
+    "footer",
+    "panel",
+    "row-selected",
+    "tab-selected",
+    "card",
+    "card-selected",
+    "row",
+    "icon-frame",
+    "artwork-frame",
+)
+
+
+@lru_cache(maxsize=16)
+def material_field(data):
+    """Decode the same opaque four-bit, screen-anchored shades as Gloam."""
+    with Image.open(io.BytesIO(data)) as image:
+        if image.size != (256, 192):
+            return None
+        image = image.convert("RGBA")
+        if image.getchannel("A").getextrema() != (255, 255):
+            return None
+        return tuple(
+            (77 * r + 150 * g + 29 * b) >> 12 for r, g, b, _ in image.getdata()
+        )
+
+
+def skin_material(project, name):
+    if name not in SLICED_SKINS[:8]:
+        return None
+    options = project.data["config"].get("components", {})
+    choices = (
+        ("focus_material", "material")
+        if name in ("row-selected", "card-selected")
+        else ("material",)
+    )
+    for option in choices:
+        relative = options.get(option)
+        if not relative:
+            continue
+        try:
+            field = material_field(inside(project.theme, relative).read_bytes())
+            if field is not None:
+                return field
+        except (OSError, ValueError):
+            continue
+    return None
+
+
+@lru_cache(maxsize=128)
+def slice_positions(length, border, tiled):
+    """Keep source trim intact even when the destination is shorter than it."""
+    edge = min(border, length // 2)
+    result = []
+    for position in range(length):
+        if edge and position < edge:
+            source = 0 if edge == 1 else position * (border - 1) // (edge - 1)
+        elif edge and position >= length - edge:
+            source = (
+                31
+                if edge == 1
+                else 32
+                - border
+                + (position - length + edge) * (border - 1) // (edge - 1)
+            )
+        elif tiled:
+            source = border + (position - edge) % (32 - 2 * border)
+        else:
+            source = border + (position - edge) * (32 - 2 * border) // (
+                length - 2 * edge
+            )
+        result.append(source)
+    return tuple(result)
+
+
 def skin(project, screen, name, box, fallback):
-    config = project.data["config"]
-    directory = config.get("components", {}).get("directory", "")
-    relative = directory + "/" + name + ".png"
-    path = inside(project.theme, relative) if directory else None
+    options = project.data["config"].get("components", {})
+    directory = options.get("directory", "")
+    path = inside(project.theme, directory + "/" + name + ".png") if directory else None
+    x, y, right, bottom = box
+    width, height = right - x, bottom - y
+    if width <= 0 or height <= 0:
+        return
     if not path or not path.is_file():
         if fallback is not None:
-            ImageDraw.Draw(screen).rectangle(box, fill=fallback)
+            ImageDraw.Draw(screen).rectangle(
+                (x, y, right - 1, bottom - 1), fill=fallback
+            )
         return
-    with Image.open(path) as source:
-        source = source.convert("RGBA")
+    with Image.open(path) as image:
+        source = image.convert("RGBA")
     if source.size != (32, 32):
         return
-    b = int(config.get("components", {}).get("border", "6"))
-    x, y, right, bottom = box
-    w, h = right - x, bottom - y
-    b = min(b, w // 2, h // 2)
-    if config.get("components", {}).get("alpha") == "coverage":
+    if options.get("alpha") == "coverage":
         source.putalpha(source.getchannel("A").point(lambda a: round(a / 85) * 85))
     else:
         source.putalpha(source.getchannel("A").point(lambda a: 255 if a >= 128 else 0))
-    if not b:
-        screen.alpha_composite(source.resize((w, h)), (x, y))
-        return
-    for sy, sh, dy, dh in (
-        (0, b, 0, b),
-        (b, 32 - 2 * b, b, h - 2 * b),
-        (32 - b, b, h - b, b),
-    ):
-        for sx, sw, dx, dw in (
-            (0, b, 0, b),
-            (b, 32 - 2 * b, b, w - 2 * b),
-            (32 - b, b, w - b, b),
-        ):
-            if dw <= 0 or dh <= 0:
-                continue
-            piece = source.crop((sx, sy, sx + sw, sy + sh)).resize(
-                (dw, dh), Image.Resampling.NEAREST
-            )
-            screen.alpha_composite(piece, (x + dx, y + dy))
+    border = int(options.get("border", "8"))
+    tiled = options.get("fill") == "tile" and name in SLICED_SKINS
+    columns = slice_positions(width, border, tiled)
+    rows = slice_positions(height, border, tiled)
+    field = skin_material(project, name) if source.getpixel((16, 16))[3] else None
+    base = tuple(c >> 3 for c in source.getpixel((16, 16))[:3])
+    shades = [
+        tuple(max(0, min(31, c + shade - 8)) * 255 // 31 for c in base)
+        for shade in range(16)
+    ]
+    pixels = []
+    samples = source.load()
+    for row, source_y in enumerate(rows):
+        for column, source_x in enumerate(columns):
+            r, g, b, alpha = samples[source_x, source_y]
+            xx, yy = x + column, y + row
+            if (
+                field is not None
+                and alpha
+                and (r >> 3, g >> 3, b >> 3) == base
+                and 0 <= xx < 256
+                and 0 <= yy < 192
+            ):
+                r, g, b = shades[field[yy * 256 + xx]]
+            pixels.append((r, g, b, alpha))
+    patch = Image.new("RGBA", (width, height))
+    patch.putdata(pixels)
+    screen.alpha_composite(patch, (x, y))
 
 
 def icon(project, name, size=32):
