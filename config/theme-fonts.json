@@ -1081,6 +1081,24 @@
         "height": 16,
         "edge_shift": 2
       }
+    },
+    "half-blood": {
+      "body": {
+        "family": "sourcesans3",
+        "weight": 500,
+        "size": 12,
+        "baseline": 10,
+        "height": 12,
+        "edge_shift": 2
+      },
+      "heading": {
+        "family": "cinzel",
+        "weight": 650,
+        "size": 11,
+        "baseline": 14,
+        "height": 16,
+        "edge_shift": 2
+      }
     }
   }
 }

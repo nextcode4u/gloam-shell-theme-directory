@@ -918,6 +918,131 @@
           1247
         ]
       ]
+    },
+    "half-blood": {
+      "name": "Camp Half-Blood",
+      "inspiration": "Percy Jackson",
+      "style": "wave",
+      "layout": "gallery",
+      "tabs": "labels",
+      "view": "extended",
+      "size": "medium",
+      "colors": [
+        "#152f3d",
+        "#254858",
+        "#88afb6",
+        "#fff2d5",
+        "#d3e1da",
+        "#a4decc",
+        "#382918"
+      ],
+      "body": "sourcesans3",
+      "heading": "cinzel",
+      "music_source": "deep-sea-observatory",
+      "splash": "tide",
+      "description": "Bronze, sea blue, orange camp accents and warm marble; a lake-side composition.",
+      "scope": "Camp Half-Blood, Percy Jackson, Poseidon, Riptide, bronze drachma, winged shoes and golden fleece.",
+      "reference_url": "",
+      "artwork": "generated-raster",
+      "ambient_role": "game",
+      "icon_boxes": [
+        [
+          0,
+          0,
+          315,
+          311
+        ],
+        [
+          315,
+          0,
+          631,
+          311
+        ],
+        [
+          631,
+          0,
+          946,
+          311
+        ],
+        [
+          946,
+          0,
+          1262,
+          311
+        ],
+        [
+          0,
+          311,
+          315,
+          623
+        ],
+        [
+          315,
+          311,
+          631,
+          623
+        ],
+        [
+          631,
+          311,
+          946,
+          623
+        ],
+        [
+          946,
+          311,
+          1262,
+          623
+        ],
+        [
+          0,
+          623,
+          315,
+          934
+        ],
+        [
+          315,
+          623,
+          631,
+          934
+        ],
+        [
+          631,
+          623,
+          946,
+          934
+        ],
+        [
+          946,
+          623,
+          1262,
+          934
+        ],
+        [
+          0,
+          934,
+          315,
+          1246
+        ],
+        [
+          315,
+          934,
+          631,
+          1246
+        ],
+        [
+          631,
+          934,
+          946,
+          1246
+        ],
+        [
+          946,
+          934,
+          1262,
+          1246
+        ]
+      ]
     }
   }
 }

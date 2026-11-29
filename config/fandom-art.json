@@ -21,6 +21,14 @@
       "sha256": "142d098ff23024cd9a0cdaa50946c037aba8391e40da5ce34c76663a45bb174b",
       "origin": "https://www.newgrounds.com/art/view/pevianimations/classic-sonic-free-to-use-artwork; CC BY-NC-SA 3.0"
     },
+    "source/art/fandom/half-blood-icons.png": {
+      "sha256": "82eb06150e60fc475908f799f7b466088df40444dcb902a092c0bf5418b0b903",
+      "origin": "Agent-assisted generated raster master; see theme credits for any crop/composition adaptations"
+    },
+    "source/art/fandom/half-blood-panorama.png": {
+      "sha256": "1eebaeec38772138f3f420d269188e35a9f19361979432cca73fb10a299141e0",
+      "origin": "Agent-assisted generated raster master; see theme credits for any crop/composition adaptations"
+    },
     "source/art/fandom/hidden-leaf-icons.png": {
       "sha256": "fa51f3d2a0acf40c9b8d4441d1ac71ebaf6e861343f6b44c362cdfb592d7eb01",
       "origin": "Agent-assisted generated raster master; see theme credits for any crop/composition adaptations"
