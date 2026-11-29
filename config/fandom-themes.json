@@ -653,6 +653,146 @@
         "license_file": "source/art/fandom/CC-BY-NC-SA-3.0.txt",
         "adaptation": "Resized character cutout used for the game/tab icon and splash foreground. Those assets, composed splash and relevant previews retain CC BY-NC-SA 3.0."
       }
+    },
+    "night-shift": {
+      "name": "Night Shift",
+      "inspiration": "Five Nights at Freddy’s",
+      "style": "camera",
+      "layout": "dossier",
+      "tabs": "numbered",
+      "view": "list",
+      "size": "small",
+      "colors": [
+        "#171d22",
+        "#2d373e",
+        "#8a9b9a",
+        "#faf0d4",
+        "#d5ddcd",
+        "#c6df9c",
+        "#312517"
+      ],
+      "body": "ibmplexsanscondensed",
+      "heading": "barlowsemicondensed",
+      "music_source": "nerv-interface",
+      "splash": "surveillance",
+      "description": "Security-office controls, faded party colors, brass and readable CCTV panels.",
+      "scope": "Original Freddy Fazbear pizza-stage details, CCTV equipment, office fan, guard records and party trim.",
+      "reference_url": "",
+      "artwork": "generated-raster",
+      "ambient_role": "game",
+      "icon_boxes": [
+        [
+          0,
+          0,
+          315,
+          321
+        ],
+        [
+          315,
+          0,
+          630,
+          321
+        ],
+        [
+          630,
+          0,
+          946,
+          321
+        ],
+        [
+          946,
+          0,
+          1261,
+          321
+        ],
+        [
+          0,
+          321,
+          315,
+          628
+        ],
+        [
+          315,
+          321,
+          630,
+          628
+        ],
+        [
+          630,
+          321,
+          946,
+          628
+        ],
+        [
+          946,
+          321,
+          1261,
+          628
+        ],
+        [
+          0,
+          628,
+          315,
+          930
+        ],
+        [
+          315,
+          628,
+          630,
+          930
+        ],
+        [
+          630,
+          628,
+          946,
+          930
+        ],
+        [
+          946,
+          628,
+          1261,
+          930
+        ],
+        [
+          0,
+          930,
+          315,
+          1247
+        ],
+        [
+          315,
+          930,
+          630,
+          1247
+        ],
+        [
+          630,
+          930,
+          931,
+          1247
+        ],
+        [
+          931,
+          930,
+          1261,
+          1247
+        ]
+      ],
+      "background_crops": [
+        [
+          983,
+          370,
+          1202,
+          544
+        ],
+        [
+          983,
+          370,
+          1202,
+          544
+        ]
+      ],
+      "art_note": "The background panels are cropped and composed from the painted scene inset and object artwork in the retained generated icon atlas. Source crop rectangles are recorded in config/fandom-themes.json. Icons are agent-assisted generated raster fan artwork."
     }
   }
 }

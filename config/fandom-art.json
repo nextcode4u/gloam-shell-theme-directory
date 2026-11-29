@@ -29,6 +29,14 @@
       "sha256": "14be3b83b1272a78c2b4a8090e34ec41de5b2faa3137d3c3b4dedb6ce69e4f18",
       "origin": "Agent-assisted generated raster master; see theme credits for any crop/composition adaptations"
     },
+    "source/art/fandom/night-shift-icons.png": {
+      "sha256": "4acaf7f7bb900933ebfab525b81de45b04ff0c076491cb3b6af8f82aed23095d",
+      "origin": "Agent-assisted generated raster master; see theme credits for any crop/composition adaptations"
+    },
+    "source/art/fandom/night-shift-panorama.png": {
+      "sha256": "0451ae1f59b367e28538d7eaf9fe458527c4c0a50cc0096483f6c297fc7340d6",
+      "origin": "Agent-assisted generated raster master; see theme credits for any crop/composition adaptations"
+    },
     "source/art/fandom/overworld-icons.png": {
       "sha256": "b347f28347a00ae84a2018f49222c0a00bebe03366930a19ad48e5d602835cd3",
       "origin": "Agent-assisted generated raster master; see theme credits for any crop/composition adaptations"

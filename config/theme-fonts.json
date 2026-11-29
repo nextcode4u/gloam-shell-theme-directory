@@ -1047,6 +1047,22 @@
         "height": 16,
         "edge_shift": 2
       }
+    },
+    "night-shift": {
+      "body": {
+        "family": "ibmplexsanscondensed",
+        "size": 12,
+        "baseline": 10,
+        "height": 12,
+        "edge_shift": 2
+      },
+      "heading": {
+        "family": "barlowsemicondensed",
+        "size": 15,
+        "baseline": 14,
+        "height": 16,
+        "edge_shift": 2
+      }
     }
   }
 }

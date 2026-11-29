@@ -805,6 +805,22 @@
       "start_seconds": 24,
       "crossfade_seconds": 1.5,
       "wav_sha256": "7d7bca170336000ff76866bdde21c8ddc0afaed59755f583095123a99b5392f4"
+    },
+    "night-shift": {
+      "title": "Hitman",
+      "artist": "Kevin MacLeod",
+      "isrc": "USUAN1300013",
+      "bpm": "76",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300013",
+      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Hitman.mp3",
+      "source_sha256": "005d6e28345e3c50a0715f5cf887c4cf02c3fa70910cdacc312bf348a3f2a647",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "instruments": "Basses, Violins, Choir, Percussion",
+      "seconds": 30,
+      "start_seconds": 24,
+      "crossfade_seconds": 1.5,
+      "wav_sha256": "5ee57bebebe738acb02ba609fcb36422855e84aeb76bbd145bf9ae068fc9e852"
     }
   }
 }
