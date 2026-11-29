@@ -110,8 +110,9 @@ def verify_art(theme):
         if theme == "death-city"
         else ("panorama", "icons")
     )
-    for suffix in suffixes:
-        name = f"source/art/lore/{theme}-{suffix}.png"
+    names = [f"source/art/lore/{theme}-{suffix}.png" for suffix in suffixes]
+    names.extend(SPECS[theme].get("icon_overrides", {}).values())
+    for name in names:
         if (
             hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
             != sources[name]["sha256"]
@@ -245,12 +246,18 @@ def build(theme, gloam, download=False):
             reading_surface(theme, screen).save(
                 folder / f"backgrounds/material-{screen}.png", optimize=True
             )
+    overrides = {}
+    for role, source in SPECS[theme].get("icon_overrides", {}).items():
+        if role not in CELLS:
+            raise ValueError("Unknown icon override role: " + role)
+        with Image.open(ROOT / source) as artwork:
+            overrides[CELLS[role]] = native_icon(artwork)
     with Image.open(ROOT / f"source/art/lore/{theme}-icons.png") as master:
         master = master.convert("RGBA")
         boxes = icon_crop_boxes(SPECS[theme], master.size)
         for name, index in CELLS.items():
             tile = master.crop(boxes[index])
-            image = native_icon(tile)
+            image = overrides[index].copy() if index in overrides else native_icon(tile)
             if name == "missing":
                 from PIL import ImageDraw
 

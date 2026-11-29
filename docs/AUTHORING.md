@@ -295,7 +295,9 @@ Background masters contain two equal 4:3 paintings stacked vertically. Icon
 masters contain a four-by-four grid on transparent alpha. Generated spacing can
 vary: `python tools/split_lore_atlas.py --apply` records candidate source crops
 in `icon_boxes`. Review these in the native previews; the tool measures gaps and
-does not alter artwork. Normal builds fit each crop into a 32px icon. Death City's moon crop
+does not alter artwork. Optional `icon_overrides` map a role such as `folder`
+to a separately pinned source PNG; roles sharing its atlas cell use that artwork
+too. Normal builds fit each crop into a 32px icon. Death City's moon crop
 also supplies its small header accent. Scene layout reserves the right preview
 box in that pack so it does not cover the painted moon on the left.
 

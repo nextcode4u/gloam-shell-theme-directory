@@ -52,6 +52,11 @@ class LoreThemeTests(unittest.TestCase):
             for suffix in ("icons", "panorama")
         )
         expected.add("source/art/lore/death-city-moon.png")
+        expected.update(
+            path
+            for spec in SPECS.values()
+            for path in spec.get("icon_overrides", {}).values()
+        )
         self.assertEqual(set(sources), expected)
         for name, entry in sources.items():
             self.assertEqual(

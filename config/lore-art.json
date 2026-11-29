@@ -84,6 +84,10 @@
     "source/art/lore/state-alchemist-panorama.png": {
       "sha256": "f09e07b2059bd1af71a22bcad8c7be35bc5d53029bfbd363661a2d501ee5aa54",
       "origin": "Built-in image generation; agent-assisted raster production master"
+    },
+    "source/art/lore/bikini-bottom-folder.png": {
+      "sha256": "a8a193ae2e6187aa4e78fd06a5f442de933788a4ef88f03c123b9e1b21038d89",
+      "origin": "Built-in image generation; painted lobster trap using the existing icon atlas as a style reference"
     }
   }
 }

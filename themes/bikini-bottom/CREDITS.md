@@ -12,7 +12,7 @@ characters and underlying rights remain with their owners. CC0-1.0 applies only
 to project-held rights in the new artwork and UI cues, not franchise rights:
 https://creativecommons.org/publicdomain/zero/1.0/
 
-Reference scope: SpongeBob SquarePants: Conch Street in rock/moai/pineapple order, Jellyfish Fields, Gary, Magic Conch, ordinary silver spatula, net and Krabby Patty.
+Reference scope: SpongeBob SquarePants: Conch Street in rock/moai/pineapple order, Jellyfish Fields, Gary, Magic Conch, ordinary silver spatula, net, Krabby Patty and a lobster-trap folder illustration.
 
 Visual references: https://spongebob.fandom.com/wiki/Conch_Street/gallery
 Reference images are not included in this pack.
