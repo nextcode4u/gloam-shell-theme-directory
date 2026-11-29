@@ -500,6 +500,159 @@
           1247
         ]
       ]
+    },
+    "green-hill": {
+      "name": "Green Hill",
+      "inspiration": "Sonic the Hedgehog",
+      "style": "speed",
+      "layout": "panorama",
+      "tabs": "icons",
+      "view": "extended",
+      "size": "medium",
+      "colors": [
+        "#103044",
+        "#204d60",
+        "#88bbbe",
+        "#fff5d7",
+        "#d2e9df",
+        "#ffcf63",
+        "#382d16"
+      ],
+      "body": "outfit",
+      "heading": "fredoka",
+      "music_source": "ink-exchange",
+      "splash": "rings",
+      "description": "Checkerboard earth, emerald grass, sky blue, red shoes and gold rings.",
+      "scope": "Classic Sonic, Green Hill checkerboard terrain, gold rings, Chaos Emeralds and item monitors.",
+      "reference_url": "",
+      "artwork": "generated-raster",
+      "ambient_role": "game",
+      "icon_boxes": [
+        [
+          0,
+          0,
+          316,
+          311
+        ],
+        [
+          316,
+          0,
+          631,
+          311
+        ],
+        [
+          631,
+          0,
+          947,
+          311
+        ],
+        [
+          947,
+          0,
+          1263,
+          311
+        ],
+        [
+          0,
+          311,
+          316,
+          623
+        ],
+        [
+          316,
+          311,
+          630,
+          623
+        ],
+        [
+          630,
+          311,
+          947,
+          623
+        ],
+        [
+          947,
+          311,
+          1263,
+          623
+        ],
+        [
+          0,
+          623,
+          316,
+          934
+        ],
+        [
+          316,
+          623,
+          631,
+          934
+        ],
+        [
+          631,
+          623,
+          947,
+          934
+        ],
+        [
+          947,
+          623,
+          1263,
+          934
+        ],
+        [
+          0,
+          934,
+          316,
+          1246
+        ],
+        [
+          316,
+          934,
+          631,
+          1246
+        ],
+        [
+          631,
+          934,
+          947,
+          1246
+        ],
+        [
+          947,
+          934,
+          1263,
+          1246
+        ]
+      ],
+      "background_crops": [
+        [
+          978,
+          375,
+          1236,
+          558
+        ],
+        [
+          653,
+          350,
+          905,
+          574
+        ]
+      ],
+      "art_note": "The background panels are cropped and composed from the painted scene inset and object artwork in the retained generated icon atlas. Source crop rectangles are recorded in config/fandom-themes.json. Icons are agent-assisted generated raster fan artwork.",
+      "icon_overrides": {
+        "game": "source/art/fandom/green-hill-sonic.png"
+      },
+      "borrowed_art": {
+        "artist": "Amitzy",
+        "title": "Classic Sonic FREE-TO-USE Artwork",
+        "source": "https://www.newgrounds.com/art/view/pevianimations/classic-sonic-free-to-use-artwork",
+        "download_url": "https://art.ngfiles.com/comments/996000/iu_996723_8166153.webp",
+        "license": "CC BY-NC-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+        "license_file": "source/art/fandom/CC-BY-NC-SA-3.0.txt",
+        "adaptation": "Resized character cutout used for the game/tab icon and splash foreground. Those assets, composed splash and relevant previews retain CC BY-NC-SA 3.0."
+      }
     }
   }
 }

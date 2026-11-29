@@ -789,6 +789,22 @@
       "start_seconds": 11.294117647058824,
       "crossfade_seconds": 0.3,
       "wav_sha256": "e8379abe0b1f8929c64cae6a06dab7aedc06930adfc90c068bd5addd8479f9c2"
+    },
+    "green-hill": {
+      "title": "Funkorama",
+      "artist": "Kevin MacLeod",
+      "isrc": "USUAN1100474",
+      "bpm": "101",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100474",
+      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Funkorama.mp3",
+      "source_sha256": "6be229815d85a0b99382b944d31098b882702c04ac7ad899e44ab7f8ba89b5ad",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "instruments": "Guitar, Bass, Drum Kit, Organ, Synth",
+      "seconds": 30,
+      "start_seconds": 24,
+      "crossfade_seconds": 1.5,
+      "wav_sha256": "7d7bca170336000ff76866bdde21c8ddc0afaed59755f583095123a99b5392f4"
     }
   }
 }
