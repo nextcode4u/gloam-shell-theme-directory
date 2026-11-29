@@ -16,7 +16,7 @@ from PIL import Image, ImageColor
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-from fandom_assets import SPECS, reading_surface
+from fandom_assets import SPECS, component, reading_surface
 from package_collection import package
 from splash_motion import render
 from theme_validate import check, parse_ini, splash_info
@@ -38,6 +38,16 @@ def contrast(a, b):
 
 
 class FandomCollectionTests(unittest.TestCase):
+    def test_panel_skins_keep_rounded_cutouts_and_a_readable_material_fill(self):
+        for theme, spec in SPECS.items():
+            with self.subTest(theme=theme):
+                panel = component(theme, "panel")
+                self.assertEqual(panel.getpixel((0, 0))[3], 0)
+                self.assertEqual(
+                    panel.getpixel((16, 16)),
+                    (*ImageColor.getrgb(spec["colors"][1]), 255),
+                )
+
     def test_reading_surfaces_protect_tabs_without_a_second_scene_panel(self):
         for theme, spec in SPECS.items():
             with self.subTest(theme=theme):

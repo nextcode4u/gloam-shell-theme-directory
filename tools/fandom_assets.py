@@ -124,11 +124,43 @@ def component(theme, name):
                 d.point((x, y), fill=rgba(color))
         else:
             d.line((6, 3, 25, 3), fill=rgba(c["text"], 170))
-    if name in ("header", "footer", "panel"):
-        # Continuous prepared texture supplies the detail across full-width bars.
-        im = Image.new(
-            "RGBA", (32, 32), rgba(c["background"], 255 if name == "panel" else 170)
+    if name == "panel":
+        # Scene titles and dialog explanations share this skin. Keep its fill
+        # opaque for text; matching surface ink enables the prepared material.
+        im = Image.new("RGBA", (32, 32))
+        d = ImageDraw.Draw(im)
+        radius = 2 if s == "block" else 6
+        d.rounded_rectangle(
+            (0, 0, 31, 31),
+            radius=radius,
+            fill=rgba(c["surface"]),
+            outline=rgba(c["line"], 170),
         )
+        d.line((7, 2, 24, 2), fill=rgba(c["text"], 85))
+        d.line((7, 29, 24, 29), fill=rgba(c["accent"], 85))
+        # Put details inside the fixed six-pixel corners so nine-slicing never
+        # stretches a rivet, jewel or colored stud across the reading area.
+        if s in ("camera", "metal", "military", "enamel", "radar"):
+            for x, y in ((4, 4), (27, 4), (4, 27), (27, 27)):
+                d.point((x, y), fill=rgba(c["text"], 170))
+                d.point((x + 1, y + 1), fill=rgba(c["background"]))
+        elif s in ("gem", "deco"):
+            for x, y in ((4, 4), (27, 27)):
+                d.line((x - 1, y, x + 1, y), fill=rgba(c["accent"], 170))
+                d.point((x, y - 1), fill=rgba(c["text"], 170))
+        elif s == "scroll":
+            for x in (2, 29):
+                d.line((x, 7, x, 24), fill=rgba("#d8b07a", 170))
+        elif s in ("circus", "elemental"):
+            colors = ("#ee7370", "#e6c66f", "#8bcfbd", "#c9b3e6")
+            for (x, y), color in zip(((4, 4), (27, 4), (4, 27), (27, 27)), colors):
+                d.point((x, y), fill=rgba(color))
+        elif s in ("speed", "wave"):
+            d.arc((2, 2, 10, 10), 180, 270, fill=rgba(c["accent"], 170))
+            d.arc((21, 21, 29, 29), 0, 90, fill=rgba(c["text"], 170))
+    elif name in ("header", "footer"):
+        # Continuous prepared texture supplies the detail across full-width bars.
+        im = Image.new("RGBA", (32, 32), rgba(c["background"], 170))
         d = ImageDraw.Draw(im)
         d.line((0, 31, 31, 31), fill=rgba(c["line"], 170))
         d.line((0, 0, 31, 0), fill=rgba(c["text"], 85))
@@ -202,8 +234,9 @@ def reading_surface(theme, screen):
         # Scene's live title panel is drawn by Gloam; don't bake a second one in.
         d.rounded_rectangle(
             (4, tabs_y - 2, 251, 175),
-            radius=4,
+            radius=8,
             fill=rgba(c["background"], 240),
+            outline=rgba(c["line"], 170),
         )
     return im
 
