@@ -13,7 +13,10 @@ characters and underlying rights remain with their owners. CC0-1.0 applies only
 to project-held rights in the new artwork and UI cues, not franchise rights:
 https://creativecommons.org/publicdomain/zero/1.0/
 
-Reference scope: Fullmetal Alchemist: Brotherhood: Amestris, Edward’s automail, Alphonse’s armor, Winry’s wrench and State Alchemist pocket watch.
+Reference scope: Fullmetal Alchemist: Brotherhood: Alphonse armor, Edward automail, State Alchemist silver watch, Flamel symbol, research notes and workshop tools. The city/study scenes are original interpretations, not exact locations.
+
+Visual references: https://fma.fandom.com/wiki/Alphonse_Elric/Gallery
+Reference images are not included in this pack.
 
 `tools/lore_assets.py` authors the military controls and bounded animation.
 `tools/build_lore_collection.py` prepares the pack. Code/configuration are

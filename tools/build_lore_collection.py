@@ -166,6 +166,9 @@ https://creativecommons.org/publicdomain/zero/1.0/
 
 Reference scope: {s['scope']}
 
+Visual references: {s['reference_url']}
+Reference images are not included in this pack.
+
 `tools/lore_assets.py` authors the {s['style']} controls and bounded animation.
 `tools/build_lore_collection.py` prepares the pack. Code/configuration are
 GPL-3.0-or-later; see the repository LICENSE. Normal rebuilds need no image service.

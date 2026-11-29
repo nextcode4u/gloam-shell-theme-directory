@@ -26,8 +26,9 @@
         "slide-left"
       ],
       "description": "Rainy Inaba broadcasts, CRT controls and bold television graphics.",
-      "scope": "Persona 4: Inaba, the Midnight Channel, Teddie and investigation equipment. No Persona 5 imagery.",
-      "header": "Midnight TV"
+      "scope": "Persona 4: rainy Inaba, the Midnight Channel, Teddie, Investigation Team glasses, school bag and television equipment.",
+      "header": "Midnight TV",
+      "reference_url": "https://persona.atlus.com/p4g/?lang=en"
     },
     "great-sea": {
       "name": "Great Sea",
@@ -54,7 +55,8 @@
         "slide-right"
       ],
       "description": "An illustrated ocean voyage with nautical charts and cel-shaded instruments.",
-      "scope": "The Wind Waker: the Great Sea, King of Red Lions, conductor baton, Picto Box and Tingle Tuner."
+      "scope": "The Wind Waker: Outset Island, King of Red Lions, Wind Waker baton, Picto Box, sea charts and the horizontal GBA Tingle Tuner.",
+      "reference_url": "https://www.zeldadungeon.net/gallery/displayimage.php?pid=8930"
     },
     "royal-cosmos": {
       "name": "Royal Cosmos",
@@ -81,7 +83,8 @@
         "fade-zoom"
       ],
       "description": "Toy planets, colorful presents and rounded royal controls.",
-      "scope": "Katamari Damacy: the Prince, Cousins, King of All Cosmos and rolling Katamari. Interface media symbols are original."
+      "scope": "Katamari series: the Prince, Ichigo, the King of All Cosmos, Royal Presents and a rolling Katamari. Small household objects follow the collectible-toy style.",
+      "reference_url": "https://www.bandainamcoent.asia/hk-tc/news/20230210-02"
     },
     "egadd-lab": {
       "name": "E. Gadd's Lab",
@@ -108,7 +111,8 @@
         "reveal-down"
       ],
       "description": "Ghostly laboratory glass, brass equipment and Poltergust-red details.",
-      "scope": "The original Luigi\u2019s Mansion: E. Gadd, Poltergust 3000 and Game Boy Horror; not the later Dark Moon equipment."
+      "scope": "Original Luigi's Mansion: E. Gadd, his laboratory, Poltergust 3000, Game Boy Horror, Boos, gallery frames and keys. No Gooigi or later vacuum models.",
+      "reference_url": "https://www.mariowiki.com/Poltergust_3000"
     },
     "death-city": {
       "name": "Death City",
@@ -135,8 +139,9 @@
         "slide-up"
       ],
       "description": "A toothy yellow moon over a layered Death City skyline, DWMA architecture, dark cutout cards and red-stitched controls.",
-      "scope": "Soul Eater: the supplied moon reference informs the ringed eye, projecting nose, broad grin and red drips. The scene depicts Death City and the DWMA; icons depict Soul in scythe/human form, Lord Death\u2019s three-holed mask, Blair\u2019s hat, soul orbs and gothic story objects. The reference bitmap is not embedded.",
-      "header": "DEATH CITY"
+      "scope": "Soul Eater: the supplied grinning moon reference, Death City and DWMA, Death mask, Soul scythe, Blair hat and soul orbs.",
+      "header": "DEATH CITY",
+      "reference_url": "https://souleater.fandom.com/wiki/Death_Weapon_Meister_Academy"
     },
     "celestial-brush": {
       "name": "Celestial Brush",
@@ -163,7 +168,8 @@
         "reveal"
       ],
       "description": "Ink-brush landscapes, vermilion lacquer and drifting blossoms.",
-      "scope": "Okami: Amaterasu, Divine Instruments, Issun and Celestial Brush imagery. No Zelda objects."
+      "scope": "Okami: Amaterasu as a white wolf with red markings and Divine Retribution, Issun, Celestial Brush, scrolls and Konohana.",
+      "reference_url": "https://www.okaminow.org/okami/characters/"
     },
     "bikini-bottom": {
       "name": "Bikini Bottom",
@@ -190,7 +196,8 @@
         "fade-zoom"
       ],
       "description": "Undersea cartoon scenery, order-slip cards and coral controls.",
-      "scope": "SpongeBob SquarePants: Bikini Bottom, Jellyfish Fields, pineapple house, golden spatula and conch shell."
+      "scope": "SpongeBob SquarePants: Conch Street in rock/moai/pineapple order, Jellyfish Fields, Gary, Magic Conch, ordinary silver spatula, net and Krabby Patty.",
+      "reference_url": "https://spongebob.fandom.com/wiki/Conch_Street/gallery"
     },
     "aperture-chamber": {
       "name": "Aperture Chamber",
@@ -217,8 +224,9 @@
         "slide-left"
       ],
       "description": "Clean test-chamber panels with orange/blue portals and worn edges.",
-      "scope": "Portal: Aperture test chambers, Companion Cube, surveillance cameras and personality cores. Not Rick and Morty.",
-      "header": "Aperture"
+      "scope": "Portal 2: Aperture test chambers, Weighted Companion Cube, white-shell portal device, Wheatley, sentry turret, camera, radio and paired portals.",
+      "header": "Aperture",
+      "reference_url": "https://www.thinkwithportals.com/media.php"
     },
     "state-alchemist": {
       "name": "State Alchemist",
@@ -245,7 +253,8 @@
         "reveal"
       ],
       "description": "Military enamel, brass rivets and red-coat accents around alchemy artwork.",
-      "scope": "Fullmetal Alchemist: Brotherhood: Amestris, Edward\u2019s automail, Alphonse\u2019s armor, Winry\u2019s wrench and State Alchemist pocket watch."
+      "scope": "Fullmetal Alchemist: Brotherhood: Alphonse armor, Edward automail, State Alchemist silver watch, Flamel symbol, research notes and workshop tools. The city/study scenes are original interpretations, not exact locations.",
+      "reference_url": "https://fma.fandom.com/wiki/Alphonse_Elric/Gallery"
     }
   }
 }

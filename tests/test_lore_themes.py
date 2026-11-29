@@ -206,6 +206,58 @@ class LoreThemeTests(unittest.TestCase):
             ]
             self.assertEqual(len(identifiers), len(set(identifiers)), suffix)
 
+    def test_all_vector_masters_have_local_unique_ids(self):
+        # Repeated pineapple/reflector drawings must not steal another cell's
+        # clip or gradient when the atlas is rendered as one SVG document.
+        for source in (ROOT / "source/art/lore").glob("*.svg"):
+            tree = ET.parse(source)
+            ids = [node.attrib["id"] for node in tree.iter() if "id" in node.attrib]
+            self.assertEqual(len(ids), len(set(ids)), source.name)
+            references = []
+            for node in tree.iter():
+                for value in node.attrib.values():
+                    if value.startswith("url(#") and value.endswith(")"):
+                        references.append(value[5:-1])
+            self.assertTrue(set(references).issubset(ids), source.name)
+
+    def test_icon_atlases_do_not_bleed_into_neighboring_cells(self):
+        for theme in SPECS:
+            with Image.open(ROOT / f"source/art/lore/{theme}-icons.png") as master:
+                alpha = master.getchannel("A")
+                cell = master.width // 4
+                for boundary in range(1, 4):
+                    for offset in (-1, 0):
+                        edge = boundary * cell + offset
+                        for bounds in (
+                            (edge, 0, edge + 1, master.height),
+                            (0, edge, master.width, edge + 1),
+                        ):
+                            self.assertLessEqual(
+                                alpha.crop(bounds).getextrema()[1],
+                                32,
+                                (theme, boundary, offset, bounds),
+                            )
+
+    def test_native_prop_silhouettes_survive_reduction(self):
+        # These previously became an upright Game Boy and generic square face.
+        with Image.open(ROOT / "themes/great-sea/icons/application.png") as icon:
+            x0, y0, x1, y1 = icon.getchannel("A").getbbox()
+            self.assertGreater(x1 - x0, (y1 - y0) * 1.4)
+        with Image.open(ROOT / "themes/royal-cosmos/icons/config.png") as icon:
+            colors = list(icon.convert("RGBA").getdata())
+            self.assertGreater(
+                sum(
+                    r > 130 and b > 80 and b > g * 1.1 and a > 200
+                    for r, g, b, a in colors
+                ),
+                10,
+            )
+        for theme in SPECS:
+            with self.subTest(theme=theme):
+                url = SPECS[theme].get("reference_url", "")
+                self.assertTrue(url.startswith("https://"))
+                self.assertIn(url, (ROOT / "themes" / theme / "CREDITS.md").read_text())
+
     def test_runtime_zip_keeps_credits_and_omits_authoring_files(self):
         with tempfile.TemporaryDirectory() as temp:
             out = Path(temp) / "collection.zip"

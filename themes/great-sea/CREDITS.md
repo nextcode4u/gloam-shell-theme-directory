@@ -13,7 +13,10 @@ characters and underlying rights remain with their owners. CC0-1.0 applies only
 to project-held rights in the new artwork and UI cues, not franchise rights:
 https://creativecommons.org/publicdomain/zero/1.0/
 
-Reference scope: The Wind Waker: the Great Sea, King of Red Lions, conductor baton, Picto Box and Tingle Tuner.
+Reference scope: The Wind Waker: Outset Island, King of Red Lions, Wind Waker baton, Picto Box, sea charts and the horizontal GBA Tingle Tuner.
+
+Visual references: https://www.zeldadungeon.net/gallery/displayimage.php?pid=8930
+Reference images are not included in this pack.
 
 `tools/lore_assets.py` authors the nautical controls and bounded animation.
 `tools/build_lore_collection.py` prepares the pack. Code/configuration are

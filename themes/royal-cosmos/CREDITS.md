@@ -13,7 +13,10 @@ characters and underlying rights remain with their owners. CC0-1.0 applies only
 to project-held rights in the new artwork and UI cues, not franchise rights:
 https://creativecommons.org/publicdomain/zero/1.0/
 
-Reference scope: Katamari Damacy: the Prince, Cousins, King of All Cosmos and rolling Katamari. Interface media symbols are original.
+Reference scope: Katamari series: the Prince, Ichigo, the King of All Cosmos, Royal Presents and a rolling Katamari. Small household objects follow the collectible-toy style.
+
+Visual references: https://www.bandainamcoent.asia/hk-tc/news/20230210-02
+Reference images are not included in this pack.
 
 `tools/lore_assets.py` authors the cosmos controls and bounded animation.
 `tools/build_lore_collection.py` prepares the pack. Code/configuration are

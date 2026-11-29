@@ -6,7 +6,7 @@ import wave
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageColor, ImageDraw
+from PIL import Image, ImageColor, ImageDraw, ImageOps
 from pop_culture_assets import COMPONENTS, coverage
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -251,9 +251,19 @@ def reading_surface(theme, screen):
     d.rectangle((3, 2, 252, 23), fill=color(c["background"], 205))
     d.rectangle((3, 176, 252, 191), fill=color(c["background"], 220))
     if screen == "top":
-        d.rounded_rectangle(
-            (5, 27, 250, 149), radius=7, fill=color(c["background"], 190)
-        )
+        layout = SPECS[theme]["layout"]
+        if layout == "scene":
+            # The native Scene title strip is below the illustration.
+            d.rectangle((5, 119, 250, 153), fill=color(c["background"], 235))
+        elif layout == "gallery":
+            d.rectangle((5, 27, 250, 44), fill=color(c["background"], 220))
+        elif layout in ("panorama", "journal"):
+            d.rectangle((5, 27, 250, 44), fill=color(c["background"], 205))
+            d.rectangle((5, 119, 250, 153), fill=color(c["background"], 220))
+        else:
+            d.rounded_rectangle(
+                (5, 27, 250, 149), radius=7, fill=color(c["background"], 190)
+            )
     else:
         d.rectangle((4, 25, 251, 42), fill=color(c["background"], 215))
         if theme == "midnight-channel":
@@ -264,39 +274,45 @@ def reading_surface(theme, screen):
 def ambient(theme, frame):
     if theme == "death-city":
         return death_city_ambient(frame)
-    c = palette(theme)
-    im = Image.new("RGBA", (32, 32))
-    d = ImageDraw.Draw(im)
-    ink, accent = color(c["text"]), color(c["accent"])
-    style = SPECS[theme]["style"]
-    phase = frame * math.pi / 4
-    if style == "television":
-        d.rounded_rectangle((3, 6, 28, 26), radius=4, outline=accent, width=3)
-        d.line((7, 10 + frame * 2, 24, 10 + frame * 2), fill=ink)
-    elif style in ("cosmos", "military", "chamber"):
+    if theme == "aperture-chamber":
+        # An iris has eight broad blades, not a ring of generic activity dots.
+        image = Image.new("RGBA", (128, 128))
+        d = ImageDraw.Draw(image)
         for i in range(8):
-            a = i * math.pi / 4 + phase / 4
-            x, y = 16 + int(10 * math.cos(a)), 16 + int(10 * math.sin(a))
-            d.ellipse((x - 2, y - 2, x + 2, y + 2), fill=accent if i != frame else ink)
-        if style == "military":
-            d.polygon([(16, 5), (6, 23), (26, 23), (16, 5)], outline=ink)
-    elif style in ("laboratory", "sponge"):
-        y = 8 + round(2 * math.sin(phase))
-        d.ellipse((8, y, 24, y + 16), fill=ink)
-        for x in (10, 16, 22):
-            d.line(
-                (x, y + 14, x + round(2 * math.sin(phase)), 29), fill=accent, width=2
-            )
-        d.ellipse((12, y + 5, 14, y + 8), fill=accent)
-    elif style == "brush":
-        for i in range(5):
-            a = i * math.tau / 5 + phase / 16
-            x, y = 16 + int(7 * math.cos(a)), 16 + int(7 * math.sin(a))
-            d.ellipse((x - 4, y - 4, x + 4, y + 4), fill=accent)
-        d.ellipse((14, 14, 18, 18), fill=ink)
-    else:
-        d.arc((2, 4, 28, 25), 10 + frame * 8, 300 + frame * 8, fill=accent, width=3)
-    return im
+            angle = i * math.tau / 8 + frame * math.tau / 64
+            points = []
+            for radius, offset in [(51, 0), (51, 0.58), (22, 1.04), (22, 0.35)]:
+                points.append(
+                    (
+                        64 + math.cos(angle + offset) * radius,
+                        64 + math.sin(angle + offset) * radius,
+                    )
+                )
+            d.polygon(points, fill=color("#66838d"))
+        return image.resize((32, 32), Image.Resampling.LANCZOS)
+    # Reuse each pack's retained object art, with a bounded 1px float or rotation.
+    # All eight prepared frames are still loaded once; no runtime file decoding.
+    role = {
+        "midnight-channel": "video",
+        "great-sea": "system-menu",
+        "royal-cosmos": "folder",
+        "egadd-lab": "game",
+        "celestial-brush": "application",
+        "bikini-bottom": "video",
+        "state-alchemist": "system",
+    }[theme]
+    with Image.open(ROOT / "themes" / theme / "icons" / (role + ".png")) as source:
+        sprite = ImageOps.contain(
+            source.convert("RGBA"), (27, 27), Image.Resampling.LANCZOS
+        )
+    if theme in ("royal-cosmos", "state-alchemist"):
+        sprite = sprite.rotate(frame * 45, resample=Image.Resampling.BICUBIC)
+    image = Image.new("RGBA", (32, 32))
+    bob = round(math.sin(frame * math.tau / 8))
+    image.alpha_composite(
+        sprite, ((32 - sprite.width) // 2, (32 - sprite.height) // 2 + bob)
+    )
+    return image
 
 
 def cues(theme, folder):

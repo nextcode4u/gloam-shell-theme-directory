@@ -13,7 +13,10 @@ characters and underlying rights remain with their owners. CC0-1.0 applies only
 to project-held rights in the new artwork and UI cues, not franchise rights:
 https://creativecommons.org/publicdomain/zero/1.0/
 
-Reference scope: Persona 4: Inaba, the Midnight Channel, Teddie and investigation equipment. No Persona 5 imagery.
+Reference scope: Persona 4: rainy Inaba, the Midnight Channel, Teddie, Investigation Team glasses, school bag and television equipment.
+
+Visual references: https://persona.atlus.com/p4g/?lang=en
+Reference images are not included in this pack.
 
 `tools/lore_assets.py` authors the television controls and bounded animation.
 `tools/build_lore_collection.py` prepares the pack. Code/configuration are

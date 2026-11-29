@@ -13,7 +13,10 @@ characters and underlying rights remain with their owners. CC0-1.0 applies only
 to project-held rights in the new artwork and UI cues, not franchise rights:
 https://creativecommons.org/publicdomain/zero/1.0/
 
-Reference scope: Okami: Amaterasu, Divine Instruments, Issun and Celestial Brush imagery. No Zelda objects.
+Reference scope: Okami: Amaterasu as a white wolf with red markings and Divine Retribution, Issun, Celestial Brush, scrolls and Konohana.
+
+Visual references: https://www.okaminow.org/okami/characters/
+Reference images are not included in this pack.
 
 `tools/lore_assets.py` authors the brush controls and bounded animation.
 `tools/build_lore_collection.py` prepares the pack. Code/configuration are
