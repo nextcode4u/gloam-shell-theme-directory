@@ -238,6 +238,12 @@ def theme_draw(project, image):
     return draw
 
 
+def heading(draw, xy, value, fill, width=236):
+    """Center the heading face on the same 12px baseline used by Gloam."""
+    height = (draw.theme_fonts.get("heading") or ({}, 12))[1]
+    text(draw, (xy[0], xy[1] - (height - 12) // 2), value, fill, width, size=13)
+
+
 def skin(project, screen, name, box, fallback):
     config = project.data["config"]
     directory = config.get("components", {}).get("directory", "")
@@ -466,13 +472,13 @@ def render(project, sample="browser", view=None, selected=1, guides=False):
     top, bottom = output
     for screen in output:
         if layout.get("chrome", "full") == "full":
-            skin(project, screen, "header", (5, 4, 251, 26), None)
-            skin(project, screen, "footer", (5, 173, 251, 190), None)
+            skin(project, screen, "header", (4, 2, 252, 24), None)
+            skin(project, screen, "footer", (4, 176, 252, 192), None)
     d = theme_draw(project, top)
     header = config.get("theme", {}).get(
         "header", config.get("theme", {}).get("name", "Gloam")
     )
-    text(
+    heading(
         d,
         (10, 7),
         header,
@@ -509,12 +515,24 @@ def render(project, sample="browser", view=None, selected=1, guides=False):
                     int(layout.get("scene_cover_width", "48")),
                     int(layout.get("scene_cover_height", "72")),
                 ),
-                "poster": (18, 45, 86, 95),
+                "poster": (
+                    10,
+                    48,
+                    108,
+                    92 if layout.get("tab_style") == "icons" else 104,
+                ),
             }[composition]
         )
         x, y, w, h = art
-        skin(project, top, "card", (x, y, x + w, y + h), p["surface"])
-        size = min(w - 12, h - 12, 80)
+        if composition == "scene":
+            size = min(w, h)
+            x, y = x + (w - size) // 2, y + (h - size) // 2
+            w = h = size
+            box = (x - 2, y - 2, x + size + 2, y + size + 2)
+        else:
+            size = 80 if composition == "poster" else min(w - 12, h - 12, 80)
+            box = (x, y, x + w, y + h)
+        skin(project, top, "card", box, p["surface"])
         top.alpha_composite(
             icon(project, "folder", size), (x + (w - size) // 2, y + (h - size) // 2)
         )
@@ -560,7 +578,7 @@ def render(project, sample="browser", view=None, selected=1, guides=False):
                 )
         elif boxes:
             tx, ty, tw, _ = boxes["title"]
-            text(d, (tx, ty + 2), "Adventure", p["text"], tw, size=13)
+            heading(d, (tx, ty + 2), "Adventure", p["text"], tw)
             if boxes["information"]:
                 ix, iy, iw, ih = boxes["information"]
                 text(d, (ix, iy), "FOLDER", p["accent"], iw)
@@ -569,7 +587,10 @@ def render(project, sample="browser", view=None, selected=1, guides=False):
                 if ih >= 78:
                     text(d, (ix, iy + 66), "Y: details", p["muted"], iw)
         else:
-            text(d, (12, 29), "Adventure", p["text"], 228, size=13)
+            heading(d, (12, 31), "Adventure", p["text"], 232)
+            text(d, (130, 53), "FOLDER", p["accent"], 112)
+            text(d, (130, 105), "Nintendo DSi", p["muted"], 112)
+            text(d, (130, 131), "Y: details", p["muted"], 112)
         nav_y = (
             boxes["tabs"][1]
             if boxes
