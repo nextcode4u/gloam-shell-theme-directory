@@ -1,2 +1,5 @@
 -r requirements.txt
 playwright==1.65.2
+
+# Only needed when re-exporting Death City’s editable gradient SVG masters.
+CairoSVG==2.8.2

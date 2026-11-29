@@ -291,6 +291,10 @@ python tools/package_collection.py
 ```
 
 `tools/lore_vector_art.py` exports editable scene/icon SVGs using ImageMagick.
+Death City uses CairoSVG 2.8.2 from `requirements-dev.txt` to preserve its nested
+clipping and gradients; `death_city_art.py` owns its detailed moon, academy and
+story objects. The moon master follows the supplied visual reference; that
+reference bitmap is not embedded or distributed.
 Normal pack builds use the retained PNGs and need no SVG renderer or image service.
 After an intentional source edit, review the native artwork and refresh its hash.
 Licensed recorded music and its original attribution remain pinned in the shared

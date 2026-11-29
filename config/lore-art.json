@@ -50,20 +50,20 @@
       "origin": "Original editable vector artwork"
     },
     "source/art/lore/death-city-icons.png": {
-      "sha256": "811828af35b6c1fcfc64fe39b58183a6b42af5e115177b362a6b626f555546b1",
-      "origin": "Original editable vector artwork"
+      "sha256": "e37c3515f346e1eaeff17af7d1871ad505bde04c23733d5544bed10f456f7f4d",
+      "origin": "Original editable vector artwork; moon facial structure follows the supplied visual reference"
     },
     "source/art/lore/death-city-icons.svg": {
-      "sha256": "3f2273231a77ed12a8d17e6d783f9a3bb27582627822409e8c8a5645a3e6fb20",
-      "origin": "Original editable vector artwork"
+      "sha256": "abd79a5318b896d6df51a9f46467c7784158ade5b09854908a0379ad86432311",
+      "origin": "Original editable vector artwork; moon facial structure follows the supplied visual reference"
     },
     "source/art/lore/death-city-panorama.png": {
-      "sha256": "8653e1caca2d633815cc4114c1e2810fe328d8077db966e0b83e6077a9e9fed9",
-      "origin": "Original editable vector artwork"
+      "sha256": "2f1bde22469eb9070327501361276d06e8b5fed4cd777d0f322bded0ef747472",
+      "origin": "Original editable vector artwork; moon facial structure follows the supplied visual reference"
     },
     "source/art/lore/death-city-panorama.svg": {
-      "sha256": "2e2e9f1460f58ab6bf3be91eb390d708f58836c51cea1830f9c937767a25c7e1",
-      "origin": "Original editable vector artwork"
+      "sha256": "a1bda491243dc0b77e315c6fedf0baaab01ae4d24bb90cb916f0d3d1acc4fb5c",
+      "origin": "Original editable vector artwork; moon facial structure follows the supplied visual reference"
     },
     "source/art/lore/egadd-lab-icons.png": {
       "sha256": "095c72b107036db1d34fd225f047f5259dea10977be0c329d78a772b6e4dd69c",
@@ -136,6 +136,14 @@
     "source/art/lore/state-alchemist-panorama.png": {
       "sha256": "f28698d2a19b3d09c9db1055724f36d3a0102e870893956a209d7fde3a4cfcf9",
       "origin": "Built-in image generation, agent-assisted production master"
+    },
+    "source/art/lore/death-city-moon.png": {
+      "sha256": "043a207eb05334992a88755331cf9054fd4831c0df5c11b7f1a15846b8c2b36a",
+      "origin": "Original editable vector artwork; moon facial structure follows the supplied visual reference"
+    },
+    "source/art/lore/death-city-moon.svg": {
+      "sha256": "f10d4af9334a5efb6835d3fe81e150464e4085ab7b561c485b524e11aef52b9e",
+      "origin": "Original editable vector artwork; moon facial structure follows the supplied visual reference"
     }
   }
 }

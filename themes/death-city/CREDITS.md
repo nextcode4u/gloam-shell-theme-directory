@@ -13,7 +13,7 @@ characters and underlying rights remain with their owners. CC0-1.0 applies only
 to project-held rights in the new artwork and UI cues, not franchise rights:
 https://creativecommons.org/publicdomain/zero/1.0/
 
-Reference scope: Soul Eater: Death City, DWMA, Maka’s scythe, Death’s mask and Blair’s hat. No Cowboy Bebop material.
+Reference scope: Soul Eater: the supplied moon reference informs the ringed eye, projecting nose, broad grin and red drips. The scene depicts Death City and the DWMA; icons depict Soul in scythe/human form, Lord Death’s three-holed mask, Blair’s hat, soul orbs and gothic story objects. The reference bitmap is not embedded.
 
 `tools/lore_assets.py` authors the stitched controls and bounded animation.
 `tools/build_lore_collection.py` prepares the pack. Code/configuration are
@@ -21,8 +21,8 @@ GPL-3.0-or-later; see the repository LICENSE. Normal rebuilds need no image serv
 
 ## Fonts
 
-- Body: PublicSans, 11px; line height 12.
-- Heading: Outfit, 14px; line height 16.
+- Body: SourceSans3, 12px; line height 12.
+- Heading: BarlowSemiCondensed-Bold, 15px; line height 16.
 
 Full OFL notices are in fonts/LICENSE.txt. Immutable source revisions and hashes
 are recorded in config/theme-fonts.json in the source repository.

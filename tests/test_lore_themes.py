@@ -10,6 +10,7 @@ import tempfile
 import unittest
 import zipfile
 import zlib
+import xml.etree.ElementTree as ET
 
 from PIL import Image, ImageColor
 
@@ -47,6 +48,12 @@ class LoreThemeTests(unittest.TestCase):
             f"source/art/lore/{t}-panorama.svg"
             for t in SPECS
             if t not in ("midnight-channel", "state-alchemist")
+        )
+        expected.update(
+            (
+                "source/art/lore/death-city-moon.svg",
+                "source/art/lore/death-city-moon.png",
+            )
         )
         self.assertEqual(set(sources), expected)
         for name, entry in sources.items():
@@ -155,6 +162,49 @@ class LoreThemeTests(unittest.TestCase):
                     1,
                 )
                 splash_info((folder / "splash.gsp").read_bytes())
+
+    def test_death_city_redraw_keeps_the_eye_grin_and_transparent_cutout(self):
+        with Image.open(ROOT / "source/art/lore/death-city-moon.png") as source:
+            image = source.convert("RGBA")
+            scale = image.width / 700
+            pixel = lambda x, y: image.getpixel((round(x * scale), round(y * scale)))
+            # The large black socket and white pupil are independent from the
+            # golden rim. A missing gradient/clip previously exported black art.
+            self.assertLess(max(pixel(249, 326)[:3]), 35)
+            self.assertGreater(min(pixel(232, 326)[:3]), 230)
+            self.assertEqual(pixel(500, 70)[3], 0)
+            gold = pixel(88, 250)
+            self.assertGreater(gold[0], 120)
+            self.assertGreater(gold[1], gold[2] + 60)
+            red = pixel(102, 540)
+            self.assertGreater(red[0], red[1] + 50)
+            region = image.crop(
+                (
+                    round(120 * scale),
+                    round(420 * scale),
+                    round(410 * scale),
+                    round(610 * scale),
+                )
+            )
+            teeth = sum(
+                r > 210 and g > 200 and b > 150 and a > 240
+                for r, g, b, a in region.getdata()
+            )
+            self.assertGreater(teeth, region.width * region.height // 3)
+        with Image.open(ROOT / "themes/death-city/icons/folder.png") as icon:
+            colors = list(icon.convert("RGBA").getdata())
+            self.assertGreater(
+                sum(r > g + 35 and r > b + 25 and a > 200 for r, g, b, a in colors), 3
+            )
+            self.assertGreater(
+                sum(min(r, g, b) > 200 and a > 200 for r, g, b, a in colors), 5
+            )
+        for suffix in ("icons", "panorama", "moon"):
+            tree = ET.parse(ROOT / f"source/art/lore/death-city-{suffix}.svg")
+            identifiers = [
+                node.attrib["id"] for node in tree.iter() if "id" in node.attrib
+            ]
+            self.assertEqual(len(identifiers), len(set(identifiers)), suffix)
 
     def test_runtime_zip_keeps_credits_and_omits_authoring_files(self):
         with tempfile.TemporaryDirectory() as temp:

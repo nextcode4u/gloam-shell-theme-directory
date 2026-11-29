@@ -105,7 +105,12 @@ def configuration(theme):
 
 def verify_art(theme):
     sources = json.loads((ROOT / "config/lore-art.json").read_text())["sources"]
-    for suffix in ("panorama", "icons"):
+    suffixes = (
+        ("panorama", "icons", "moon")
+        if theme == "death-city"
+        else ("panorama", "icons")
+    )
+    for suffix in suffixes:
         name = f"source/art/lore/{theme}-{suffix}.png"
         if (
             hashlib.sha256((ROOT / name).read_bytes()).hexdigest()

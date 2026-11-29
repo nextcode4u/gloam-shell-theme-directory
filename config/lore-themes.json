@@ -114,28 +114,29 @@
       "name": "Death City",
       "inspiration": "Soul Eater",
       "style": "stitched",
-      "layout": "poster",
-      "tabs": "pager",
+      "layout": "scene",
+      "tabs": "icons",
       "view": "classic",
       "size": "large",
       "colors": [
-        "#251e31",
-        "#3f3447",
-        "#a58a99",
-        "#fff1d7",
-        "#e0bca4",
-        "#edaa46",
-        "#29202d"
+        "#171625",
+        "#302d43",
+        "#8c879c",
+        "#fff2d7",
+        "#cec8da",
+        "#ead79d",
+        "#241e2a"
       ],
-      "body": "publicsans",
-      "heading": "outfit",
+      "body": "sourcesans3",
+      "heading": "barlowsemicondensed",
       "music_source": "nerv-interface",
       "splash": [
         "reveal",
         "slide-up"
       ],
-      "description": "Crooked academy architecture, stitched frames and a grinning moon.",
-      "scope": "Soul Eater: Death City, DWMA, Maka\u2019s scythe, Death\u2019s mask and Blair\u2019s hat. No Cowboy Bebop material."
+      "description": "A toothy yellow moon over a layered Death City skyline, DWMA architecture, dark cutout cards and red-stitched controls.",
+      "scope": "Soul Eater: the supplied moon reference informs the ringed eye, projecting nose, broad grin and red drips. The scene depicts Death City and the DWMA; icons depict Soul in scythe/human form, Lord Death\u2019s three-holed mask, Blair\u2019s hat, soul orbs and gothic story objects. The reference bitmap is not embedded.",
+      "header": "DEATH CITY"
     },
     "celestial-brush": {
       "name": "Celestial Brush",

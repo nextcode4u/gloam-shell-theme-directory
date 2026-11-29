@@ -87,7 +87,61 @@ def silhouette(draw, style, fill, edge):
                 draw.ellipse((x - 1, y - 1, x + 1, y + 1), fill=edge)
 
 
+def death_city_component(name):
+    """Cutout frames, bone trim and red seams, with a quiet reading center."""
+    c = palette("death-city")
+    image = Image.new("RGBA", (32, 32))
+    d = ImageDraw.Draw(image)
+    selected = name in ("row-selected", "tab-selected", "card-selected")
+    fill = color(c["accent"] if selected else c["surface"])
+    rim = color(c["ink"] if selected else "#aaa3af")
+    contour = [(1, 3), (25, 1), (30, 4), (31, 24), (27, 30), (4, 31), (1, 27)]
+    if name in ("header", "footer", "panel"):
+        d.rectangle((0, 0, 31, 31), fill=color(c["background"]))
+        if name != "panel":
+            d.line((0, 30, 31, 30), fill=color("#6b596b"))
+            d.line((1, 0, 8, 0), fill=color("#b75659"))
+            d.line((24, 31, 30, 31), fill=color("#b75659"))
+    else:
+        d.polygon(contour, fill=fill)
+        d.line(contour + [contour[0]], fill=rim, width=1)
+        # The corners carry the motif; stitches never run behind live labels.
+        for a, b in [
+            ((1, 6), (5, 7)),
+            ((1, 11), (5, 12)),
+            ((27, 24), (31, 25)),
+            ((26, 29), (30, 30)),
+        ]:
+            d.line((a, b), fill=color("#a93949"), width=2)
+        if name in ("icon-frame", "artwork-frame"):
+            d.rectangle((5, 5, 26, 26), fill=(0, 0, 0, 0))
+        elif not selected:
+            d.rectangle((5, 5, 26, 26), fill=color(c["surface"], 170))
+        elif name == "tab-selected":
+            d.polygon([(25, 1), (28, 3), (25, 6), (22, 3)], fill=color("#a93949"))
+    return coverage(image)
+
+
+def death_city_ambient(frame):
+    # Reuse the detailed authored face; a tiny eyelid changes, not the backdrop.
+    from PIL import ImageOps
+
+    with Image.open(ROOT / "source/art/lore/death-city-moon.png") as source:
+        face = ImageOps.contain(
+            source.convert("RGBA"), (28, 28), Image.Resampling.LANCZOS
+        )
+    image = Image.new("RGBA", (32, 32))
+    image.alpha_composite(face, ((32 - face.width) // 2, (32 - face.height) // 2))
+    if frame in (6, 7):
+        draw = ImageDraw.Draw(image)
+        draw.ellipse((9, 13, 13, 17), fill="#d7ba3a")
+        draw.arc((9, 13, 13, 16), 10, 170, fill="#17140e", width=1)
+    return image
+
+
 def component(theme, name):
+    if theme == "death-city":
+        return death_city_component(name)
     c = palette(theme)
     image = Image.new("RGBA", (32, 32))
     draw = ImageDraw.Draw(image)
@@ -180,6 +234,16 @@ def material(theme, focused=False):
 
 
 def reading_surface(theme, screen):
+    if theme == "death-city":
+        c = palette(theme)
+        image = Image.new("RGBA", (256, 192))
+        d = ImageDraw.Draw(image)
+        d.rectangle((3, 2, 252, 23), fill=color(c["background"], 170))
+        d.rectangle((3, 176, 252, 191), fill=color(c["background"], 220))
+        if screen == "bottom":
+            d.rectangle((4, 25, 251, 42), fill=color(c["background"], 230))
+            d.rectangle((4, 43, 251, 174), fill=color(c["background"], 110))
+        return image
     c = palette(theme)
     image = Image.new("RGBA", (256, 192))
     d = ImageDraw.Draw(image)
@@ -198,6 +262,8 @@ def reading_surface(theme, screen):
 
 
 def ambient(theme, frame):
+    if theme == "death-city":
+        return death_city_ambient(frame)
     c = palette(theme)
     im = Image.new("RGBA", (32, 32))
     d = ImageDraw.Draw(im)
@@ -214,14 +280,6 @@ def ambient(theme, frame):
             d.ellipse((x - 2, y - 2, x + 2, y + 2), fill=accent if i != frame else ink)
         if style == "military":
             d.polygon([(16, 5), (6, 23), (26, 23), (16, 5)], outline=ink)
-    elif style == "stitched":
-        d.ellipse((3, 3, 28, 28), fill=accent)
-        d.ellipse((11, 0, 31, 19), fill=(0, 0, 0, 0))
-        d.arc((7, 16, 24, 26), 0, 160, fill=ink, width=2)
-        if frame in (6, 7):
-            d.line((9, 11, 15, 10), fill=ink, width=2)
-        else:
-            d.ellipse((10, 9, 14, 13), fill=ink)
     elif style in ("laboratory", "sponge"):
         y = 8 + round(2 * math.sin(phase))
         d.ellipse((8, y, 24, y + 16), fill=ink)

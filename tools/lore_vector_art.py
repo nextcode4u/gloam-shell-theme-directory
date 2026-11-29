@@ -108,44 +108,6 @@ def prop(theme, kind):
             dark,
             3,
         ) + circle(60, 103, 5, dark)
-    if kind == "death-mask":
-        return (
-            path(
-                "M20 40Q22 9 64 8Q107 9 110 40L104 85L88 109L80 93L65 118L50 93L36 108L23 85Z",
-                cream,
-                dark,
-                3,
-            )
-            + circle(47, 50, 12, dark)
-            + circle(81, 50, 12, dark)
-            + path("M64 63L56 78H73Z", dark)
-        )
-    if kind == "moon":
-        return (
-            path(
-                "M95 12Q52 -1 26 31Q-2 76 38 107Q70 129 103 102Q61 107 48 72Q32 34 95 12Z",
-                "#edbd4d",
-                dark,
-                3,
-            )
-            + path("M20 65Q41 78 62 77Q58 98 38 94Z", cream, dark, 3)
-            + path("M28 78V89M39 81V95M49 81V93", "none", dark, 2)
-            + path("M25 45L41 39L43 51L28 53Z", dark)
-        )
-    if kind == "scythe":
-        return (
-            path("M61 117L61 24", "none", dark, 7)
-            + path("M59 30Q91 -3 121 34Q92 12 72 49Z", cream, dark, 3)
-            + path("M49 26H78V42H49Z", red, dark, 2)
-            + circle(64, 34, 5, cream)
-            + circle(64, 34, 2, dark)
-        )
-    if kind == "witch":
-        return (
-            path("M14 95Q63 117 116 94L89 82L61 4L40 81Z", "#785099", dark, 3)
-            + path("M39 76L90 77L95 89L34 88Z", "#d7b36f", dark, 2)
-            + circle(65, 82, 6, gold, dark)
-        )
     if kind == "cube":
         return (
             path("M20 27L63 9L109 28V95L64 116L20 96Z", "#c2c9c9", dark, 3)
@@ -479,6 +441,10 @@ def functional(theme, index):
 
 
 def icons(theme):
+    if theme == "death-city":
+        from death_city_art import icon_atlas
+
+        return svg(icon_atlas(), 512, 512, "Death City: redrawn story objects")
     objects = THEME_PROPS[theme]
     # Four emblematic objects plus twelve genuinely functional symbols. Colors
     # and native silhouettes stay consistent with each pack's scene.
@@ -598,33 +564,9 @@ def scene(theme, lower=False):
             )
         return body
     if theme == "death-city":
-        body = rect(0, 0, 256, 192, "#594364") + path(
-            "M0 136Q88 105 256 132V192H0Z", "#3d2f48"
-        )
-        body += group(prop(theme, "moon"), 169, 0, 0.61)
-        for x, w, h in [
-            (0, 35, 63),
-            (27, 28, 89),
-            (56, 35, 47),
-            (167, 30, 53),
-            (206, 37, 86),
-            (237, 25, 62),
-        ]:
-            body += path(
-                f"M{x} 185V{185-h}L{x+w/2} {170-h}L{x+w} {185-h}V185Z",
-                "#252532",
-                "#b48c77",
-                1.5,
-            )
-            for y in range(195 - h, 176, 20):
-                body += rect(x + 8, y, 6, 10, "#e6a256", 2)
-        if lower:
-            body += path("M52 192L75 139L165 134L207 192Z", "#8d6b65") + group(
-                prop(theme, "death-mask"), 89, 103, 0.50
-            )
-        else:
-            body += group(prop(theme, "death-mask"), 12, 89, 0.48)
-        return body
+        from death_city_art import scene as death_city_scene
+
+        return death_city_scene(lower)
     if theme == "celestial-brush":
         body = (
             rect(0, 0, 256, 192, "#f0e6ce")
@@ -716,6 +658,13 @@ def scene(theme, lower=False):
 
 
 def export(source, destination):
+    if source.name.startswith("death-city-"):
+        # MSVG loses nested clipping and gradient fills in the detailed master.
+        # This is an authoring-only dependency; normal builds use retained PNGs.
+        import cairosvg
+
+        cairosvg.svg2png(url=str(source), write_to=str(destination))
+        return
     subprocess.run(
         [
             "convert",
@@ -747,6 +696,19 @@ def main():
                     256,
                     384,
                     SPECS[theme]["name"] + " connected scenes",
+                )
+            )
+            export(source, source.with_suffix(".png"))
+        if theme == "death-city":
+            from death_city_art import moon
+
+            source = folder / "death-city-moon.svg"
+            source.write_text(
+                svg(
+                    moon("master"),
+                    700,
+                    700,
+                    "Death City moon: reference-informed original drawing",
                 )
             )
             export(source, source.with_suffix(".png"))

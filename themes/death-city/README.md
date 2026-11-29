@@ -1,6 +1,6 @@
 # Death City
 
-An unofficial Soul Eater fan theme. Crooked academy architecture, stitched frames and a grinning moon.
+An unofficial Soul Eater fan theme. A toothy yellow moon over a layered Death City skyline, DWMA architecture, dark cutout cards and red-stitched controls.
 
 ![Gloam renderer preview](preview.png)
 
