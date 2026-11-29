@@ -112,6 +112,7 @@ def verify_art(theme):
     )
     names = [f"source/art/lore/{theme}-{suffix}.png" for suffix in suffixes]
     names.extend(SPECS[theme].get("icon_overrides", {}).values())
+    names.extend(SPECS[theme].get("art_sources", []))
     for name in names:
         if (
             hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
@@ -156,6 +157,19 @@ are not physical DSi LCD measurements. See [credits](CREDITS.md) and [music](MUS
         else "The background and icon masters are original editable vector illustrations, "
         "prepared as raster assets for the DSi."
     )
+    if s.get("artwork") == "mixed-raster":
+        art_note = (
+            "Background illustration: **MadFanatic**, Luigi's Mansion (2025). "
+            "[Artist post](https://madfanatic.tumblr.com/post/798956439345446912) · "
+            "[License declaration](https://www.newgrounds.com/art/view/madfanatic/luigi-s-mansion). "
+            "The artist publishes the work under **CC BY-NC-SA 3.0**. "
+            "Our two background panels are cropped and resized adaptations under that same license; "
+            "this also covers their appearance in previews and the splash. See ART-LICENSE.txt. "
+            "Noncommercial use only. No endorsement is implied. "
+            "The icon atlas was generated with the built-in image tool and prepared for the DSi. "
+            "The CC0 statement below applies to project-held icon, control and UI-cue rights, "
+            "and expressly excludes MadFanatic's illustration and its adaptations."
+        )
     (folder / "CREDITS.md").write_text(
         f"""# {s['name']} — credits
 

@@ -147,7 +147,7 @@
       "name": "E. Gadd's Lab",
       "inspiration": "Luigi's Mansion",
       "style": "laboratory",
-      "layout": "dossier",
+      "layout": "panorama",
       "tabs": "icons",
       "view": "extended",
       "size": "medium",
@@ -167,10 +167,31 @@
         "fade",
         "reveal-down"
       ],
-      "description": "Ghostly laboratory glass, brass equipment and Poltergust-red details.",
-      "scope": "Original Luigi's Mansion: E. Gadd, his laboratory, Poltergust 3000, Game Boy Horror, Boos, gallery frames and keys. No Gooigi or later vacuum models.",
+      "description": "Haunted mansion artwork, spectral cyan glass and antique brass around painted laboratory icons.",
+      "scope": "Luigi's Mansion: King Boo looming over Luigi and the haunted mansion, E. Gadd, a red ghost vacuum, ghost-research equipment, ornate portraits and antique keys.",
       "reference_url": "https://www.mariowiki.com/Poltergust_3000",
-      "artwork": "vector"
+      "artwork": "mixed-raster",
+      "icon_boxes": [
+        [0, 0, 317, 310],
+        [317, 0, 634, 310],
+        [634, 0, 951, 310],
+        [951, 0, 1268, 310],
+        [0, 310, 308, 620],
+        [308, 310, 634, 620],
+        [634, 310, 951, 620],
+        [951, 310, 1268, 620],
+        [0, 620, 306, 904],
+        [306, 620, 634, 904],
+        [634, 620, 951, 904],
+        [951, 620, 1268, 904],
+        [0, 904, 299, 1241],
+        [299, 904, 577, 1241],
+        [577, 904, 929, 1241],
+        [929, 904, 1268, 1241]
+      ],
+      "art_sources": [
+        "source/art/lore/egadd-lab-poster.png"
+      ]
     },
     "death-city": {
       "name": "Death City",

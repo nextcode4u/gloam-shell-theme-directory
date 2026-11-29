@@ -60,7 +60,7 @@ def main():
     for theme, spec in data["themes"].items():
         if args.theme and theme not in args.theme:
             continue
-        if spec.get("artwork") != "generated-raster":
+        if spec.get("artwork") not in ("generated-raster", "mixed-raster"):
             continue
         with Image.open(ROOT / f"source/art/lore/{theme}-icons.png") as image:
             crops = boxes(image)

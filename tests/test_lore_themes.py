@@ -52,6 +52,7 @@ class LoreThemeTests(unittest.TestCase):
             for suffix in ("icons", "panorama")
         )
         expected.add("source/art/lore/death-city-moon.png")
+        expected.update(path for spec in SPECS.values() for path in spec.get("art_sources", []))
         expected.update(
             path
             for spec in SPECS.values()
@@ -191,6 +192,19 @@ class LoreThemeTests(unittest.TestCase):
             )
             self.assertEqual(icon.getchannel("A").getextrema(), (0, 255))
 
+    def test_egadd_package_keeps_external_art_credits_and_license(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "theme.zip"
+            package(output, ["egadd-lab"])
+            with zipfile.ZipFile(output) as archive:
+                prefix = "_nds/dsi-frontend/themes/egadd-lab/"
+                credits = archive.read(prefix + "CREDITS.md").decode()
+                self.assertIn("MadFanatic", credits)
+                self.assertIn("CC BY-NC-SA 3.0", credits)
+                self.assertIn("cropped and resized", credits)
+                license_text = archive.read(prefix + "ART-LICENSE.txt").decode()
+                self.assertIn("Attribution-NonCommercial-ShareAlike 3.0", license_text)
+
     def test_all_vector_masters_have_local_unique_ids(self):
         # Repeated pineapple/reflector drawings must not steal another cell's
         # clip or gradient when the atlas is rendered as one SVG document.
@@ -207,7 +221,7 @@ class LoreThemeTests(unittest.TestCase):
 
     def test_generated_masters_have_real_alpha_and_native_cutouts(self):
         for theme, spec in SPECS.items():
-            if spec.get("artwork") != "generated-raster":
+            if spec.get("artwork") not in ("generated-raster", "mixed-raster"):
                 continue
             with self.subTest(theme=theme):
                 with Image.open(ROOT / f"source/art/lore/{theme}-icons.png") as master:

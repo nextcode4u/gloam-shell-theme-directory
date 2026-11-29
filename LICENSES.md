@@ -107,11 +107,18 @@ recording from the owner's private SD theme is distributed here.
 
 Midnight Channel, Great Sea, Royal Cosmos, E. Gadd’s Lab, Death City, Celestial
 Brush, Bikini Bottom, Aperture Chamber and State Alchemist are unofficial fan
-interpretations. Editable original vector artwork and two agent-assisted
-background masters are retained under `source/art/lore/`, with hashes in
+interpretations. Retained raster masters and source artwork are under
+`source/art/lore/`, with hashes in
 `config/lore-art.json`. CC0-1.0 covers project-held artwork/UI-cue rights only;
 franchise characters, designs and names retain their owners’ rights. No game
 rips, television frames or franchise soundtrack recordings are distributed.
 
 Each pack carries its SIL OFL font notices and CC-BY-4.0 Kevin MacLeod music
 license/attribution. Configuration and authoring tools use GPL-3.0-or-later.
+
+E. Gadd’s Lab backgrounds adapt MadFanatic’s [Luigi’s Mansion illustration](https://www.newgrounds.com/art/view/madfanatic/luigi-s-mansion),
+published under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/).
+The cropped panels, splash and preview adaptations retain those noncommercial,
+attribution and share-alike terms, overriding the general CC0 artwork statement.
+The original is retained as `source/art/lore/egadd-lab-poster.png`; the pack
+includes `ART-LICENSE.txt` and detailed source/adaptation credits.

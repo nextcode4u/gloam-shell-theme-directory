@@ -38,20 +38,12 @@
       "origin": "Built-in image generation; agent-assisted raster production master"
     },
     "source/art/lore/egadd-lab-icons.png": {
-      "sha256": "8e04b5dcc892b83daaf4180ccb1e58cd3852724f4baa2a83c4f278e278308dcd",
-      "origin": "Original editable vector artwork"
-    },
-    "source/art/lore/egadd-lab-icons.svg": {
-      "sha256": "a6929f074df97fd7c17fed52cb9b67565c13b48b743c6d5f051f356b926e5a97",
-      "origin": "Original editable vector artwork"
+      "sha256": "c2a0abf5c470968fd7972e9b14ed6839f5cf4ba59b33eb9c72a2bb27ceef4d18",
+      "origin": "Built-in image generation; agent-assisted raster production master"
     },
     "source/art/lore/egadd-lab-panorama.png": {
-      "sha256": "2ace0939179d1a2ba822083ee26a9916d03151998457e5ecb9354befa2d11b6c",
-      "origin": "Original editable vector artwork"
-    },
-    "source/art/lore/egadd-lab-panorama.svg": {
-      "sha256": "d315a91e79db412f8a7a8fd872246e85096eca5fc75bfb11829024bc24f37974",
-      "origin": "Original editable vector artwork"
+      "sha256": "292e1fc97704d2b17be13218366af4c4cd4f4f908503581cf4c1dfcae48909a0",
+      "origin": "Two 1080x810 crops (0,280,1080,1090) and (0,1110,1080,1920), vertically stacked from MadFanatic's retained egadd-lab-poster.png; CC BY-NC-SA 3.0"
     },
     "source/art/lore/great-sea-icons.png": {
       "sha256": "a98d570c5fa20f8ba0b84aa882e6fcd982b8b24f3ee529c80f3d2c1e5b558ad7",
@@ -88,6 +80,10 @@
     "source/art/lore/bikini-bottom-folder.png": {
       "sha256": "a8a193ae2e6187aa4e78fd06a5f442de933788a4ef88f03c123b9e1b21038d89",
       "origin": "Built-in image generation; painted lobster trap using the existing icon atlas as a style reference"
+    },
+    "source/art/lore/egadd-lab-poster.png": {
+      "sha256": "d19af3cc4af85fc4db74ed9456a52c502d6766b0eccba3fdd9e00a2e7dd56a51",
+      "origin": "MadFanatic, Luigi's Mansion (2025); CC BY-NC-SA 3.0; artist cross-post https://madfanatic.tumblr.com/post/798956439345446912; license https://www.newgrounds.com/art/view/madfanatic/luigi-s-mansion"
     }
   }
 }

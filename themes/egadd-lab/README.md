@@ -1,6 +1,6 @@
 # E. Gadd's Lab
 
-An unofficial Luigi's Mansion fan theme. Ghostly laboratory glass, brass equipment and Poltergust-red details.
+An unofficial Luigi's Mansion fan theme. Haunted mansion artwork, spectral cyan glass and antique brass around painted laboratory icons.
 
 ![Gloam renderer preview](preview.png)
 
