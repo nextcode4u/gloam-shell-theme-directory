@@ -27,9 +27,9 @@ from theme_icons import CELLS, native_icon
 from theme_typography import prepare_fonts
 
 
-def configuration(theme):
-    s = SPECS[theme]
-    c = palette(theme)
+def configuration(theme, spec=None):
+    s = spec if spec is not None else SPECS[theme]
+    c = dict(zip("background surface line text muted accent ink".split(), s["colors"]))
     p = configparser.ConfigParser(interpolation=None)
     p["theme"] = {
         "version": "2",

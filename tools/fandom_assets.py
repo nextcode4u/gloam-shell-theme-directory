@@ -1,0 +1,204 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Prepared materials, skins and motion for the extended fandom collection."""
+import json
+import math
+from functools import lru_cache
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageColor, ImageDraw, ImageFilter, ImageOps
+from pop_culture_assets import coverage
+
+ROOT = Path(__file__).resolve().parents[1]
+SPECS = json.loads((ROOT / "config/fandom-themes.json").read_text())["themes"]
+
+
+def palette(theme):
+    return dict(
+        zip(
+            ["background", "surface", "line", "text", "muted", "accent", "ink"],
+            SPECS[theme]["colors"],
+        )
+    )
+
+
+def rgba(value, alpha=255):
+    return (*ImageColor.getrgb(value), alpha)
+
+
+@lru_cache(maxsize=32)
+def material(theme, focused=False):
+    """Use a continuous illustration-derived field, with quiet text contrast."""
+    with Image.open(ROOT / "themes" / theme / "backgrounds/bottom.png") as source:
+        gray = np.asarray(
+            source.convert("L").filter(ImageFilter.GaussianBlur(2)), dtype=float
+        )
+    deviation = max(1, float(gray.std()))
+    field = np.clip(
+        128 + (gray - gray.mean()) * (3 if focused else 5) / deviation, 0, 255
+    )
+    return Image.fromarray(field.astype("uint8"), "L").convert("RGBA")
+
+
+def component(theme, name):
+    """Different bounded nine-slice shapes, with artwork only in their trim."""
+    c, s = palette(theme), SPECS[theme]["style"]
+    selected = name in ("row-selected", "tab-selected", "card-selected")
+    fill = rgba(c["accent"] if selected else c["surface"])
+    edge = rgba(c["ink"] if selected else c["line"])
+    im = Image.new("RGBA", (32, 32))
+    d = ImageDraw.Draw(im)
+    if s == "block":
+        d.rectangle((0, 1, 31, 30), fill=fill, outline=edge, width=2)
+        for x in range(2, 30, 7):
+            d.rectangle((x, 1, x + 3, 3), fill=rgba("#89ab60"))
+        d.line((2, 28, 29, 28), fill=rgba("#78513b"), width=2)
+    elif s == "speed":
+        contour = [(0, 8), (7, 1), (31, 1), (31, 23), (24, 30), (0, 30)]
+        d.polygon(contour, fill=fill)
+        d.line(contour + [contour[0]], fill=edge, width=2)
+        for y in (9, 17, 25):
+            d.rectangle((0, y, 2, y + 3), fill=rgba("#fff2ca"))
+    elif s in ("deco", "gem"):
+        inset = 5 if s == "deco" else 8
+        points = [
+            (inset, 0),
+            (31 - inset, 0),
+            (31, inset),
+            (31, 31 - inset),
+            (31 - inset, 31),
+            (inset, 31),
+            (0, 31 - inset),
+            (0, inset),
+        ]
+        d.polygon(points, fill=fill)
+        d.line(points + [points[0]], fill=edge, width=2)
+        d.line((inset, 3, 31 - inset, 3), fill=rgba("#fff2d5", 170))
+        if s == "gem":
+            d.line((1, inset, 5, inset + 3), fill=rgba("#c5f0e4"))
+            d.line((26, 24, 30, 27), fill=rgba("#eec0e8"))
+    elif s == "scroll":
+        d.rectangle((2, 2, 29, 29), fill=fill, outline=edge)
+        d.rounded_rectangle((0, 0, 4, 31), radius=2, fill=rgba("#79533b"))
+        d.rounded_rectangle((27, 0, 31, 31), radius=2, fill=rgba("#79533b"))
+        d.line((2, 3, 2, 28), fill=rgba("#d8b07a"))
+    elif s in ("camera", "military", "metal"):
+        d.rounded_rectangle((0, 0, 31, 31), radius=2, fill=fill, outline=edge, width=2)
+        d.line((3, 2, 28, 2), fill=rgba(c["text"], 170))
+        for x in (2, 29):
+            for y in (2, 29):
+                d.point((x, y), fill=rgba("#c3c6b4"))
+        if s == "camera":
+            d.rectangle((1, 13, 3, 18), fill=rgba("#dfae5b"))
+            d.rectangle((28, 5, 30, 8), fill=rgba("#d35b57"))
+    elif s == "battle":
+        d.rectangle((0, 0, 31, 31), fill=fill, outline=edge, width=2)
+        d.rectangle((3, 3, 28, 28), outline=rgba(c["text"], 85))
+        d.polygon([(2, 9), (5, 6), (8, 9), (5, 13)], fill=rgba("#e57479"))
+    else:
+        radius = {
+            "enamel": 5,
+            "radar": 9,
+            "wave": 7,
+            "clinic": 9,
+            "circus": 6,
+            "elemental": 4,
+        }.get(s, 5)
+        d.rounded_rectangle(
+            (0, 1, 31, 30), radius=radius, fill=fill, outline=edge, width=2
+        )
+        if s == "radar":
+            d.ellipse((2, 3, 5, 6), fill=rgba("#e79361"))
+            d.ellipse((26, 25, 29, 28), fill=rgba("#9cd2b1"))
+        elif s == "circus":
+            for x, color in ((2, "#ee7370"), (14, "#e6c66f"), (27, "#8bcfbd")):
+                d.ellipse((x, 1, x + 2, 3), fill=rgba(color))
+        elif s == "elemental":
+            for x, y, color in [
+                (2, 3, "#d99362"),
+                (27, 3, "#a6d8e3"),
+                (2, 27, "#9fb97b"),
+                (27, 27, "#e5d3ac"),
+            ]:
+                d.point((x, y), fill=rgba(color))
+        else:
+            d.line((6, 3, 25, 3), fill=rgba(c["text"], 170))
+    if name in ("header", "footer", "panel"):
+        # Continuous prepared texture supplies the detail across full-width bars.
+        im = Image.new(
+            "RGBA", (32, 32), rgba(c["background"], 255 if name == "panel" else 170)
+        )
+        d = ImageDraw.Draw(im)
+        d.line((0, 31, 31, 31), fill=rgba(c["line"], 170))
+        d.line((0, 0, 31, 0), fill=rgba(c["text"], 85))
+    elif name in ("icon-frame", "artwork-frame"):
+        ImageDraw.Draw(im).rectangle((5, 5, 26, 26), fill=(0, 0, 0, 0))
+    elif not selected:
+        alpha = im.getchannel("A")
+        for y in range(5, 27):
+            for x in range(5, 27):
+                if alpha.getpixel((x, y)):
+                    alpha.putpixel((x, y), 170)
+        im.putalpha(alpha)
+    return coverage(im)
+
+
+def control(theme, name):
+    """Use the established control semantics; match each pack's edge materials."""
+    from lore_assets import control as base_control
+
+    image = base_control(theme, name, palette(theme))
+    if SPECS[theme]["style"] == "block":
+        # Crisp pixel-grid control silhouettes are intentional for Minecraft.
+        image = image.resize((16, 16), Image.Resampling.NEAREST).resize(
+            (32, 32), Image.Resampling.NEAREST
+        )
+    return image
+
+
+def reading_surface(theme, screen):
+    c = palette(theme)
+    im = Image.new("RGBA", (256, 192))
+    d = ImageDraw.Draw(im)
+    d.rectangle((3, 2, 252, 23), fill=rgba(c["background"], 205))
+    d.rectangle((3, 176, 252, 191), fill=rgba(c["background"], 220))
+    if screen == "bottom":
+        d.rectangle((4, 25, 251, 42), fill=rgba(c["background"], 220))
+    else:
+        layout = SPECS[theme]["layout"]
+        if layout in ("panorama", "journal", "gallery"):
+            d.rectangle((5, 27, 250, 44), fill=rgba(c["background"], 205))
+            d.rectangle((5, 119, 250, 153), fill=rgba(c["background"], 220))
+            if layout == "gallery":
+                # Gallery metadata sits beside the art, often over a bright sky.
+                # Protect this reading area without darkening the whole scene.
+                d.rounded_rectangle(
+                    (114, 47, 250, 118),
+                    radius=5,
+                    fill=rgba(c["background"], 220),
+                )
+        elif layout == "scene":
+            d.rectangle((5, 119, 250, 153), fill=rgba(c["background"], 225))
+        else:
+            d.rounded_rectangle(
+                (5, 27, 250, 149), radius=7, fill=rgba(c["background"], 170)
+            )
+    return im
+
+
+def ambient(theme, frame):
+    role = SPECS[theme].get("ambient_role", "game")
+    with Image.open(ROOT / "themes" / theme / "icons" / f"{role}.png") as source:
+        sprite = ImageOps.contain(
+            source.convert("RGBA"), (26, 26), Image.Resampling.LANCZOS
+        )
+    im = Image.new("RGBA", (32, 32))
+    # Calm float; full-screen movement belongs in the skippable splash only.
+    im.alpha_composite(
+        sprite,
+        (
+            (32 - sprite.width) // 2,
+            (32 - sprite.height) // 2 + round(math.sin(frame * math.tau / 8)),
+        ),
+    )
+    return im

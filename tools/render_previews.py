@@ -14,8 +14,9 @@ from inspired_assets import SPECS as INSPIRED_SPECS
 from pop_culture_assets import SPECS as POP_SPECS
 from console_material_assets import SPECS as CONSOLE_SPECS
 from lore_assets import SPECS as LORE_SPECS
+from fandom_assets import SPECS as FANDOM_SPECS
 
-EXTRA_SPECS = INSPIRED_SPECS | POP_SPECS | CONSOLE_SPECS | LORE_SPECS
+EXTRA_SPECS = INSPIRED_SPECS | POP_SPECS | CONSOLE_SPECS | LORE_SPECS | FANDOM_SPECS
 # Contributed catalog entries do not need a hard-coded generator profile.
 for item in json.loads((ROOT / "catalog.json").read_text())["themes"]:
     if item["id"] not in PROFILES:

@@ -153,8 +153,8 @@ def component(theme, name):
     return coverage(image)
 
 
-def control(theme, name):
-    c = palette(theme)
+def control(theme, name, colors=None):
+    c = colors if colors is not None else palette(theme)
     image = Image.new("RGBA", (32, 32))
     d = ImageDraw.Draw(image)
     ink, accent, muted = color(c["text"]), color(c["accent"]), color(c["muted"])

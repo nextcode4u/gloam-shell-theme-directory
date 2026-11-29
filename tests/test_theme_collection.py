@@ -23,6 +23,7 @@ from inspired_assets import SPECS as INSPIRED_SPECS
 from pop_culture_assets import SPECS as POP_SPECS
 from console_material_assets import SPECS as CONSOLE_SPECS
 from lore_assets import SPECS as LORE_SPECS
+from fandom_assets import SPECS as FANDOM_SPECS
 
 
 class ThemeCollectionTests(unittest.TestCase):
@@ -145,6 +146,7 @@ class ThemeCollectionTests(unittest.TestCase):
             | set(POP_SPECS)
             | set(CONSOLE_SPECS)
             | set(LORE_SPECS)
+            | set(FANDOM_SPECS)
             | {PLAID_ID},
         )
         for entry in catalog["themes"]:

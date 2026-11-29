@@ -21,6 +21,7 @@ from theme_font_sources import verified_source
 from pop_culture_assets import SPECS as POP_SPECS
 from console_material_assets import SPECS as CONSOLE_SPECS
 from lore_assets import SPECS as LORE_SPECS
+from fandom_assets import SPECS as FANDOM_SPECS
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILES = {
@@ -127,6 +128,10 @@ def build_theme(repo: Path, folder: Path, *, download=False, font_dir: Path):
     config = configparser.ConfigParser(interpolation=None)
     config.read(folder / "theme.ini", encoding="utf-8")
     theme = folder.name
+    if theme in FANDOM_SPECS:
+        from fandom_splashes import build as build_custom_splash
+
+        return build_custom_splash(theme, folder)
     intro, motion, paper, ink = PROFILES[theme]
     source, weight = font_source(repo, theme, download, font_dir)
     body_source, body_weight = font_source(repo, theme, download, font_dir, "body")
