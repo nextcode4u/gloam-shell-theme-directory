@@ -773,6 +773,22 @@
       "start_seconds": 16,
       "crossfade_seconds": 1.5,
       "wav_sha256": "60f006c8a9e743bd15fcbbc4b6653489437b7176679f300f10e6473ecbeed627"
+    },
+    "overworld": {
+      "title": "Laid Back Guitars",
+      "artist": "Kevin MacLeod",
+      "isrc": "USUAN1100181",
+      "bpm": 85,
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100181",
+      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Laid%20Back%20Guitars.mp3",
+      "source_sha256": "98e25c4618daf6bd6193e4f9dcbc005f6867cf0ba600fac44cca64ddb9a1d450",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "instruments": "",
+      "seconds": 22.58823529411765,
+      "start_seconds": 11.294117647058824,
+      "crossfade_seconds": 0.3,
+      "wav_sha256": "e8379abe0b1f8929c64cae6a06dab7aedc06930adfc90c068bd5addd8479f9c2"
     }
   }
 }

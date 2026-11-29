@@ -17,6 +17,14 @@
       "sha256": "14be3b83b1272a78c2b4a8090e34ec41de5b2faa3137d3c3b4dedb6ce69e4f18",
       "origin": "Agent-assisted generated raster master; see theme credits for any crop/composition adaptations"
     },
+    "source/art/fandom/overworld-icons.png": {
+      "sha256": "b347f28347a00ae84a2018f49222c0a00bebe03366930a19ad48e5d602835cd3",
+      "origin": "Agent-assisted generated raster master; see theme credits for any crop/composition adaptations"
+    },
+    "source/art/fandom/overworld-panorama.png": {
+      "sha256": "835cbf1adb9920434e84b8a0d8b11cb80f40dea8d784ee2d658dac97c0f10903",
+      "origin": "Agent-assisted generated raster master; see theme credits for any crop/composition adaptations"
+    },
     "source/art/fandom/time-vortex-icons.png": {
       "sha256": "ec79abe407e2c16eff6b762d50b1a6a7cd2c11e28529cb6bbaf939122c1e2246",
       "origin": "Agent-assisted generated raster master; see theme credits for any crop/composition adaptations"

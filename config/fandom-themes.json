@@ -375,6 +375,131 @@
           1245
         ]
       ]
+    },
+    "overworld": {
+      "name": "Overworld",
+      "inspiration": "Minecraft",
+      "style": "block",
+      "layout": "scene",
+      "tabs": "icons",
+      "view": "grid",
+      "size": "large",
+      "colors": [
+        "#1d2f2b",
+        "#304b40",
+        "#90ac83",
+        "#fbf5d9",
+        "#d1dfc1",
+        "#95dfd3",
+        "#302619"
+      ],
+      "body": "publicsans",
+      "heading": "archivoblack",
+      "music_source": "folio",
+      "splash": "blocks",
+      "description": "Oak, stone, emerald greenery, diamond cyan and lantern gold; block geometry throughout.",
+      "scope": "Minecraft Overworld, cubic terrain, Steve, Alex, crafting blocks, chests, redstone and lanterns.",
+      "reference_url": "",
+      "artwork": "generated-raster",
+      "ambient_role": "game",
+      "icon_boxes": [
+        [
+          0,
+          0,
+          315,
+          316
+        ],
+        [
+          315,
+          0,
+          630,
+          316
+        ],
+        [
+          630,
+          0,
+          946,
+          316
+        ],
+        [
+          946,
+          0,
+          1261,
+          316
+        ],
+        [
+          0,
+          316,
+          315,
+          623
+        ],
+        [
+          315,
+          316,
+          630,
+          623
+        ],
+        [
+          630,
+          316,
+          946,
+          623
+        ],
+        [
+          946,
+          316,
+          1261,
+          623
+        ],
+        [
+          0,
+          623,
+          315,
+          929
+        ],
+        [
+          315,
+          623,
+          630,
+          929
+        ],
+        [
+          630,
+          623,
+          946,
+          929
+        ],
+        [
+          946,
+          623,
+          1261,
+          929
+        ],
+        [
+          0,
+          929,
+          315,
+          1247
+        ],
+        [
+          315,
+          929,
+          630,
+          1247
+        ],
+        [
+          630,
+          929,
+          946,
+          1247
+        ],
+        [
+          946,
+          929,
+          1261,
+          1247
+        ]
+      ]
     }
   }
 }
