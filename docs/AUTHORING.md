@@ -307,3 +307,21 @@ Licensed recordings and their attribution remain pinned in the music manifest.
 `dist/gloam-lore-themes.zip` contains all nine runtime packs; the gallery also
 prepares individual ZIPs. Native renderer checks cover all views and icon sizes,
 settings, preview/apply/cancel and Reduced motion. Check readability on a DSi too.
+
+## Fandom collection
+
+Build these packs from their retained masters with:
+
+```sh
+python tools/build_fandom_collection.py --gloam /path/to/gloam-shell-ndx
+python tools/render_previews.py --gloam /path/to/gloam-shell-ndx --only time-vortex deoxys-signal
+```
+
+`config/fandom-themes.json` records layouts, palettes, reviewed icon crops, music
+and source credits. `config/fandom-art.json` pins the artwork. Rebuilds need no
+image service. Existing-artist artwork keeps its own license and adaptation notice.
+
+`tools/fandom_splashes.py` prepares each short intro from two single-frame
+backgrounds and sparse transparent animation layers. Every pack has its own
+choreography; packages stay under 192 KiB. Working animation GIFs go to ignored
+`build/fandom-splashes/`. Gloam’s native player handles skipping and Reduced motion.

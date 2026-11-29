@@ -122,3 +122,19 @@ The cropped panels, splash and preview adaptations retain those noncommercial,
 attribution and share-alike terms, overriding the general CC0 artwork statement.
 The original is retained as `source/art/lore/egadd-lab-poster.png`; the pack
 includes `ART-LICENSE.txt` and detailed source/adaptation credits.
+
+## Extended fandom collection
+
+The fandom collection retains raster masters and source/adaptation notes in
+`source/art/fandom/` and `config/fandom-art.json`. CC0-1.0 covers project-held
+illustration, control and UI-cue rights only; franchise rights remain reserved.
+
+Green Hill uses [Amitzy’s Classic Sonic artwork](https://www.newgrounds.com/art/view/pevianimations/classic-sonic-free-to-use-artwork).
+Deoxys Signal uses [MadFanatic’s Deoxys illustration](https://www.newgrounds.com/art/view/madfanatic/deoxys).
+Those illustrations and their icon, background, splash and preview adaptations
+retain **CC BY-NC-SA 3.0**, overriding general CC0 wording. Both packs include
+artist credits, adaptation details and the complete `ART-LICENSE.txt`.
+
+Each pack retains its SIL OFL font notices and CC-BY-4.0 music credits. The music
+is independently licensed recording, not the franchise soundtrack. Code and
+configuration remain GPL-3.0-or-later.
