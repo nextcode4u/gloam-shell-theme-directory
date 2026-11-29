@@ -583,11 +583,25 @@ def render(project, sample="browser", view=None, selected=1, guides=False):
     if content not in ("theme", "layout"):
         content_preview(project, top, p, content)
     elif composition in ("sidebar", "sidebar_left"):
-        rail = 7 if composition == "sidebar_left" else 184
-        art_x = 80 if rail == 7 else 14
-        skin(project, top, "card", (art_x, 48, art_x + 76, 143), p["surface"])
-        top.alpha_composite(icon(project, "folder", 48), (art_x + 14, 64))
-        text(d, (art_x, 30), "Adventure", p["text"], 100)
+        offset = 78 if composition == "sidebar_left" else 0
+        art_x, art_y = offset + 15, 53
+        skin(
+            project, top, "card", (art_x, art_y, art_x + 96, art_y + 104), p["surface"]
+        )
+        padding = max(4, int(config.get("components", {}).get("border", "8")))
+        body_height = (d.theme_fonts.get("ui") or ({}, 12))[1]
+        label_y = art_y + 104 - padding - body_height * 2 - 2
+        outer = min(68, 96 - padding * 2, label_y - 2 - art_y - padding)
+        top.alpha_composite(
+            icon(project, "folder", outer - 4),
+            (art_x + (96 - outer) // 2 + 2, art_y + padding + 2),
+        )
+        text(d, (art_x + padding, label_y), "FOLDER", p["text"], 96 - padding * 2)
+        heading(d, (offset + 12, 31), "Adventure", p["text"], 154)
+        text(d, (offset + 119, 59), "FOLDER", p["accent"], 49)
+        text(d, (offset + 119, 115), "DSi", p["muted"], 49)
+        text(d, (offset + 119, 131), "SD CARD", p["muted"], 56)
+        text(d, (offset + 12, 164), "Y: item details", p["muted"], 154)
         side_tabs(project, top, p, composition == "sidebar_left")
     else:
         boxes = composition_boxes(layout) if composition in COMPOSED_LAYOUTS else None
@@ -686,7 +700,7 @@ def render(project, sample="browser", view=None, selected=1, guides=False):
     text(d, (10, 178), "20:30  L/R tabs", p.get("footer_text", p["muted"]), 164, size=9)
     text(d, (202, 178), "SD OK", p.get("footer_text", p["accent"]), 48, size=9)
     d = theme_draw(project, bottom)
-    text(
+    heading(
         d,
         (10, 7),
         "Appearance" if sample == "settings" else "Games",

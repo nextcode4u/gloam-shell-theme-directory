@@ -79,15 +79,30 @@ class PreviewGeometryTests(unittest.TestCase):
 
     def test_custom_heading_face_changes_the_header_preview(self):
         self.apply(top_layout="poster")
-        before = render(self.project).crop((10, 3, 140, 23))
+        before = render(self.project)
         self.project.write_asset(
             "fonts/heading.dsfont",
             (ROOT / "themes/happy-hotel/fonts/heading.dsfont").read_bytes(),
         )
         self.config.setdefault("fonts", {})["heading"] = "fonts/heading.dsfont"
         self.project.update(config=self.config)
-        after = render(self.project).crop((10, 3, 140, 23))
-        self.assertNotEqual(before.tobytes(), after.tobytes())
+        after = render(self.project)
+        for offset in (0, 204):
+            box = (10, offset + 3, 140, offset + 23)
+            self.assertNotEqual(before.crop(box).tobytes(), after.crop(box).tobytes())
+
+    def test_sidebars_show_the_native_card_extent_and_storage_metadata(self):
+        for name, offset in (("sidebar", 0), ("sidebar_left", 78)):
+            with self.subTest(layout=name):
+                self.apply(top_layout=name)
+                image = render(self.project)
+                self.assertEqual(image.getpixel((offset + 110, 150))[:3], (32, 32, 32))
+                colors = (
+                    image.crop((offset + 119, 115, offset + 168, 146))
+                    .convert("RGB")
+                    .getdata()
+                )
+                self.assertTrue(any(g > 80 and b > 80 and r < 40 for r, g, b in colors))
 
     def test_chrome_reaches_the_native_header_and_footer_edges(self):
         self.project.write_asset(
