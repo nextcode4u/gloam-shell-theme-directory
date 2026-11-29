@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageColor, ImageDraw, ImageFilter, ImageOps
 from pop_culture_assets import coverage
+from theme_preview import composition_boxes
 
 ROOT = Path(__file__).resolve().parents[1]
 SPECS = json.loads((ROOT / "config/fandom-themes.json").read_text())["themes"]
@@ -165,24 +166,45 @@ def reading_surface(theme, screen):
     if screen == "bottom":
         d.rectangle((4, 25, 251, 42), fill=rgba(c["background"], 220))
     else:
-        layout = SPECS[theme]["layout"]
-        if layout in ("panorama", "journal", "gallery"):
-            d.rectangle((5, 27, 250, 44), fill=rgba(c["background"], 205))
-            d.rectangle((5, 119, 250, 153), fill=rgba(c["background"], 220))
-            if layout == "gallery":
-                # Gallery metadata sits beside the art, often over a bright sky.
-                # Protect this reading area without darkening the whole scene.
-                d.rounded_rectangle(
-                    (114, 47, 250, 118),
-                    radius=5,
-                    fill=rgba(c["background"], 220),
-                )
-        elif layout == "scene":
-            d.rectangle((5, 119, 250, 153), fill=rgba(c["background"], 225))
-        else:
-            d.rounded_rectangle(
-                (5, 27, 250, 149), radius=7, fill=rgba(c["background"], 170)
+        spec = SPECS[theme]
+        layout = spec["layout"]
+        tabs_y = 144 if spec["tabs"] == "icons" else 155
+        if layout != "scene":
+            boxes = composition_boxes(
+                {
+                    "top_layout": layout,
+                    "tab_style": spec["tabs"],
+                    "tabs_position": "bottom",
+                }
             )
+            tabs_y = boxes["tabs"][1]
+            x, y, width, height = boxes["title"]
+            # Match the actual bounded heading instead of tinting a broad band.
+            d.rounded_rectangle(
+                (x - 4, y - 2, x + width + 3, y + height + 2),
+                radius=3,
+                fill=rgba(c["background"], 235),
+            )
+            info = boxes["information"]
+            if info:
+                x, y, width, height = info
+                last_line = (
+                    66
+                    if height >= 78
+                    else 48 if height >= 60 else 30 if height >= 42 else 0
+                )
+                d.rounded_rectangle(
+                    (x - 4, y - 3, x + width + 3, min(y + last_line + 15, tabs_y - 4)),
+                    radius=4,
+                    fill=rgba(c["background"], 235),
+                )
+        # Back every tab, including unselected icons and the icon-dock caption.
+        # Scene's live title panel is drawn by Gloam; don't bake a second one in.
+        d.rounded_rectangle(
+            (4, tabs_y - 2, 251, 175),
+            radius=4,
+            fill=rgba(c["background"], 240),
+        )
     return im
 
 

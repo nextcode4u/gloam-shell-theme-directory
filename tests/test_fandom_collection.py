@@ -16,7 +16,7 @@ from PIL import Image, ImageColor
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-from fandom_assets import SPECS
+from fandom_assets import SPECS, reading_surface
 from package_collection import package
 from splash_motion import render
 from theme_validate import check, parse_ini, splash_info
@@ -38,6 +38,15 @@ def contrast(a, b):
 
 
 class FandomCollectionTests(unittest.TestCase):
+    def test_reading_surfaces_protect_tabs_without_a_second_scene_panel(self):
+        for theme, spec in SPECS.items():
+            with self.subTest(theme=theme):
+                surface = reading_surface(theme, "top")
+                for x in (12, 64, 128, 192, 243):
+                    self.assertGreaterEqual(surface.getpixel((x, 169))[3], 235)
+                if spec["layout"] == "scene":
+                    self.assertEqual(surface.getpixel((128, 125))[3], 0)
+
     @unittest.skipUnless(
         os.environ.get("GLOAM_SOURCE"), "Set GLOAM_SOURCE for native splash checks"
     )
