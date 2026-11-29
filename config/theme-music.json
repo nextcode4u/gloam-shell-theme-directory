@@ -885,6 +885,22 @@
       "start_seconds": 18,
       "crossfade_seconds": 1.5,
       "wav_sha256": "65fcc2bc19b696eadabf64e180ca6f0914b728bb8fd52a44a491f6cf5dc6adb4"
+    },
+    "digital-circus": {
+      "title": "Happy Boy Theme",
+      "artist": "Kevin MacLeod",
+      "isrc": "USUAN1100647",
+      "bpm": "142",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100647",
+      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Happy%20Boy%20Theme.mp3",
+      "source_sha256": "33070b10de98ec3a1a9d4917b603a81ffc7aeed576cad9586e325cc74a5b05ec",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "instruments": "Tuba, Guitar, Percussion, Clarinet",
+      "seconds": 30,
+      "start_seconds": 2,
+      "crossfade_seconds": 1.5,
+      "wav_sha256": "59d62fab51e55b98d2a2765aea663c9a8f1a719e8665e0f919e91746172eeffc"
     }
   }
 }

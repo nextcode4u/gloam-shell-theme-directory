@@ -1293,6 +1293,146 @@
           1230
         ]
       ]
+    },
+    "digital-circus": {
+      "name": "Digital Circus",
+      "inspiration": "The Amazing Digital Circus",
+      "style": "circus",
+      "layout": "scene",
+      "tabs": "icons",
+      "view": "grid",
+      "size": "medium",
+      "colors": [
+        "#202747",
+        "#353d60",
+        "#9aa8d4",
+        "#fff5da",
+        "#d9e0f3",
+        "#f4d679",
+        "#3d2c19"
+      ],
+      "body": "nunito",
+      "heading": "fredoka",
+      "music_source": "land-of-ooo",
+      "splash": "curtain-pop",
+      "description": "Toy-box primaries, mint accents and stage curtains with playful dimensional controls.",
+      "scope": "The Amazing Digital Circus, Pomni jester hat, Caine, Bubble, toy blocks, circus tent and exit signs.",
+      "reference_url": "",
+      "artwork": "generated-raster",
+      "ambient_role": "game",
+      "icon_boxes": [
+        [
+          0,
+          0,
+          315,
+          316
+        ],
+        [
+          315,
+          0,
+          631,
+          316
+        ],
+        [
+          631,
+          0,
+          946,
+          316
+        ],
+        [
+          946,
+          0,
+          1262,
+          316
+        ],
+        [
+          0,
+          316,
+          315,
+          623
+        ],
+        [
+          315,
+          316,
+          631,
+          623
+        ],
+        [
+          631,
+          316,
+          946,
+          623
+        ],
+        [
+          946,
+          316,
+          1262,
+          623
+        ],
+        [
+          0,
+          623,
+          315,
+          926
+        ],
+        [
+          315,
+          623,
+          631,
+          926
+        ],
+        [
+          631,
+          623,
+          939,
+          926
+        ],
+        [
+          939,
+          623,
+          1262,
+          926
+        ],
+        [
+          0,
+          926,
+          315,
+          1246
+        ],
+        [
+          315,
+          926,
+          631,
+          1246
+        ],
+        [
+          631,
+          926,
+          924,
+          1246
+        ],
+        [
+          924,
+          926,
+          1262,
+          1246
+        ]
+      ],
+      "background_crops": [
+        [
+          988,
+          376,
+          1207,
+          547
+        ],
+        [
+          988,
+          376,
+          1207,
+          547
+        ]
+      ],
+      "art_note": "The background panels are cropped and composed from the painted scene inset and object artwork in the retained generated icon atlas. Source crop rectangles are recorded in config/fandom-themes.json. Icons are agent-assisted generated raster fan artwork."
     }
   }
 }

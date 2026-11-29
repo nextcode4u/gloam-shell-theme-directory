@@ -1,6 +1,14 @@
 {
   "format": 1,
   "sources": {
+    "source/art/fandom/digital-circus-icons.png": {
+      "sha256": "90da93c04cbd96b6be8fec531703ac062c8ecd5de8bc40e576d1d875374b4985",
+      "origin": "Agent-assisted generated raster master; see theme credits for any crop/composition adaptations"
+    },
+    "source/art/fandom/digital-circus-panorama.png": {
+      "sha256": "17458ab76f934d96366741a08c3fe5581d5aea3e6608a0eda3072afe3738bd35",
+      "origin": "Agent-assisted generated raster master; see theme credits for any crop/composition adaptations"
+    },
     "source/art/fandom/dragon-radar-icons.png": {
       "sha256": "0615e9032427b5e08659cf74df993b9ecae239173f23334566545fc15ce38dd5",
       "origin": "Agent-assisted generated raster master; see theme credits for any crop/composition adaptations"
