@@ -47,6 +47,9 @@ class FandomCollectionTests(unittest.TestCase):
                 self.assertGreaterEqual(surface.getpixel((12, 35))[3], 235)
                 self.assertGreaterEqual(surface.getpixel((132, 136))[3], 235)
                 self.assertEqual(surface.getpixel((86, 80))[3], 0)
+                for x in (130, 160, 220):
+                    for y in (131, 136, 146):
+                        self.assertEqual(surface.getpixel((x, y))[3], 255)
 
     def test_panel_skins_keep_rounded_cutouts_and_a_readable_material_fill(self):
         for theme, spec in SPECS.items():

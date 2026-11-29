@@ -230,7 +230,15 @@ def reading_surface(theme, screen):
             if info:
                 x, y, width, height = info
                 if layout == "poster":
-                    last_line = 78
+                    # The native Poster hint is a separate line at y=131.
+                    # Give even a 16px body font its own padded, opaque chip.
+                    d.rounded_rectangle(
+                        (126, 126, 249, 150),
+                        radius=5,
+                        fill=rgba(c["surface"]),
+                        outline=rgba(c["line"], 170),
+                    )
+                    last_line = 54
                 else:
                     last_line = next(
                         (
