@@ -757,6 +757,22 @@
       "start_seconds": 35,
       "crossfade_seconds": 1.5,
       "wav_sha256": "5306cce6ef06d832de5b90eecae3d0426c3de026783e13fb2f04f2aea8090b6e"
+    },
+    "hidden-leaf": {
+      "title": "Folk Round",
+      "artist": "Kevin MacLeod",
+      "isrc": "USUAN1100357",
+      "bpm": "98",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100357",
+      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Folk%20Round.mp3",
+      "source_sha256": "b4e6aa7d67bb05a269b6f916662355358b6e849d29b81f5185f211a31fdb8051",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "instruments": "Guitar, Violin, Recorder, Piccolo, Percussion, Accordion",
+      "seconds": 30,
+      "start_seconds": 16,
+      "crossfade_seconds": 1.5,
+      "wav_sha256": "60f006c8a9e743bd15fcbbc4b6653489437b7176679f300f10e6473ecbeed627"
     }
   }
 }

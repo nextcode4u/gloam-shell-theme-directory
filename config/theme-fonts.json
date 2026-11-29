@@ -996,6 +996,22 @@
         "height": 16,
         "edge_shift": 2
       }
+    },
+    "hidden-leaf": {
+      "body": {
+        "family": "barlowsemicondensed",
+        "size": 11,
+        "baseline": 10,
+        "height": 12,
+        "edge_shift": 2
+      },
+      "heading": {
+        "family": "kalam",
+        "size": 15,
+        "baseline": 14,
+        "height": 16,
+        "edge_shift": 2
+      }
     }
   }
 }

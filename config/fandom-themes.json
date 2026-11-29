@@ -250,6 +250,131 @@
           1246
         ]
       ]
+    },
+    "hidden-leaf": {
+      "name": "Hidden Leaf",
+      "inspiration": "Naruto",
+      "style": "scroll",
+      "layout": "journal",
+      "tabs": "numbered",
+      "view": "extended",
+      "size": "small",
+      "colors": [
+        "#202e32",
+        "#344448",
+        "#8caaa0",
+        "#fff2d6",
+        "#d9dfc5",
+        "#f2b36c",
+        "#362319"
+      ],
+      "body": "barlowsemicondensed",
+      "heading": "kalam",
+      "music_source": "grand-line-charts",
+      "splash": "leaves",
+      "description": "Mission-scroll panels, iron-blue trim and ramen-shop amber with green leaves.",
+      "scope": "Konoha, Hokage Rock, Naruto, Ichiraku ramen, mission scrolls and Leaf forehead protectors.",
+      "reference_url": "",
+      "artwork": "generated-raster",
+      "ambient_role": "game",
+      "icon_boxes": [
+        [
+          0,
+          0,
+          316,
+          311
+        ],
+        [
+          316,
+          0,
+          631,
+          311
+        ],
+        [
+          631,
+          0,
+          947,
+          311
+        ],
+        [
+          947,
+          0,
+          1263,
+          311
+        ],
+        [
+          0,
+          311,
+          316,
+          622
+        ],
+        [
+          316,
+          311,
+          631,
+          622
+        ],
+        [
+          631,
+          311,
+          947,
+          622
+        ],
+        [
+          947,
+          311,
+          1263,
+          622
+        ],
+        [
+          0,
+          622,
+          316,
+          934
+        ],
+        [
+          316,
+          622,
+          631,
+          934
+        ],
+        [
+          631,
+          622,
+          947,
+          934
+        ],
+        [
+          947,
+          622,
+          1263,
+          934
+        ],
+        [
+          0,
+          934,
+          316,
+          1245
+        ],
+        [
+          316,
+          934,
+          631,
+          1245
+        ],
+        [
+          631,
+          934,
+          947,
+          1245
+        ],
+        [
+          947,
+          934,
+          1263,
+          1245
+        ]
+      ]
     }
   }
 }
