@@ -9,6 +9,14 @@
       "sha256": "2ba3f54d35aef5006401b7313402d3700229ff3894b712282dd6a076c6ff2753",
       "origin": "Agent-assisted generated raster master; see theme credits for any crop/composition adaptations"
     },
+    "source/art/fandom/fallen-human-icons.png": {
+      "sha256": "520cb68909f9dd0a585c37c8b6003e7a79cb7b071dfd5255e39ca3a32990cfb1",
+      "origin": "Agent-assisted generated raster master; see theme credits for any crop/composition adaptations"
+    },
+    "source/art/fandom/fallen-human-panorama.png": {
+      "sha256": "ba11783647f5345f81fd45a7f45a19548a5bd385d59e9da6da0204e61361f22c",
+      "origin": "Agent-assisted generated raster master; see theme credits for any crop/composition adaptations"
+    },
     "source/art/fandom/green-hill-icons.png": {
       "sha256": "b3bd6de06c4e9e667b77703b37d5434f5b57c19162283514107e6e52152c1873",
       "origin": "Agent-assisted generated raster master; see theme credits for any crop/composition adaptations"

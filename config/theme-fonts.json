@@ -1099,6 +1099,22 @@
         "height": 16,
         "edge_shift": 2
       }
+    },
+    "fallen-human": {
+      "body": {
+        "family": "atkinsonhyperlegible",
+        "size": 12,
+        "baseline": 10,
+        "height": 12,
+        "edge_shift": 2
+      },
+      "heading": {
+        "family": "delius",
+        "size": 14,
+        "baseline": 14,
+        "height": 16,
+        "edge_shift": 2
+      }
     }
   }
 }

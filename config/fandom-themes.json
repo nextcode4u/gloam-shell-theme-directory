@@ -1043,6 +1043,131 @@
           1246
         ]
       ]
+    },
+    "fallen-human": {
+      "name": "Fallen Human",
+      "inspiration": "Undertale",
+      "style": "battle",
+      "layout": "journal",
+      "tabs": "numbered",
+      "view": "list",
+      "size": "small",
+      "colors": [
+        "#161a2b",
+        "#2d3448",
+        "#8b9eb4",
+        "#fff5d9",
+        "#d6e0ea",
+        "#e8c475",
+        "#36291b"
+      ],
+      "body": "atkinsonhyperlegible",
+      "heading": "delius",
+      "music_source": "moonlight-letters",
+      "splash": "soul",
+      "description": "Golden flowers and red soul accents over violet ruins and snowy blues.",
+      "scope": "Undertale Ruins, Frisk, golden flowers, red soul, save stars, Snowdin, Sans and Papyrus.",
+      "reference_url": "",
+      "artwork": "generated-raster",
+      "ambient_role": "game",
+      "icon_boxes": [
+        [
+          0,
+          0,
+          317,
+          321
+        ],
+        [
+          317,
+          0,
+          623,
+          321
+        ],
+        [
+          623,
+          0,
+          937,
+          321
+        ],
+        [
+          937,
+          0,
+          1268,
+          321
+        ],
+        [
+          0,
+          321,
+          317,
+          634
+        ],
+        [
+          317,
+          321,
+          633,
+          634
+        ],
+        [
+          633,
+          321,
+          940,
+          634
+        ],
+        [
+          940,
+          321,
+          1268,
+          634
+        ],
+        [
+          0,
+          634,
+          317,
+          907
+        ],
+        [
+          317,
+          634,
+          634,
+          907
+        ],
+        [
+          634,
+          634,
+          946,
+          907
+        ],
+        [
+          946,
+          634,
+          1268,
+          907
+        ],
+        [
+          0,
+          907,
+          300,
+          1241
+        ],
+        [
+          300,
+          907,
+          629,
+          1241
+        ],
+        [
+          629,
+          907,
+          931,
+          1241
+        ],
+        [
+          931,
+          907,
+          1268,
+          1241
+        ]
+      ]
     }
   }
 }
