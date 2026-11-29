@@ -102,3 +102,16 @@ Original plaid, icons, component skins, motion, splash and UI cues use CC0-1.0.
 Chewy headings retain Apache-2.0; Atkinson Hyperlegible retains SIL OFL 1.1.
 Their notices accompany the pack. Background music is a local import; no
 recording from the owner's private SD theme is distributed here.
+
+## Lore collection
+
+Midnight Channel, Great Sea, Royal Cosmos, E. Gadd’s Lab, Death City, Celestial
+Brush, Bikini Bottom, Aperture Chamber and State Alchemist are unofficial fan
+interpretations. Editable original vector artwork and two agent-assisted
+background masters are retained under `source/art/lore/`, with hashes in
+`config/lore-art.json`. CC0-1.0 covers project-held artwork/UI-cue rights only;
+franchise characters, designs and names retain their owners’ rights. No game
+rips, television frames or franchise soundtrack recordings are distributed.
+
+Each pack carries its SIL OFL font notices and CC-BY-4.0 Kevin MacLeod music
+license/attribution. Configuration and authoring tools use GPL-3.0-or-later.

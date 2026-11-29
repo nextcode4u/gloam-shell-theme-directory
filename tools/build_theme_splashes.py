@@ -20,6 +20,7 @@ import pack_splash
 from theme_font_sources import verified_source
 from pop_culture_assets import SPECS as POP_SPECS
 from console_material_assets import SPECS as CONSOLE_SPECS
+from lore_assets import SPECS as LORE_SPECS
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILES = {
@@ -53,7 +54,7 @@ PROFILES = {
 PROFILES.update(
     {
         theme: (*spec["splash"], spec["colors"][0], spec["colors"][3])
-        for theme, spec in (POP_SPECS | CONSOLE_SPECS).items()
+        for theme, spec in (POP_SPECS | CONSOLE_SPECS | LORE_SPECS).items()
     }
 )
 

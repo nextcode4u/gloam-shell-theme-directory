@@ -22,6 +22,7 @@ from build_danielle_plaid import ID as PLAID_ID
 from inspired_assets import SPECS as INSPIRED_SPECS
 from pop_culture_assets import SPECS as POP_SPECS
 from console_material_assets import SPECS as CONSOLE_SPECS
+from lore_assets import SPECS as LORE_SPECS
 
 
 class ThemeCollectionTests(unittest.TestCase):
@@ -139,7 +140,12 @@ class ThemeCollectionTests(unittest.TestCase):
         catalog = json.loads((ROOT / "catalog.json").read_text())
         self.assertEqual(
             {entry["id"] for entry in catalog["themes"]},
-            set(PROFILES) | set(INSPIRED_SPECS) | set(POP_SPECS) | set(CONSOLE_SPECS) | {PLAID_ID},
+            set(PROFILES)
+            | set(INSPIRED_SPECS)
+            | set(POP_SPECS)
+            | set(CONSOLE_SPECS)
+            | set(LORE_SPECS)
+            | {PLAID_ID},
         )
         for entry in catalog["themes"]:
             with self.subTest(theme=entry["id"]):

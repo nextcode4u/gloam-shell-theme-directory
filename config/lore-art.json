@@ -1,0 +1,141 @@
+{
+  "format": 1,
+  "sources": {
+    "source/art/lore/aperture-chamber-icons.png": {
+      "sha256": "f64d5f2bada3a55e20df4df012ceada5e79a67daf663703db735e22d298b4b81",
+      "origin": "Original editable vector artwork"
+    },
+    "source/art/lore/aperture-chamber-icons.svg": {
+      "sha256": "f4d2fd9c0191f9268c845a256ae2eb517466a1c837ff67ad3bbff988b0849dda",
+      "origin": "Original editable vector artwork"
+    },
+    "source/art/lore/aperture-chamber-panorama.png": {
+      "sha256": "d704b88971e31003aa48def313f5d69fb2816041cb2a7c3f06c63fdf7d78f399",
+      "origin": "Original editable vector artwork"
+    },
+    "source/art/lore/aperture-chamber-panorama.svg": {
+      "sha256": "8fc191987be8d0ccb61b2e1c97755d04f4e471eb19068436bb586caa3753b08b",
+      "origin": "Original editable vector artwork"
+    },
+    "source/art/lore/bikini-bottom-icons.png": {
+      "sha256": "1fa72e71ca5a81f688afabe6a717bf1a2e6e56047d64a939cf479116bb3f6cc3",
+      "origin": "Original editable vector artwork"
+    },
+    "source/art/lore/bikini-bottom-icons.svg": {
+      "sha256": "6e5cf8c33e3aaa940f121bf2cfb398f485128f703f5f0cc3adfd8664d773efd2",
+      "origin": "Original editable vector artwork"
+    },
+    "source/art/lore/bikini-bottom-panorama.png": {
+      "sha256": "46a7b4a713e279c3cdf164df9c349f74d44a809bcadd5aefb1f9cd05d4ed97f6",
+      "origin": "Original editable vector artwork"
+    },
+    "source/art/lore/bikini-bottom-panorama.svg": {
+      "sha256": "b9c9d53cc97e641c408454364e3f205ace6e2ca75fd835dd83009efb31296fce",
+      "origin": "Original editable vector artwork"
+    },
+    "source/art/lore/celestial-brush-icons.png": {
+      "sha256": "8eeafb03034a5369642f65371d72aadcd518ea36fb98e18d6aa73f894e42d60a",
+      "origin": "Original editable vector artwork"
+    },
+    "source/art/lore/celestial-brush-icons.svg": {
+      "sha256": "3bf4d1048667323b78b6877999efbeef4707c702dda4166d56300773bcc52527",
+      "origin": "Original editable vector artwork"
+    },
+    "source/art/lore/celestial-brush-panorama.png": {
+      "sha256": "bae87ad55b4a5a95bd11b322a767e0f57fa14c52eaa45e4e04c258a9c2a2b72b",
+      "origin": "Original editable vector artwork"
+    },
+    "source/art/lore/celestial-brush-panorama.svg": {
+      "sha256": "b5e2ce411d862c31d90ec11fcd11ada1ba630eaec554cf7d9e83d87572bbf8a3",
+      "origin": "Original editable vector artwork"
+    },
+    "source/art/lore/death-city-icons.png": {
+      "sha256": "811828af35b6c1fcfc64fe39b58183a6b42af5e115177b362a6b626f555546b1",
+      "origin": "Original editable vector artwork"
+    },
+    "source/art/lore/death-city-icons.svg": {
+      "sha256": "3f2273231a77ed12a8d17e6d783f9a3bb27582627822409e8c8a5645a3e6fb20",
+      "origin": "Original editable vector artwork"
+    },
+    "source/art/lore/death-city-panorama.png": {
+      "sha256": "8653e1caca2d633815cc4114c1e2810fe328d8077db966e0b83e6077a9e9fed9",
+      "origin": "Original editable vector artwork"
+    },
+    "source/art/lore/death-city-panorama.svg": {
+      "sha256": "2e2e9f1460f58ab6bf3be91eb390d708f58836c51cea1830f9c937767a25c7e1",
+      "origin": "Original editable vector artwork"
+    },
+    "source/art/lore/egadd-lab-icons.png": {
+      "sha256": "095c72b107036db1d34fd225f047f5259dea10977be0c329d78a772b6e4dd69c",
+      "origin": "Original editable vector artwork"
+    },
+    "source/art/lore/egadd-lab-icons.svg": {
+      "sha256": "27265c14afe4afa996dbffc43959240037ace73afa8059175961291a00b81a00",
+      "origin": "Original editable vector artwork"
+    },
+    "source/art/lore/egadd-lab-panorama.png": {
+      "sha256": "9e4418daff1362e92f342410139647c0982e6eea80544e2d855f28c8b7d78fd2",
+      "origin": "Original editable vector artwork"
+    },
+    "source/art/lore/egadd-lab-panorama.svg": {
+      "sha256": "38b0723d90a3ddb055c8d82e532f4a9ea7ffa040af59626802073847192cc657",
+      "origin": "Original editable vector artwork"
+    },
+    "source/art/lore/great-sea-icons.png": {
+      "sha256": "0eb7ee63e3c672508ef1fbd72d22c9ca78994d589d9fb1c2de0d62cc1cba1e25",
+      "origin": "Original editable vector artwork"
+    },
+    "source/art/lore/great-sea-icons.svg": {
+      "sha256": "a12a21359180c6d8b2355a01e0dd9f955cc3c60b5b4a7dde991b6de42263ef08",
+      "origin": "Original editable vector artwork"
+    },
+    "source/art/lore/great-sea-panorama.png": {
+      "sha256": "d986c3ebb234e7ee0ba85ca342a95e0263ecdd7fd42b1f7aa68d81d325bb673f",
+      "origin": "Original editable vector artwork"
+    },
+    "source/art/lore/great-sea-panorama.svg": {
+      "sha256": "333b5f883b1be8bca454a865f58ab6c9720edfcc55970acb6b53593a23ce826e",
+      "origin": "Original editable vector artwork"
+    },
+    "source/art/lore/midnight-channel-icons.png": {
+      "sha256": "eed5f58a94c8d8fc0fc39cb71840d27499121ad56ed98110b3926dca4b0110d8",
+      "origin": "Original editable vector artwork"
+    },
+    "source/art/lore/midnight-channel-icons.svg": {
+      "sha256": "d38411e02e06e1945be889a33954cac0e7905116509f97fae7a92d4de8020922",
+      "origin": "Original editable vector artwork"
+    },
+    "source/art/lore/midnight-channel-panorama.png": {
+      "sha256": "b5fcf741db177cddc68831c358a98f5149b7433b3c7b4fcdd90689453c2f1266",
+      "origin": "Built-in image generation, agent-assisted production master"
+    },
+    "source/art/lore/royal-cosmos-icons.png": {
+      "sha256": "2556e7c6ca95098989f2336fcd2c35b4a34f1f619ca7b60767e9e4936fe24367",
+      "origin": "Original editable vector artwork"
+    },
+    "source/art/lore/royal-cosmos-icons.svg": {
+      "sha256": "12904d85e3c2c05f323a29cd71c84fdfc299ad3e61c7acaded5a1b23fa358b5b",
+      "origin": "Original editable vector artwork"
+    },
+    "source/art/lore/royal-cosmos-panorama.png": {
+      "sha256": "4acdd7b63015fc50f01410b2fe3964aba93b646e03094c3473450a66e931df23",
+      "origin": "Original editable vector artwork"
+    },
+    "source/art/lore/royal-cosmos-panorama.svg": {
+      "sha256": "e0a0e29cd2ff01d45c4a45019d609fc3ab33a96156aa310d60d76c70be145f7e",
+      "origin": "Original editable vector artwork"
+    },
+    "source/art/lore/state-alchemist-icons.png": {
+      "sha256": "8ba7cbf9ed4a474a6443889dc50e18ea35a2777930bd9ca5277de4d718fbed69",
+      "origin": "Original editable vector artwork"
+    },
+    "source/art/lore/state-alchemist-icons.svg": {
+      "sha256": "6ceea2577ef69499cc5a9a283e75ad9663bd58b368513991461fae2f306d12df",
+      "origin": "Original editable vector artwork"
+    },
+    "source/art/lore/state-alchemist-panorama.png": {
+      "sha256": "f28698d2a19b3d09c9db1055724f36d3a0102e870893956a209d7fde3a4cfcf9",
+      "origin": "Built-in image generation, agent-assisted production master"
+    }
+  }
+}

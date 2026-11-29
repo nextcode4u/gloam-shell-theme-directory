@@ -277,3 +277,24 @@ music; it never substitutes placeholder music. Fonts can be fetched explicitly
 with `--download-fonts`. Rebuild music from its pinned sources using the music
 authoring command above. `dist/gloam-console-material-themes.zip` contains these
 ten runtime packs. Individual downloads are also prepared by the gallery builder.
+
+## Lore collection
+
+Nine independent fan packs use `config/lore-themes.json`. Their editable vector
+masters and two retained generated panoramas live under `source/art/lore/`;
+`config/lore-art.json` pins each source. Prompts and rejected drafts are excluded.
+
+```sh
+python tools/build_lore_collection.py --gloam /path/to/gloam
+python tools/render_previews.py --gloam /path/to/gloam --only midnight-channel great-sea royal-cosmos egadd-lab death-city celestial-brush bikini-bottom aperture-chamber state-alchemist --gallery docs/lore-preview.png --columns 3
+python tools/package_collection.py
+```
+
+`tools/lore_vector_art.py` exports editable scene/icon SVGs using ImageMagick.
+Normal pack builds use the retained PNGs and need no SVG renderer or image service.
+After an intentional source edit, review the native artwork and refresh its hash.
+Licensed recorded music and its original attribution remain pinned in the shared
+music manifest. `dist/gloam-lore-themes.zip` contains all nine runtime packs; the
+gallery also generates individual ZIPs. Native renderer checks exercise every
+view/icon-size combination, settings and controls, preview/apply/cancel and
+Reduced motion. Hardware readability still requires a physical DSi check.

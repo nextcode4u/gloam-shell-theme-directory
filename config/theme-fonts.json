@@ -807,6 +807,160 @@
         "height": 16,
         "edge_shift": 2
       }
+    },
+    "midnight-channel": {
+      "body": {
+        "family": "barlowsemicondensed",
+        "size": 11,
+        "baseline": 10,
+        "height": 12,
+        "edge_shift": 2
+      },
+      "heading": {
+        "family": "archivoblack",
+        "size": 14,
+        "baseline": 14,
+        "height": 16,
+        "edge_shift": 2
+      }
+    },
+    "great-sea": {
+      "body": {
+        "family": "atkinsonhyperlegible",
+        "size": 12,
+        "baseline": 10,
+        "height": 12,
+        "edge_shift": 2
+      },
+      "heading": {
+        "family": "kalam",
+        "size": 15,
+        "baseline": 14,
+        "height": 16,
+        "edge_shift": 2
+      }
+    },
+    "royal-cosmos": {
+      "body": {
+        "family": "nunito",
+        "weight": 500,
+        "size": 10,
+        "baseline": 10,
+        "height": 12,
+        "edge_shift": 2
+      },
+      "heading": {
+        "family": "fredoka",
+        "weight": 650,
+        "size": 13,
+        "baseline": 14,
+        "height": 16,
+        "edge_shift": 2
+      }
+    },
+    "egadd-lab": {
+      "body": {
+        "family": "sourcesans3",
+        "weight": 500,
+        "size": 12,
+        "baseline": 10,
+        "height": 12,
+        "edge_shift": 2
+      },
+      "heading": {
+        "family": "delius",
+        "size": 14,
+        "baseline": 14,
+        "height": 16,
+        "edge_shift": 2
+      }
+    },
+    "death-city": {
+      "body": {
+        "family": "publicsans",
+        "weight": 500,
+        "size": 11,
+        "baseline": 10,
+        "height": 12,
+        "edge_shift": 2
+      },
+      "heading": {
+        "family": "outfit",
+        "size": 14,
+        "baseline": 14,
+        "height": 16,
+        "edge_shift": 2,
+        "weight": 650
+      }
+    },
+    "celestial-brush": {
+      "body": {
+        "family": "literata",
+        "weight": 500,
+        "size": 10,
+        "baseline": 10,
+        "height": 12,
+        "edge_shift": 2
+      },
+      "heading": {
+        "family": "kalam",
+        "size": 15,
+        "baseline": 14,
+        "height": 16,
+        "edge_shift": 2
+      }
+    },
+    "bikini-bottom": {
+      "body": {
+        "family": "nunito",
+        "weight": 500,
+        "size": 10,
+        "baseline": 10,
+        "height": 12,
+        "edge_shift": 2
+      },
+      "heading": {
+        "family": "fredoka",
+        "weight": 650,
+        "size": 13,
+        "baseline": 14,
+        "height": 16,
+        "edge_shift": 2
+      }
+    },
+    "aperture-chamber": {
+      "body": {
+        "family": "ibmplexsanscondensed",
+        "size": 12,
+        "baseline": 10,
+        "height": 12,
+        "edge_shift": 2
+      },
+      "heading": {
+        "family": "spacegrotesk",
+        "weight": 650,
+        "size": 14,
+        "baseline": 14,
+        "height": 16,
+        "edge_shift": 2
+      }
+    },
+    "state-alchemist": {
+      "body": {
+        "family": "barlowsemicondensed",
+        "size": 11,
+        "baseline": 10,
+        "height": 12,
+        "edge_shift": 2
+      },
+      "heading": {
+        "family": "cinzel",
+        "weight": 650,
+        "size": 11,
+        "baseline": 14,
+        "height": 16,
+        "edge_shift": 2
+      }
     }
   }
 }

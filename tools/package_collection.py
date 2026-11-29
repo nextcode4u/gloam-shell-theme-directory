@@ -10,6 +10,7 @@ from build_collection import ROOT, SPECS, PROFILES
 from inspired_assets import SPECS as INSPIRED_SPECS
 from pop_culture_assets import SPECS as POP_SPECS
 from console_material_assets import SPECS as CONSOLE_SPECS
+from lore_assets import SPECS as LORE_SPECS
 
 ALL_THEMES = tuple(
     item["id"] for item in json.loads((ROOT / "catalog.json").read_text())["themes"]
@@ -57,19 +58,21 @@ def main():
     package(out / "gloam-desktop-device-themes.zip", INSPIRED_COLLECTION)
     package(out / "gloam-pop-culture-themes.zip", tuple(POP_SPECS))
     package(out / "gloam-console-material-themes.zip", tuple(CONSOLE_SPECS))
+    package(out / "gloam-lore-themes.zip", tuple(LORE_SPECS))
     names = [f"{id}.zip" for id in ALL_THEMES] + [
         "gloam-art-collection.zip",
         "gloam-starter-themes.zip",
         "gloam-desktop-device-themes.zip",
         "gloam-pop-culture-themes.zip",
         "gloam-console-material-themes.zip",
+        "gloam-lore-themes.zip",
     ]
     (out / "SHA256SUMS").write_text(
         "".join(
             f"{hashlib.sha256((out/n).read_bytes()).hexdigest()}  {n}\n" for n in names
         )
     )
-    print(f"Packaged {len(ALL_THEMES)} themes and five collections in dist/")
+    print(f"Packaged {len(ALL_THEMES)} themes and six collections in dist/")
 
 
 if __name__ == "__main__":

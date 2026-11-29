@@ -1,0 +1,286 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Rebuild the nine lore packs from retained, hash-verified production artwork."""
+import argparse
+import configparser
+import hashlib
+import json
+import shutil
+from pathlib import Path
+
+from PIL import Image, ImageOps
+from build_collection import load_tool
+from build_theme_splashes import build_theme, PROFILES
+from lore_assets import (
+    ROOT,
+    SPECS,
+    COMPONENTS,
+    palette,
+    component,
+    control,
+    material,
+    reading_surface,
+    ambient,
+    cues,
+)
+from theme_icons import CELLS, native_icon
+from theme_typography import prepare_fonts
+
+
+def configuration(theme):
+    s = SPECS[theme]
+    c = palette(theme)
+    p = configparser.ConfigParser(interpolation=None)
+    p["theme"] = {
+        "version": "2",
+        "name": s["name"],
+        "header": s.get("header", s["name"]),
+        "min_frontend": "v1.3.0",
+    }
+    p["colors"] = c | {
+        "selection_text": c["ink"],
+        "tab_text": c["ink"],
+        "header_text": c["text"],
+        "footer_text": c["text"],
+        "header_link_text": c["text"],
+    }
+    p["fonts"] = {"ui": "fonts/ui.dsfont", "heading": "fonts/heading.dsfont"}
+    p["layout"] = {
+        "top_layout": s["layout"],
+        "chrome": "full",
+        "top_content_opacity": "100",
+        "bottom_content_opacity": "100",
+        "content_opacity": "100",
+        "tabs_position": "bottom",
+        "tab_style": s["tabs"],
+        "tab_highlight": "skin",
+        "tab_visible": "5" if s["tabs"] == "icons" else "3",
+        "tab_gap": "4",
+        "view": s["view"],
+        "icon_size": s["size"],
+        "row_padding": "2",
+        "large_grid_columns": "3",
+    }
+    if s["layout"] == "poster":
+        p["layout"].pop("tabs_position")
+    if s["layout"] == "scene":
+        p["layout"].pop("tabs_position")
+        p["layout"].update(
+            scene_cover_x="16",
+            scene_cover_y="40",
+            scene_cover_width="52",
+            scene_cover_height="68",
+        )
+    p["backgrounds"] = {
+        "top": "backgrounds/top.png",
+        "bottom": "backgrounds/bottom.png",
+        "strength": "100",
+        "top_surface": "backgrounds/material-top.png",
+        "bottom_surface": "backgrounds/material-bottom.png",
+    }
+    p["icons"] = {"directory": "icons"}
+    p["components"] = {
+        "directory": "components",
+        "border": "6",
+        "alpha": "coverage",
+        "controls": "on",
+        "fill": "stretch",
+        "material": "components/material.png",
+        "focus_material": "components/focus-material.png",
+    }
+    p["audio"] = {
+        "music": "sounds/loop.wav",
+        "cursor": "sounds/cursor.wav",
+        "confirm": "sounds/confirm.wav",
+        "back": "sounds/back.wav",
+    }
+    p["motion"] = {
+        "ambient": "motion/ambient.gtm",
+        "ambient_ticks": "18",
+        "focus": "off",
+    }
+    p["assets"] = {"prepared": "assets.gfx"}
+    return p
+
+
+def verify_art(theme):
+    sources = json.loads((ROOT / "config/lore-art.json").read_text())["sources"]
+    for suffix in ("panorama", "icons"):
+        name = f"source/art/lore/{theme}-{suffix}.png"
+        if (
+            hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+            != sources[name]["sha256"]
+        ):
+            raise ValueError("Unreviewed artwork: " + name)
+
+
+def documentation(theme, folder, notes):
+    s = SPECS[theme]
+    (folder / "README.md").write_text(
+        f"""# {s['name']}
+
+An unofficial {s['inspiration']} fan theme. {s['description']}
+
+![Gloam renderer preview](preview.png)
+
+[Home](home-preview.png) · [Settings](settings-preview.png)
+
+## Install
+
+Use Gloam **1.3.0 or later**. Install through SD Setup → Themes, or copy this
+folder to `/_nds/dsi-frontend/themes/{theme}/`. In Gloam, open
+START → Appearance → Theme; X previews and A applies.
+Choose Startup splash → Theme for the short intro. Any button skips it.
+
+Includes separate screen illustrations, 29 fallback/category icons, 30 controls,
+body and heading fonts, licensed background music, three UI cues, an ambient
+accent and a prepared startup splash. Native title/app icons retain priority.
+Reduced motion holds still frames. Personal appearance overrides remain available.
+
+Tested with Gloam's host renderer, including every browser view/icon size,
+long names, settings, preview/apply/cancel and Reduced motion. These previews
+are not physical DSi LCD measurements. See [credits](CREDITS.md) and [music](MUSIC.md).
+""",
+        encoding="utf-8",
+    )
+    (folder / "CREDITS.md").write_text(
+        f"""# {s['name']} — credits
+
+Unofficial {s['inspiration']} fan interpretation by nextcode4u / Gloam project
+(agent-assisted). No affiliation or endorsement is implied.
+
+## Artwork
+
+The background and icon masters were created for this pack using original editable vector drawings and, for the Persona/Fullmetal
+backgrounds, the built-in image generation tool, then prepared for the DSi. Retained masters
+and SHA-256 hashes are under `source/art/lore/` and `config/lore-art.json`.
+No game rips, television frames or franchise audio are included. Franchise names,
+characters and underlying rights remain with their owners. CC0-1.0 applies only
+to project-held rights in the new artwork and UI cues, not franchise rights:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Reference scope: {s['scope']}
+
+`tools/lore_assets.py` authors the {s['style']} controls and bounded animation.
+`tools/build_lore_collection.py` prepares the pack. Code/configuration are
+GPL-3.0-or-later; see the repository LICENSE. Normal rebuilds need no image service.
+
+## Fonts
+
+{chr(10).join(notes)}
+
+Full OFL notices are in fonts/LICENSE.txt. Immutable source revisions and hashes
+are recorded in config/theme-fonts.json in the source repository.
+
+## Music
+
+An independent licensed recording, not the franchise soundtrack. MUSIC.md and
+MUSIC-LICENSE.txt retain the artist, source and adaptation notice. UI cues are
+original synthesized effects. The splash uses retained artwork and has no audio.
+""",
+        encoding="utf-8",
+    )
+
+
+def build(theme, gloam, download=False):
+    verify_art(theme)
+    folder = ROOT / "themes" / theme
+    for name in ("backgrounds", "icons", "components", "fonts", "sounds", "motion"):
+        (folder / name).mkdir(parents=True, exist_ok=True)
+    with Image.open(ROOT / f"source/art/lore/{theme}-panorama.png") as master:
+        half = master.height // 2
+        for screen, bounds in [
+            ("top", (0, 0, master.width, half)),
+            ("bottom", (0, half, master.width, master.height)),
+        ]:
+            ImageOps.fit(
+                master.crop(bounds).convert("RGB"),
+                (256, 192),
+                method=Image.Resampling.LANCZOS,
+            ).save(folder / f"backgrounds/{screen}.png", optimize=True)
+            reading_surface(theme, screen).save(
+                folder / f"backgrounds/material-{screen}.png", optimize=True
+            )
+    with Image.open(ROOT / f"source/art/lore/{theme}-icons.png") as master:
+        master = master.convert("RGBA")
+        for name, index in CELLS.items():
+            x, y = index % 4, index // 4
+            tile = master.crop(
+                (
+                    x * master.width // 4,
+                    y * master.height // 4,
+                    (x + 1) * master.width // 4,
+                    (y + 1) * master.height // 4,
+                )
+            )
+            image = native_icon(tile)
+            if name == "missing":
+                from PIL import ImageDraw
+
+                d = ImageDraw.Draw(image)
+                d.ellipse((21, 21, 31, 31), fill="#a83445", outline="#fff6dc")
+                d.line((24, 24, 28, 28), fill="white", width=2)
+                d.line((28, 24, 24, 28), fill="white", width=2)
+            image.save(folder / f"icons/{name}.png", optimize=True)
+    for name in COMPONENTS:
+        (
+            component(theme, name) if name in COMPONENTS[:10] else control(theme, name)
+        ).save(folder / f"components/{name}.png", optimize=True)
+    for focused, name in [(False, "material"), (True, "focus-material")]:
+        material(theme, focused).save(folder / f"components/{name}.png", optimize=True)
+    with (folder / "theme.ini").open("w") as stream:
+        configuration(theme).write(stream, space_around_delimiters=False)
+    fonts = load_tool(gloam / "tools/pack_theme_font.py", "lore_fonts")
+    notes = prepare_fonts(
+        theme, folder, fonts, {}, Path("/usr/share/fonts/truetype/dejavu"), download
+    )
+    packer = load_tool(gloam / "tools/pack_theme_assets.py", "lore_graphics")
+    frames = [packer.sprite(ambient(theme, frame)) for frame in range(8)]
+    (folder / "motion/ambient.gtm").write_bytes(
+        b"GLMFX001" + bytes([8, 32, 32, 0, 0, 0, 0, 0]) + b"".join(frames)
+    )
+    cues(theme, folder / "sounds")
+    source = ROOT / "themes" / SPECS[theme]["music_source"]
+    for name in ("sounds/loop.wav", "MUSIC.md", "MUSIC-LICENSE.txt"):
+        shutil.copyfile(source / name, folder / name)
+    music_note = folder / "MUSIC.md"
+    old_name = json.loads((ROOT / "catalog.json").read_text())["themes"]
+    old_name = next(
+        item["name"] for item in old_name if item["id"] == SPECS[theme]["music_source"]
+    )
+    music_note.write_text(
+        music_note.read_text().replace(old_name, SPECS[theme]["name"])
+    )
+    (folder / "assets.gfx").write_bytes(packer.pack(folder))
+    s = SPECS[theme]
+    PROFILES[theme] = (*s["splash"], s["colors"][0], s["colors"][3])
+    (folder / "splash.gsp").write_bytes(
+        build_theme(
+            ROOT,
+            folder,
+            font_dir=Path("/usr/share/fonts/truetype/dejavu"),
+            download=download,
+        )
+    )
+    documentation(theme, folder, notes)
+    print(
+        theme,
+        "built",
+        (folder / "assets.gfx").stat().st_size,
+        "graphics bytes",
+        flush=True,
+    )
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--gloam", type=Path, required=True)
+    p.add_argument("--theme", choices=tuple(SPECS), action="append")
+    p.add_argument("--download-fonts", action="store_true")
+    args = p.parse_args()
+    for theme in args.theme or SPECS:
+        build(theme, args.gloam.resolve(), args.download_fonts)
+
+
+if __name__ == "__main__":
+    main()
