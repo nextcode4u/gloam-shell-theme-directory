@@ -901,6 +901,22 @@
       "start_seconds": 2,
       "crossfade_seconds": 1.5,
       "wav_sha256": "59d62fab51e55b98d2a2765aea663c9a8f1a719e8665e0f919e91746172eeffc"
+    },
+    "four-nations": {
+      "title": "Ishikari Lore",
+      "artist": "Kevin MacLeod",
+      "isrc": "USUAN1100192",
+      "bpm": 82,
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100192",
+      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Ishikari%20Lore.mp3",
+      "source_sha256": "2ae7e32d371f839c507f44397473942a9fbaffcea4c1ac1f94331fdf70a2b581",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "instruments": "Koto, Flute, Percussion",
+      "seconds": 23.414634146341463,
+      "start_seconds": 11.707317073170731,
+      "crossfade_seconds": 0.3,
+      "wav_sha256": "162d08e25111a02e4d167d5357d20194874e59863ae8c143922ee9c7d8b61dd5"
     }
   }
 }

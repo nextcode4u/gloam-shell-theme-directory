@@ -1433,6 +1433,131 @@
         ]
       ],
       "art_note": "The background panels are cropped and composed from the painted scene inset and object artwork in the retained generated icon atlas. Source crop rectangles are recorded in config/fandom-themes.json. Icons are agent-assisted generated raster fan artwork."
+    },
+    "four-nations": {
+      "name": "Four Nations",
+      "inspiration": "Avatar: The Last Airbender",
+      "style": "elemental",
+      "layout": "panorama",
+      "tabs": "numbered",
+      "view": "extended",
+      "size": "medium",
+      "colors": [
+        "#1d3438",
+        "#354f50",
+        "#99b1a4",
+        "#fff1d6",
+        "#dbe4cf",
+        "#efbe78",
+        "#3c2b19"
+      ],
+      "body": "publicsans",
+      "heading": "kalam",
+      "music_source": "koi",
+      "splash": "elements",
+      "description": "Four elemental palettes balanced across wood, jade, sky blue and lantern orange.",
+      "scope": "Avatar: The Last Airbender, Aang, Appa, Momo, glider, boomerang, White Lotus and four elemental nations.",
+      "reference_url": "",
+      "artwork": "generated-raster",
+      "ambient_role": "game",
+      "icon_boxes": [
+        [
+          0,
+          0,
+          316,
+          318
+        ],
+        [
+          316,
+          0,
+          631,
+          318
+        ],
+        [
+          631,
+          0,
+          947,
+          318
+        ],
+        [
+          947,
+          0,
+          1263,
+          318
+        ],
+        [
+          0,
+          318,
+          316,
+          623
+        ],
+        [
+          316,
+          318,
+          631,
+          623
+        ],
+        [
+          631,
+          318,
+          947,
+          623
+        ],
+        [
+          947,
+          318,
+          1263,
+          623
+        ],
+        [
+          0,
+          623,
+          316,
+          914
+        ],
+        [
+          316,
+          623,
+          631,
+          914
+        ],
+        [
+          631,
+          623,
+          947,
+          914
+        ],
+        [
+          947,
+          623,
+          1263,
+          914
+        ],
+        [
+          0,
+          914,
+          311,
+          1246
+        ],
+        [
+          311,
+          914,
+          631,
+          1246
+        ],
+        [
+          631,
+          914,
+          947,
+          1246
+        ],
+        [
+          947,
+          914,
+          1263,
+          1246
+        ]
+      ]
     }
   }
 }

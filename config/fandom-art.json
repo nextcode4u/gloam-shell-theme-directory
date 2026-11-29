@@ -25,6 +25,14 @@
       "sha256": "ba11783647f5345f81fd45a7f45a19548a5bd385d59e9da6da0204e61361f22c",
       "origin": "Agent-assisted generated raster master; see theme credits for any crop/composition adaptations"
     },
+    "source/art/fandom/four-nations-icons.png": {
+      "sha256": "387c2d362da333cfa5d91a0cffe03ea7320cd7dd3f8dab1699c97264b104a285",
+      "origin": "Agent-assisted generated raster master; see theme credits for any crop/composition adaptations"
+    },
+    "source/art/fandom/four-nations-panorama.png": {
+      "sha256": "af781174a1522a5fcb36050fa54cbc1d3c48fba4736f53e18661b33d87921bf4",
+      "origin": "Agent-assisted generated raster master; see theme credits for any crop/composition adaptations"
+    },
     "source/art/fandom/green-hill-icons.png": {
       "sha256": "b3bd6de06c4e9e667b77703b37d5434f5b57c19162283514107e6e52152c1873",
       "origin": "Agent-assisted generated raster master; see theme credits for any crop/composition adaptations"
