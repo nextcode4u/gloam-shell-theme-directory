@@ -1,4 +1,13 @@
 {
   "format": 1,
-  "sources": {}
+  "sources": {
+    "source/art/fandom/time-vortex-icons.png": {
+      "sha256": "ec79abe407e2c16eff6b762d50b1a6a7cd2c11e28529cb6bbaf939122c1e2246",
+      "origin": "Agent-assisted generated raster master; see theme credits for any crop/composition adaptations"
+    },
+    "source/art/fandom/time-vortex-panorama.png": {
+      "sha256": "b4a5b0a78a34f71db36afef47064fd912870966986c3506f49abced2f6b3e010",
+      "origin": "Agent-assisted generated raster master; see theme credits for any crop/composition adaptations"
+    }
+  }
 }

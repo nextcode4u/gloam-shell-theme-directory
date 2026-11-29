@@ -748,6 +748,24 @@
       "requires_gloam": "Gloam 1.3.0 or later with theme format 2",
       "preview": "themes/state-alchemist/preview.png",
       "minimum_gloam_version": "1.3.0"
+    },
+    {
+      "id": "time-vortex",
+      "name": "Time Vortex",
+      "author": "nextcode4u / Gloam project (agent-assisted)",
+      "description": "Blue enamel, aged brass, cream roundels and warm amber against the vortex.",
+      "path": "themes/time-vortex",
+      "theme_format": 2,
+      "origin": "Unofficial fan-art collection",
+      "source": "https://github.com/nextcode4u/gloam-shell-theme-directory",
+      "configuration_license": "GPL-3.0-or-later",
+      "asset_license": "CC0-1.0 project-held artwork/UI-cue rights only; underlying franchise rights reserved; SIL OFL 1.1 fonts; CC-BY-4.0 music",
+      "credits": "themes/time-vortex/CREDITS.md",
+      "requires_gloam": "Gloam 1.3.0 or later with theme format 2",
+      "preview": "themes/time-vortex/preview.png",
+      "home_preview": "themes/time-vortex/home-preview.png",
+      "settings_preview": "themes/time-vortex/settings-preview.png",
+      "minimum_gloam_version": "1.3.0"
     }
   ]
 }
