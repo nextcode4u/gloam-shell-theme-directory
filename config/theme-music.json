@@ -869,6 +869,22 @@
       "start_seconds": 36,
       "crossfade_seconds": 1.5,
       "wav_sha256": "7f641b0351c592ee022b43943b3650948881818ec11f20a80f7dce12544f4b53"
+    },
+    "happy-hotel": {
+      "title": "I Knew a Guy",
+      "artist": "Kevin MacLeod",
+      "isrc": "USUAN1100199",
+      "bpm": "75",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100199",
+      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/I%20Knew%20a%20Guy.mp3",
+      "source_sha256": "10e3480eefcbefe839f69dfff27d99991e16c23981072fca769f38eb21aab50c",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "instruments": "Drum Kit, Bass, Vibraphone",
+      "seconds": 30,
+      "start_seconds": 18,
+      "crossfade_seconds": 1.5,
+      "wav_sha256": "65fcc2bc19b696eadabf64e180ca6f0914b728bb8fd52a44a491f6cf5dc6adb4"
     }
   }
 }

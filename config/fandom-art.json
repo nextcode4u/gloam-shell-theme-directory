@@ -37,6 +37,14 @@
       "sha256": "1eebaeec38772138f3f420d269188e35a9f19361979432cca73fb10a299141e0",
       "origin": "Agent-assisted generated raster master; see theme credits for any crop/composition adaptations"
     },
+    "source/art/fandom/happy-hotel-icons.png": {
+      "sha256": "fb8f7f0308ebe02d115c4c7933775a33e76e828c7b4f4376992ab2d96311e04d",
+      "origin": "Agent-assisted generated raster master; see theme credits for any crop/composition adaptations"
+    },
+    "source/art/fandom/happy-hotel-panorama.png": {
+      "sha256": "4e8bf823945ca92fbed734d9ee93e3e354f3356ac266c76f374eb0b021e22498",
+      "origin": "Agent-assisted generated raster master; see theme credits for any crop/composition adaptations"
+    },
     "source/art/fandom/hidden-leaf-icons.png": {
       "sha256": "fa51f3d2a0acf40c9b8d4441d1ac71ebaf6e861343f6b44c362cdfb592d7eb01",
       "origin": "Agent-assisted generated raster master; see theme credits for any crop/composition adaptations"

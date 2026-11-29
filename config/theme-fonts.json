@@ -1115,6 +1115,24 @@
         "height": 16,
         "edge_shift": 2
       }
+    },
+    "happy-hotel": {
+      "body": {
+        "family": "arimo",
+        "size": 11,
+        "baseline": 10,
+        "height": 12,
+        "edge_shift": 2,
+        "weight": 400
+      },
+      "heading": {
+        "family": "cormorantgaramond",
+        "weight": 650,
+        "size": 14,
+        "baseline": 13,
+        "height": 16,
+        "edge_shift": 2
+      }
     }
   }
 }
