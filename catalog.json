@@ -1018,6 +1018,24 @@
       "preview": "themes/deoxys-signal/preview.png",
       "home_preview": "themes/deoxys-signal/home-preview.png",
       "settings_preview": "themes/deoxys-signal/settings-preview.png"
+    },
+    {
+      "id": "relay-bay",
+      "name": "Relay Bay",
+      "author": "nextcode4u / Gloam Shell NDX project (agent-assisted)",
+      "description": "A spacecraft maintenance console with braided copper wiring, green diagnostic glass, and amber relay switches.",
+      "path": "themes/relay-bay",
+      "theme_format": 2,
+      "origin": "Gloam Shell Theme Directory",
+      "configuration_license": "GPL-3.0-or-later",
+      "asset_license": "CC0-1.0 project assets; DejaVu font license; CC-BY-4.0 background music",
+      "credits": "themes/relay-bay/CREDITS.md",
+      "requires_gloam": "Gloam 1.4.0 or later",
+      "preview": "themes/relay-bay/preview.png",
+      "minimum_gloam_version": "1.4.0",
+      "minimum_gloam_commit": "e486c4647a0cb6249dddab84e25c21581e318269",
+      "home_preview": "themes/relay-bay/home-preview.png",
+      "settings_preview": "themes/relay-bay/settings-preview.png"
     }
   ]
 }

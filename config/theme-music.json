@@ -965,6 +965,22 @@
       "start_seconds": 38,
       "crossfade_seconds": 1.5,
       "wav_sha256": "eefcf537bb5dd39c7c7f28fac96fb4e784f9dc5900de0499cb0685481587f960"
+    },
+    "relay-bay": {
+      "title": "Space X-plorers",
+      "artist": "Kevin MacLeod",
+      "isrc": "USUAN1100064",
+      "bpm": null,
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100064",
+      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/space%20explorers.mp3",
+      "source_sha256": "5df16b00e7627c557201fce3330641c6012d2fde85b58c03d9ea64979a6b347e",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "instruments": "",
+      "seconds": 30,
+      "start_seconds": 14,
+      "crossfade_seconds": 2,
+      "wav_sha256": "d2144f08c65a4e18883678c4616528ff3d17144834ce82c7c2b42acb92e26096"
     }
   }
 }
