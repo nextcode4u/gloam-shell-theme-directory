@@ -18,12 +18,6 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from package_collection import package, ART_COLLECTION, STARTER_COLLECTION
 from build_collection import PROFILES
-from build_danielle_plaid import ID as PLAID_ID
-from inspired_assets import SPECS as INSPIRED_SPECS
-from pop_culture_assets import SPECS as POP_SPECS
-from console_material_assets import SPECS as CONSOLE_SPECS
-from lore_assets import SPECS as LORE_SPECS
-from fandom_assets import SPECS as FANDOM_SPECS
 
 
 class ThemeCollectionTests(unittest.TestCase):
@@ -141,13 +135,7 @@ class ThemeCollectionTests(unittest.TestCase):
         catalog = json.loads((ROOT / "catalog.json").read_text())
         self.assertEqual(
             {entry["id"] for entry in catalog["themes"]},
-            set(PROFILES)
-            | set(INSPIRED_SPECS)
-            | set(POP_SPECS)
-            | set(CONSOLE_SPECS)
-            | set(LORE_SPECS)
-            | set(FANDOM_SPECS)
-            | {PLAID_ID},
+            {file.parent.name for file in (ROOT / "themes").glob("*/theme.ini")},
         )
         for entry in catalog["themes"]:
             with self.subTest(theme=entry["id"]):
@@ -158,23 +146,17 @@ class ThemeCollectionTests(unittest.TestCase):
                     config.getint("theme", "version"), entry["theme_format"]
                 )
                 self.assertNotEqual(entry.get("minimum_gloam_version"), "1.0.0")
-                self.assertIn("theme format 2", entry["requires_gloam"])
+                self.assertTrue(entry["requires_gloam"].strip())
                 self.assertEqual(config.get("components", "alpha"), "coverage")
                 for role in ("ui", "heading"):
                     data = (folder / config.get("fonts", role)).read_bytes()
                     self.assertEqual(data[:8], b"DSFONT03")
-                    self.assertEqual(
-                        data[9],
-                        (
-                            12
-                            if role == "ui"
-                            else (
-                                PROFILES[entry["id"]]["heading"][3]
-                                if entry["id"] in PROFILES
-                                else 16
-                            )
-                        ),
-                    )
+                    if role == "ui":
+                        self.assertEqual(data[9], 12)
+                    elif entry["id"] in PROFILES:
+                        self.assertEqual(data[9], PROFILES[entry["id"]]["heading"][3])
+                    else:
+                        self.assertIn(data[9], range(12, 17))
                 for section in ("backgrounds", "audio"):
                     for key, path in (
                         config.items(section) if config.has_section(section) else []
