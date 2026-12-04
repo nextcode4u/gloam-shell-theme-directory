@@ -113,13 +113,74 @@ def write_ini():
     (PACK / "theme.ini").write_text(stream.getvalue().rstrip() + "\n", encoding="utf-8")
 
 
-def prepare_art():
-    for screen in ("top", "bottom"):
-        with Image.open(ART / f"{screen}.png") as master:
-            image = ImageOps.fit(
-                master.convert("RGB"), SIZE, method=Image.Resampling.LANCZOS
+def wallpaper(screen):
+    with Image.open(ART / f"{screen}.png") as master:
+        return ImageOps.fit(
+            master.convert("RGB"), SIZE, method=Image.Resampling.LANCZOS
+        )
+
+
+def align_top(image):
+    """Seat the painted cases around Dossier's native boxes, not under them."""
+    # Source cuts bracket the glass and its central steel divider. The
+    # destination leaves clearance around the (154, 51)-(242, 138) preview.
+    source_x, dest_x = (0, 128, 161, 256), (0, 133, 148, 256)
+    source_y, dest_y = (0, 42, 49, 144, 157, 192), (0, 42, 46, 139, 144, 192)
+    mesh = []
+    for x in range(len(source_x) - 1):
+        for y in range(len(source_y) - 1):
+            left, right = source_x[x : x + 2]
+            top, bottom = source_y[y : y + 2]
+            mesh.append(
+                (
+                    (dest_x[x], dest_y[y], dest_x[x + 1], dest_y[y + 1]),
+                    (left, top, left, bottom, right, bottom, right, top),
+                )
             )
-        image.save(PACK / f"backgrounds/{screen}.png", optimize=True)
+    panel = image.transform(SIZE, Image.Transform.MESH, mesh, Image.Resampling.BICUBIC)
+    trim = Image.new("RGBA", SIZE)
+    draw = ImageDraw.Draw(trim)
+    # The heading wraps/marquees across the full width. Leave the surrounding
+    # copper loom exposed, but replace the bright lamps behind the glyphs.
+    draw.polygon(
+        [
+            (8, 26),
+            (246, 26),
+            (250, 30),
+            (250, 40),
+            (246, 44),
+            (8, 44),
+            (5, 41),
+            (5, 29),
+        ],
+        fill=(15, 28, 33, 246),
+        outline=(84, 137, 145, 255),
+    )
+    # The icon strip and active-tab caption are one 32px bezel. It does not
+    # bake in icon locations, so the dock remains usable while tabs scroll.
+    draw.polygon(
+        [
+            (9, 142),
+            (247, 142),
+            (251, 146),
+            (251, 171),
+            (247, 175),
+            (9, 175),
+            (5, 171),
+            (5, 146),
+        ],
+        fill=(13, 25, 31, 238),
+        outline=(87, 127, 138, 255),
+    )
+    draw.line((10, 162, 246, 162), fill=(60, 91, 103, 255))
+    for x in (9, 246):
+        draw.point((x, 173), fill=(213, 155, 94, 255))
+    return Image.alpha_composite(panel.convert("RGBA"), trim).convert("RGB")
+
+
+def prepare_art():
+    align_top(wallpaper("top")).save(PACK / "backgrounds/top.png", optimize=True)
+    wallpaper("bottom").save(PACK / "backgrounds/bottom.png", optimize=True)
     with Image.open(ART / "icons.png") as atlas:
         for i, roles in enumerate(ICONS):
             x, y = i % 4, i // 4
@@ -240,7 +301,7 @@ def prepare_splash(font_path):
     small = ImageFont.truetype(str(font_path), 10)
     with tempfile.TemporaryDirectory(prefix="gloam-relay-intro-") as temporary:
         tmp = Path(temporary)
-        top = Image.open(PACK / "backgrounds/top.png").convert("RGB")
+        top = wallpaper("top")
         draw = ImageDraw.Draw(top)
         draw.text((15, 75), "RELAY", fill="#d2ffec", font=heading)
         draw.text((15, 99), "BAY", fill="#d2ffec", font=heading)
