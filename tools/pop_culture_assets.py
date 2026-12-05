@@ -11,7 +11,7 @@ import wave
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageColor, ImageDraw
+from PIL import Image, ImageColor, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[1]
 SPECS = json.loads((ROOT / "config/pop-culture-themes.json").read_text())["themes"]
@@ -340,6 +340,20 @@ def reading_surface(theme, screen):
         pixels[:, :, :3] = rgb
     pixels[:, :, 3] = alpha
     image = Image.fromarray(pixels)
+    # Keep the original scene visible, but quiet only the space behind native
+    # title and item details. Each mask follows its theme's composition.
+    top_details = {
+        "nerv-interface": ((6, 25, 143, 132), "#f4ecdb", 172),
+        "evening-post": ((82, 25, 247, 131), "#f4edde", 140),
+        "moonlight-letters": ((119, 24, 222, 141), "#1b203c", 160),
+    }
+    if screen == "top" and theme in top_details:
+        bounds, ink, strength = top_details[theme]
+        mask = Image.new("L", image.size)
+        ImageDraw.Draw(mask).rounded_rectangle(bounds, radius=9, fill=strength)
+        wash = Image.new("RGBA", image.size, ink)
+        wash.putalpha(mask.filter(ImageFilter.GaussianBlur(5)))
+        image = Image.alpha_composite(image, wash)
     if screen == "bottom" and style in ("post", "forest", "nautical"):
         d = ImageDraw.Draw(image)
         a, b = SECONDARY[style]

@@ -36,3 +36,14 @@ def skin(name):
     if name == "artwork-frame":
         draw.rectangle((6, 6, 25, 25), fill=(0, 0, 0, 0))
     return image
+
+
+def reading_surface(screen, fill):
+    """Dim the grid only under status and button labels, not the neon art."""
+    surface = Image.new("RGBA", (256, 192), fill)
+    draw = ImageDraw.Draw(surface)
+    draw.rectangle((0, 177, 255, 191), fill=(17, 10, 39, 235))
+    draw.line((6, 177, 249, 177), fill=(128, 77, 176, 160))
+    if screen == "top":
+        draw.rounded_rectangle((139, 4, 247, 22), radius=4, fill=(20, 11, 44, 195))
+    return surface

@@ -18,6 +18,7 @@ from theme_typography import prepare_fonts
 from luna_assets import reading_surface as luna_reading_surface
 from aero_assets import reading_surface as aero_reading_surface
 from pokedex_assets import reading_surface as pokedex_reading_surface
+from synthwave_assets import reading_surface as synthwave_reading_surface
 from build_theme_splashes import build_theme
 from inspired_assets import (
     ROOT,
@@ -97,6 +98,7 @@ def build(theme, gloam, font_dir, download):
     for screen in ("top", "bottom"):
         if s.get("solid_background"):
             from desktop98_assets import workspace
+
             art = workspace(screen)
         else:
             suffix = "-bottom" if screen == "bottom" else ""
@@ -140,6 +142,10 @@ def build(theme, gloam, font_dir, download):
             surface = aero_reading_surface(screen)
         elif theme == "pokedex":
             surface = pokedex_reading_surface(screen)
+        elif theme == "synthwave":
+            surface = synthwave_reading_surface(
+                screen, color(colors["surface"], s["opacity"][index])
+            )
         surface.save(
             folder / "backgrounds" / ("material-" + screen + ".png"), optimize=True
         )
@@ -201,7 +207,9 @@ def build(theme, gloam, font_dir, download):
         # Native desktop and recessed Explorer surfaces; no decorative wallpaper.
         for screen in ("top", "bottom"):
             config["backgrounds"].pop(screen + "_surface", None)
-            (folder / "backgrounds" / ("material-" + screen + ".png")).unlink(missing_ok=True)
+            (folder / "backgrounds" / ("material-" + screen + ".png")).unlink(
+                missing_ok=True
+            )
     config["icons"] = {"directory": "icons"}
     config["components"] = {
         "directory": "components",
@@ -324,7 +332,8 @@ Artwork and control skins are prepared specifically for this Gloam pack.
         "visible around the edges. Headers and footers use matte red strips, and the\n"
         "background music is a calm electric-piano loop. Use a current Gloam build for the\n"
         "matching item-menu and file-picker contrast fixes.\n\n"
-        if theme == "pokedex" else ""
+        if theme == "pokedex"
+        else ""
     )
     (folder / "README.md").write_text(
         f"""# {s['name']}
