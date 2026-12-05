@@ -151,6 +151,10 @@ def skin(theme, name):
         rgba(c["line"]),
         width=2 if style == "cartoon" else 1,
     )
+    if theme == "ink-exchange" and name == "card":
+        # Grid labels sit near the lower slice. Give them a solid ink bed
+        # without hiding the background through the rest of the tile.
+        d.rectangle((3, 20, 28, 27), fill=rgba(base))
     # Embellishments stay inside the six-pixel slice edge, outside live text.
     if style == "print":
         d.polygon([(2, 2), (9, 2), (2, 5)], fill=rgba(secondary))
@@ -346,6 +350,8 @@ def reading_surface(theme, screen):
         "nerv-interface": ((6, 25, 143, 132), "#f4ecdb", 172),
         "evening-post": ((82, 25, 247, 131), "#f4edde", 140),
         "moonlight-letters": ((119, 24, 222, 141), "#1b203c", 160),
+        "grand-line-charts": ((3, 25, 173, 175), "#fff1cf", 182),
+        "ink-exchange": ((113, 45, 250, 139), "#241b39", 149),
     }
     if screen == "top" and theme in top_details:
         bounds, ink, strength = top_details[theme]
