@@ -71,14 +71,20 @@ class FandomCollectionTests(unittest.TestCase):
                     self.assertEqual(surface.getpixel((128, 125))[3], 0)
 
     def test_reading_backing_dims_but_does_not_hide_busy_art(self):
-        for theme in ("green-hill", "night-shift", "fallen-human", "digital-circus"):
+        for theme, alpha_cap in (
+            ("green-hill", 155),
+            ("night-shift", 155),
+            ("fallen-human", 155),
+            ("digital-circus", 155),
+            ("deoxys-signal", 175),
+        ):
             with self.subTest(theme=theme):
                 surface = reading_surface(theme, "bottom")
                 self.assertEqual(surface.getpixel((1, 90))[3], 0)
                 for y in (48, 90, 167):
                     alpha = surface.getpixel((128, y))[3]
                     self.assertGreaterEqual(alpha, 110)
-                    self.assertLessEqual(alpha, 155)
+                    self.assertLessEqual(alpha, alpha_cap)
                 with Image.open(
                     ROOT / "themes" / theme / "backgrounds/material-bottom.png"
                 ) as installed:

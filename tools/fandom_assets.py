@@ -208,6 +208,7 @@ def reading_surface(theme, screen):
             "night-shift": 112,
             "fallen-human": 130,
             "digital-circus": 140,
+            "deoxys-signal": 165,
         }.get(theme, 0)
         if opacity:
             d.rectangle((4, 43, 251, 175), fill=rgba(c["background"], opacity))
