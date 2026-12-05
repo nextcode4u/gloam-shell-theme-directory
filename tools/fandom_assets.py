@@ -173,6 +173,9 @@ def component(theme, name):
                 if alpha.getpixel((x, y)):
                     alpha.putpixel((x, y), 170)
         im.putalpha(alpha)
+    if theme in ("dragon-radar", "overworld") and name == "card":
+        # Make label ink independent of high-contrast art below unselected tiles.
+        ImageDraw.Draw(im).rectangle((4, 20, 27, 27), fill=fill)
     return coverage(im)
 
 
@@ -197,6 +200,10 @@ def reading_surface(theme, screen):
     d.rectangle((3, 176, 252, 191), fill=rgba(c["background"], 220))
     if screen == "bottom":
         d.rectangle((4, 25, 251, 42), fill=rgba(c["background"], 220))
+        if theme == "hidden-leaf":
+            # Keep the shopfront visible without its lettering competing with
+            # Gloam's labels inside the translucent settings rows.
+            d.rectangle((4, 43, 251, 175), fill=rgba(c["background"], 143))
     else:
         spec = SPECS[theme]
         layout = spec["layout"]
