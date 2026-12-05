@@ -76,6 +76,37 @@ def control(name, colors, theme):
     return image
 
 
+# The footer fits the native one-line legend instead of letting decorative
+# edge work cross the text. Top and bottom use the same material treatment.
+READING_REGISTERS = {
+    "aerial": ("#eaf3f9", "#a5b9c7", 224),
+    "folio": ("#f0e6ce", "#b8a883", 239),
+    "morrow": ("#f5e7c8", "#c3a67a", 232),
+    "slate": ("#142430", "#486578", 217),
+    "tidal": ("#082833", "#3d7583", 220),
+}
+
+
+def reading_register(theme, image, bottom):
+    if theme not in READING_REGISTERS:
+        return image
+    paper, trim, alpha = READING_REGISTERS[theme]
+    layer = Image.new("RGBA", image.size)
+    draw = ImageDraw.Draw(layer)
+    draw.polygon(
+        [(6, 176), (249, 176), (253, 180), (253, 191), (3, 191), (3, 179)],
+        fill=rgba(paper, alpha),
+    )
+    draw.line((7, 176, 248, 176), fill=rgba(trim, 210))
+    if theme == "aerial" and not bottom:
+        # Give the small Wi-Fi and battery shapes a quiet strip in front of clouds.
+        draw.rounded_rectangle((137, 4, 248, 22), radius=4, fill=rgba(paper, 170))
+    if theme == "slate" and not bottom:
+        # Its right-side details sit directly over the bright windows.
+        draw.rounded_rectangle((188, 47, 251, 155), radius=5, fill=rgba(paper, 145))
+    return Image.alpha_composite(image, layer)
+
+
 def reading_surface(theme, colors, bottom, materials):
     image = Image.new("RGBA", (256, 192))
     if theme == "morrow":
@@ -84,8 +115,9 @@ def reading_surface(theme, colors, bottom, materials):
         sheet = sheet.resize((250, 190), Image.Resampling.LANCZOS)
         parchment_coverage(sheet, 158 if bottom else 107, border=7, fade=9)
         image.alpha_composite(sheet, (3, 1))
-        return image
-    return reading_surface_skin(theme, colors, bottom)
+    else:
+        image = reading_surface_skin(theme, colors, bottom)
+    return reading_register(theme, image, bottom)
 
 
 def ambient_frame(theme, colors, frame):
