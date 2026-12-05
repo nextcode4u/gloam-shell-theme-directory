@@ -330,6 +330,12 @@ def reading_surface(theme, screen):
     if theme == "saturn-orbit" and screen == "top":
         # Panorama's name/dock stay on a pale surface; the orbital view stays vivid.
         alpha = np.where(y < 24, 225, np.where(y >= 115, 210, 0))
+    if theme == "saturn-orbit" and screen == "bottom":
+        # The Shelf caption and count are outside the card skins. Taper the
+        # reading surface inward so the disc art stays visible between them.
+        caption = np.clip((y - 141) * 19, 0, 158)
+        count = np.clip((57 - y) * 14, 0, 132)
+        alpha = np.maximum(alpha, np.maximum(caption, count))
     pixels[:, :, 3] = alpha
     return Image.fromarray(pixels)
 
