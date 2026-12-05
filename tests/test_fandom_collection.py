@@ -70,6 +70,25 @@ class FandomCollectionTests(unittest.TestCase):
                 if spec["layout"] == "scene":
                     self.assertEqual(surface.getpixel((128, 125))[3], 0)
 
+    def test_reading_backing_dims_but_does_not_hide_busy_art(self):
+        for theme in ("green-hill", "night-shift", "fallen-human", "digital-circus"):
+            with self.subTest(theme=theme):
+                surface = reading_surface(theme, "bottom")
+                self.assertEqual(surface.getpixel((1, 90))[3], 0)
+                for y in (48, 90, 167):
+                    alpha = surface.getpixel((128, y))[3]
+                    self.assertGreaterEqual(alpha, 110)
+                    self.assertLessEqual(alpha, 155)
+                with Image.open(
+                    ROOT / "themes" / theme / "backgrounds/material-bottom.png"
+                ) as installed:
+                    self.assertEqual(
+                        installed.convert("RGBA").tobytes(), surface.tobytes()
+                    )
+        card = component("digital-circus", "card")
+        self.assertEqual(card.getpixel((16, 10))[3], 170)
+        self.assertEqual(card.getpixel((16, 26))[3], 255)
+
     @unittest.skipUnless(
         os.environ.get("GLOAM_SOURCE"), "Set GLOAM_SOURCE for native splash checks"
     )
