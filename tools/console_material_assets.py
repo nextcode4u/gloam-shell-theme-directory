@@ -336,6 +336,16 @@ def reading_surface(theme, screen):
         caption = np.clip((y - 141) * 19, 0, 158)
         count = np.clip((57 - y) * 14, 0, 132)
         alpha = np.maximum(alpha, np.maximum(caption, count))
+    if theme == "stained-glass" and screen == "top":
+        # Index letters and group hints are outside the themed row skins.
+        # Fade the backing into the artwork before the numbered side rail.
+        horizontal = np.minimum(
+            np.clip((x - 3) * 24, 0, 221), np.clip((178 - x) * 24, 0, 221)
+        )
+        vertical = np.minimum(
+            np.clip((y - 22) * 30, 0, 221), np.clip((177 - y) * 30, 0, 221)
+        )
+        alpha = np.maximum(alpha, np.minimum(horizontal, vertical))
     pixels[:, :, 3] = alpha
     return Image.fromarray(pixels)
 
