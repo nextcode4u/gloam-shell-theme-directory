@@ -150,6 +150,9 @@ def component(theme, name):
                 if alpha.getpixel((x, y)):
                     alpha.putpixel((x, y), 170)
         image.putalpha(alpha)
+    if theme == "royal-cosmos" and name == "card":
+        # The lower slice stretches behind Grid labels at every column count.
+        ImageDraw.Draw(image).rectangle((4, 20, 27, 27), fill=color(fill))
     return coverage(image)
 
 
@@ -247,6 +250,15 @@ def reading_surface(theme, screen):
             d.rounded_rectangle(
                 (5, 27, 250, 149), radius=7, fill=color(c["background"], 190)
             )
+        if theme == "royal-cosmos":
+            # Quiet the instrument readouts, not the illustrated icon area.
+            d.rounded_rectangle((115, 46, 249, 139), 6, fill=color("#241f4c", 203))
+            d.rounded_rectangle((5, 142, 250, 175), 5, fill=color("#241f4c", 222))
+        elif theme in ("great-sea", "midnight-channel"):
+            # Label-style docks start at y=156. Their inactive labels also
+            # need a reading surface over water highlights and TV reflections.
+            dock = "#ceecf0" if theme == "great-sea" else "#28251e"
+            d.rounded_rectangle((5, 154, 250, 175), 4, fill=color(dock, 219))
     else:
         d.rectangle((4, 25, 251, 42), fill=color(c["background"], 215))
         if theme == "midnight-channel":
