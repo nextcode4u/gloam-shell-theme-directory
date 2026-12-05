@@ -229,6 +229,8 @@ def reading_surface(theme, screen):
         if screen == "bottom":
             d.rectangle((4, 25, 251, 42), fill=color(c["background"], 230))
             d.rectangle((4, 43, 251, 174), fill=color(c["background"], 110))
+        else:
+            d.rounded_rectangle((5, 142, 250, 175), 5, fill=color(c["background"], 222))
         return image
     c = palette(theme)
     image = Image.new("RGBA", (256, 192))
@@ -254,6 +256,14 @@ def reading_surface(theme, screen):
             # Quiet the instrument readouts, not the illustrated icon area.
             d.rounded_rectangle((115, 46, 249, 139), 6, fill=color("#241f4c", 203))
             d.rounded_rectangle((5, 142, 250, 175), 5, fill=color("#241f4c", 222))
+        elif theme == "celestial-brush":
+            # Journal puts the heading and facts in the blossom-heavy right half.
+            # Use the warm paper already present behind the game's ink work.
+            d.rounded_rectangle((81, 25, 248, 118), 6, fill=color(c["surface"], 198))
+            d.rounded_rectangle((5, 153, 250, 175), 4, fill=color(c["background"], 218))
+        elif theme in ("egadd-lab", "bikini-bottom", "aperture-chamber"):
+            # These icon docks include an active text caption through y=175.
+            d.rounded_rectangle((5, 142, 250, 175), 5, fill=color(c["background"], 219))
         elif theme in ("great-sea", "midnight-channel"):
             # Label-style docks start at y=156. Their inactive labels also
             # need a reading surface over water highlights and TV reflections.
@@ -263,6 +273,14 @@ def reading_surface(theme, screen):
         d.rectangle((4, 25, 251, 42), fill=color(c["background"], 215))
         if theme == "midnight-channel":
             d.rectangle((4, 43, 251, 175), fill=color(c["background"], 85))
+        elif theme in ("aperture-chamber", "celestial-brush", "bikini-bottom"):
+            # Keep narrow settings rows readable without flattening the artwork.
+            opacity = {
+                "aperture-chamber": 142,
+                "celestial-brush": 145,
+                "bikini-bottom": 136,
+            }
+            d.rectangle((4, 43, 251, 175), fill=color(c["background"], opacity[theme]))
     return image
 
 
