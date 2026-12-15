@@ -14,7 +14,7 @@
 5. Add the entry to catalog.json. Separate configuration and asset licenses when
    they differ; do not claim CC0 for third-party fonts or music.
 6. Test the theme in Gloam: preview/apply/cancel, both screens, long names, settings,
-   all browser views, small/large icons, touch targets and Reduced motion. Check
+   all browser views, small/medium/large icons, grid zoom, touch targets and Reduced motion. Check
    contrast, clipping, memory limits and audio. Report what you actually tested;
    emulator-only submissions are welcome if labeled honestly.
 7. Open a pull request. Explain any limitations and whether an existing theme ID

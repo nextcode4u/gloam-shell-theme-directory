@@ -223,7 +223,7 @@ def document(title, content, prefix="", *, description="", canonical=""):
 <script defer src="{prefix}assets/gallery.js"></script></head>
 <body data-root="{prefix}"><a class="skip" href="#content">Skip to content</a>
 <header class="site-header"><a class="brand" href="{prefix or "./"}" data-gallery-return><img src="{prefix}assets/gloam.png" width="36" height="36" alt="">GLOAM <span>Community themes</span></a>
-<nav aria-label="Main"><a href="{GLOAM}">Gloam &amp; SD Setup ↗</a><a href="{REPOSITORY}#theme-studio">Make a theme ↗</a></nav></header>
+<nav aria-label="Main"><a href="{GLOAM}">Gloam &amp; SD Setup ↗</a><a href="{REPOSITORY}#make-your-own">Make a theme ↗</a></nav></header>
 <main id="content">{content}</main>
 <footer class="site-footer"><span>Made for Nintendo DSi. Theme previews use example content.</span><a href="{REPOSITORY}/blob/main/CONTRIBUTING.md">Contribute a theme ↗</a></footer>
 <dialog id="preview-dialog" aria-label="Theme preview"><form method="dialog"><button class="button" autofocus>Close preview <span aria-hidden="true">×</span></button></form><img alt=""></dialog>
@@ -246,7 +246,7 @@ def card(item):
 
 def index_page(items):
     content = f'''<section class="intro"><div><h1>Community themes</h1><p>A different look for your DSi. Preview a theme, then make it yours.</p></div>
-<div class="intro-links"><a class="button primary" href="{GLOAM}#sd-setup-for-windows">Install with SD Setup ↗</a><a href="#install">Installing a ZIP ↓</a></div></section>
+<div class="intro-links"><a class="button primary" href="{GLOAM}INSTALL/#sd-setup-for-windows">Install with SD Setup ↗</a><a href="#install">Installing a ZIP ↓</a></div></section>
 <section aria-label="Theme collection"><form class="filters" hidden role="search"><label class="search">Find a theme<input type="search" name="q" placeholder="Search names, creators or styles" autocomplete="off"></label>
 <label>Sort by<select name="sort"><option value="name">Name A–Z</option><option value="updated">Recently updated</option><option value="creator">Creator</option></select></label><button class="button" type="reset">Clear</button></form>
 <p id="theme-count" class="count" role="status">{len(items)} themes</p><div class="theme-grid">{"".join(card(item) for item in items)}</div><p id="empty" hidden>No matching themes. Try another name or clear the search.</p></section>
@@ -275,7 +275,7 @@ def theme_page(item):
 <section class="theme-detail"><figure class="main-preview"><a data-zoom href="../../previews/{id}/preview.png"><img src="../../previews/{id}/preview.png" alt="{escape(item["name"])} browser on both DSi screens" width="256" height="396" fetchpriority="high"></a><figcaption>Browser · click to enlarge</figcaption></figure>
 <div class="theme-info"><p class="eyebrow">COMMUNITY THEME</p><h1>{escape(item["name"])}</h1><p class="byline">By {escape(item["author"])}</p><p class="detail-description">{escape(item["description"])}</p>
 <div class="download"><a class="button primary" href="../../downloads/{item["archive"]}" download>Download ZIP <span>↓</span></a><span>{size_label(item["size"])} · Gloam {escape(item["minimum_gloam_version"])}+</span></div>
-<p>Prefer guided setup? <a href="{GLOAM}#sd-setup-for-windows">Use the SD Setup tool ↗</a></p>
+<p>Prefer guided setup? <a href="{GLOAM}INSTALL/#sd-setup-for-windows">Use the SD Setup tool ↗</a></p>
 <dl class="facts">{date}<div><dt>Configuration</dt><dd>{escape(item["configuration_license"])}</dd></div><div><dt>Artwork &amp; audio</dt><dd>{escape(item["asset_license"])}</dd></div></dl>
 <a href="{REPOSITORY}/blob/main/{item["credits"]}">Credits &amp; licenses ↗</a> · <a href="{REPOSITORY}/tree/main/{item["path"]}">Theme source ↗</a>
 <details class="checksum"><summary>Verify download</summary><p>SHA-256</p><code>{item["sha256"]}</code></details></div></section>

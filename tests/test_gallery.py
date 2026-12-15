@@ -92,6 +92,8 @@ class GalleryTests(unittest.TestCase):
         for page in output.rglob("*.html"):
             parser = Links()
             parser.feed(page.read_text(encoding="utf-8"))
+            self.assertIn(gallery.REPOSITORY + "#make-your-own", parser.targets)
+            self.assertIn(gallery.GLOAM + "INSTALL/#sd-setup-for-windows", parser.targets)
             for target in parser.targets:
                 parts = urlsplit(target)
                 if parts.scheme or parts.netloc or not parts.path:
