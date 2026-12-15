@@ -1090,6 +1090,24 @@
       "home_preview": "themes/maple-moon/home-preview.png",
       "settings_preview": "themes/maple-moon/settings-preview.png",
       "minimum_gloam_version": "1.6.1"
+    },
+    {
+      "id": "heart-tide",
+      "name": "Heart Tide",
+      "author": "nextcode4u / Gloam project (agent-assisted)",
+      "description": "Kingdom Hearts fan art by TheRPGPlayer. Sora, Donald and Goofy above the Station of Awakening, with a piano score and command-style menus.",
+      "path": "themes/heart-tide",
+      "theme_format": 2,
+      "origin": "Unofficial fan-art collection",
+      "source": "https://github.com/nextcode4u/gloam-shell-theme-directory",
+      "configuration_license": "GPL-3.0-or-later",
+      "asset_license": "TheRPGPlayer fan art and adaptations CC BY-NC-SA 3.0. Underlying franchise rights reserved. CC0-1.0 original music and UI cues. SIL OFL 1.1 fonts.",
+      "credits": "themes/heart-tide/CREDITS.md",
+      "requires_gloam": "Gloam 1.6.1 or later",
+      "preview": "themes/heart-tide/preview.png",
+      "home_preview": "themes/heart-tide/home-preview.png",
+      "settings_preview": "themes/heart-tide/settings-preview.png",
+      "minimum_gloam_version": "1.6.1"
     }
   ]
 }
