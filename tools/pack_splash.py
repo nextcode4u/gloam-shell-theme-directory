@@ -12,7 +12,6 @@ import array
 import math
 import json
 from pathlib import Path
-import re
 import struct
 import sys
 import wave
@@ -20,6 +19,7 @@ import zlib
 
 from PIL import Image, ImageColor, ImageOps, ImageSequence
 import splash_motion
+from splash_project import atomic_write, frame_files
 
 MAGIC = b"GLOMSP01"
 LIMIT = 2 * 1024 * 1024
@@ -46,14 +46,7 @@ def source_frames(path: Path, fps: int, *, upscale=True) -> list[Image.Image]:
         return image
 
     if path.is_dir():
-        paths = sorted(
-            path.glob("*.png"),
-            key=lambda p: [
-                int(s) if s.isdigit() else s.lower() for s in re.split(r"(\d+)", p.name)
-            ],
-        )
-        if not paths or len(paths) > 120:
-            raise ValueError("A frame folder needs 1–120 numbered PNG files.")
+        paths = frame_files(path)
         frames = []
         for filename in paths:
             with Image.open(filename) as image:
@@ -320,11 +313,7 @@ def write_package(path: Path, data: bytes, *, replace=False):
         raise ValueError(
             f"{path} already exists. Choose another filename or explicitly replace it."
         )
-    path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_name(path.name + ".tmp")
-    with temporary.open("xb") as stream:
-        stream.write(data)
-    temporary.replace(path)
+    atomic_write(path, data)
 
 
 def main():

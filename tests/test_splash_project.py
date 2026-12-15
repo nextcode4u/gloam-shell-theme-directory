@@ -56,6 +56,17 @@ class WorkspaceTests(unittest.TestCase):
         )
         self.assertEqual(workspace.import_asset(frames), imported)
 
+    def test_extra_cached_frame_cannot_change_a_reimport(self):
+        frames = self.root / "animated"
+        frames.mkdir()
+        (frames / "01.PNG").write_bytes(b"frame one")
+        workspace = Workspace(self.project)
+        cached = workspace.import_asset(frames)
+        (cached / "02.png").write_bytes(b"unrelated")
+        with self.assertRaisesRegex(ValueError, "cached frame set"):
+            workspace.import_asset(frames)
+        self.assertTrue((cached / "02.png").exists())
+
     def test_backup_and_conflicting_editor(self):
         first = Workspace(self.project)
         first.save(default_state())

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Small contributor UI for splash packages; independent of the future theme builder."""
+"""Small contributor UI for splash packages; also used by Theme Studio."""
 
 from __future__ import annotations
 
@@ -153,13 +153,6 @@ def install_custom(root: Path, data: bytes) -> Path:
     target = folder / "splashes" / name
     if target.is_symlink():
         raise ValueError("The splash must be a regular file inside the SD root.")
-    if target.exists():
-        if target.read_bytes() != data:
-            raise ValueError(
-                "The destination contains a different package. Keep the original file."
-            )
-    else:
-        pack_splash.write_package(target, data)
     updates = {
         "splash_mode": "2",
         "splash_path": "sd:/_nds/dsi-frontend/splashes/" + name,
@@ -169,6 +162,21 @@ def install_custom(root: Path, data: bytes) -> Path:
         "\n".join(retained + [f"{key}={value}" for key, value in updates.items()])
         + "\n"
     ).encode()
+    if len(updated) > 128 * 1024:
+        raise ValueError("Adding the splash would exceed the 128 KiB settings limit.")
+    if target.exists():
+        if (
+            not target.is_file()
+            or target.stat().st_size != len(data)
+            or target.read_bytes() != data
+        ):
+            raise ValueError(
+                "The destination contains a different package. Keep the original file."
+            )
+    else:
+        pack_splash.write_package(target, data)
+    if previous == updated:
+        return target
     if state.exists():
         pack_splash.write_package(folder / "state.bak", previous, replace=True)
     pack_splash.write_package(state, updated, replace=state.exists())
@@ -703,9 +711,7 @@ class Builder:
                     initialdir=(
                         str(Path(self.export_path).parent)
                         if self.export_path
-                        else str(self.workspace.root)
-                        if self.workspace
-                        else None
+                        else str(self.workspace.root) if self.workspace else None
                     ),
                     initialfile=(
                         Path(self.export_path).name

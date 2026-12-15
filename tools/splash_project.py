@@ -11,6 +11,7 @@ import re
 import shutil
 import tempfile
 import copy
+import filecmp
 import splash_motion
 
 PROJECT_FILE = "splash-project.json"
@@ -25,6 +26,23 @@ DEFAULT_OPTIONS = {
     "logo_width": "128",
     "background": "#080e18",
 }
+
+
+def frame_files(folder):
+    """Use the same numeric frame order in imported and directly opened folders."""
+
+    def order(path):
+        parts = re.split(r"(\d+)", path.name.casefold())
+        return [int(part) if part.isdecimal() else part for part in parts], path.name
+
+    frames = sorted(
+        (p for p in folder.iterdir() if p.suffix.lower() == ".png"), key=order
+    )
+    if not 1 <= len(frames) <= 120 or any(not p.is_file() for p in frames):
+        raise ValueError("A frame folder needs 1–120 numbered PNG files.")
+    if len({p.name.casefold() for p in frames}) != len(frames):
+        raise ValueError("Frame filenames must be unique ignoring case.")
+    return frames
 
 
 def atomic_write(path: Path, data: bytes):
@@ -193,7 +211,7 @@ class Workspace:
         source = Path(source).resolve(strict=True)
         if source.is_relative_to(self.root):
             return source
-        files = sorted(source.glob("*.png")) if source.is_dir() else [source]
+        files = frame_files(source) if source.is_dir() else [source]
         if not files or len(files) > 120 or any(not p.is_file() for p in files):
             raise ValueError(
                 "Choose an image/audio file or a folder of 1–120 PNG frames."
@@ -223,11 +241,19 @@ class Workspace:
             if target.is_symlink():
                 raise ValueError("An imported asset cannot be a symbolic link.")
             if target.exists():
+                if source.is_dir() and (
+                    not target.is_dir()
+                    or [p.name for p in frame_files(target)] != [p.name for p in files]
+                ):
+                    raise ValueError(
+                        "The cached frame set was edited. Choose a new source name."
+                    )
                 for file in files:
                     old = target / file.name if source.is_dir() else target
                     if (
                         not old.is_file()
-                        or old.read_bytes() != (staging / file.name).read_bytes()
+                        or old.is_symlink()
+                        or not filecmp.cmp(old, staging / file.name, shallow=False)
                     ):
                         raise ValueError(
                             "A cached asset was edited. Keep it and choose a new source name."

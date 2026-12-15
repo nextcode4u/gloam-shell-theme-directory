@@ -96,8 +96,9 @@ class SplashTests(unittest.TestCase):
         folder = self.root / "frames"
         folder.mkdir()
         first.save(folder / "frame2.png")
-        second.save(folder / "frame10.png")
+        second.save(folder / "frame10.PNG")
         frames = pack_splash.source_frames(folder, 20)
+        self.assertEqual(len(frames), 2)
         self.assertEqual(frames[0].getpixel((0, 0))[:3], (255, 0, 0))
 
     def test_transparency_black_and_direct_colour(self):
@@ -149,6 +150,11 @@ class SplashTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             pack_splash.write_package(output, b"replacement")
         self.assertEqual(output.read_bytes(), self.data)
+        abandoned = output.with_suffix(".gsp.tmp")
+        abandoned.write_bytes(b"interrupted")
+        pack_splash.write_package(output, b"retry", replace=True)
+        self.assertEqual(output.read_bytes(), b"retry")
+        self.assertEqual(abandoned.read_bytes(), b"interrupted")
 
     def test_custom_install_preserves_navigation_and_unknown_settings(self):
         sd = self.root / "sd"
@@ -165,6 +171,8 @@ class SplashTests(unittest.TestCase):
         self.assertIn("splash_once=1", state)
         self.assertIn("splash_mode=2", state)
         self.assertEqual(state.count("splash_mode="), 1)
+        self.assertEqual(splash_builder.install_custom(sd, self.data), target)
+        self.assertEqual((folder / "state.bak").read_bytes(), previous)
         (folder / "state.ini").write_bytes(b"broken state")
         with self.assertRaises(ValueError):
             splash_builder.install_custom(sd, self.data)

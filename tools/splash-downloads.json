@@ -4,18 +4,18 @@
   "files": [
     {
       "path": "tools/pack_splash.py",
-      "size": 13763,
-      "sha256": "c7688aaa804f3fd6b1d2ec44aa1318f3e75b0bdd0de6f7d50a85d03de3de50f4"
+      "size": 13350,
+      "sha256": "a37d6e87baac8b0ccf3fe82b8492b9dd127afd271a0e2b3114f56554c0b6b95a"
     },
     {
       "path": "tools/splash_builder.py",
-      "size": 30855,
-      "sha256": "b0b4841e2466faa1cfccd6ef4db544e97208828a1512b547b6262070a568a88e"
+      "size": 31074,
+      "sha256": "2fe37cd71e4538a7d4bd1da1bd49597acd08890e6af133be1579d863c405bf92"
     },
     {
       "path": "tools/splash_project.py",
-      "size": 9488,
-      "sha256": "3ac8413d1232ce78338e32f9799f358a0dd16a152c728dec99f1505beb589317"
+      "size": 10565,
+      "sha256": "1ef23fd1d87fc53e238c2eaca80b370f1859c0842cc16a979306eb24f6a549c1"
     },
     {
       "path": "tools/splash_motion.py",
