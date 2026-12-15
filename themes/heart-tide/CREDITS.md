@@ -11,10 +11,10 @@ The artist lists both works under [CC BY-NC-SA 3.0](https://creativecommons.org/
 
 ## Interface, sound and fonts
 
-The other stickers are AI-generated artwork for this theme. The Gloam project created the menu skins, moonlit doorway intro, score and controls. No game recordings or soundtrack samples are included. The original music and UI sounds use CC0 1.0. Configuration uses GPL-3.0-or-later.
+The other stickers are AI-generated artwork for this theme. The Gloam project created the menu skins, Destiny Islands watercolor intro, score and controls. No game recordings or soundtrack samples are included. The original music and UI sounds use CC0 1.0. Configuration uses GPL-3.0-or-later.
 
 Source Sans 3 and EB Garamond are included under the SIL Open Font License 1.1 in fonts/LICENSE.txt.
 
 ## Startup splash
 
-The splash combines the [Kingdom Hearts heart and crown](https://commons.wikimedia.org/wiki/File:Kingdom_Hearts_logo.svg) credited to Square Enix and the SVG contributor with the [wordmark by 0 Noctis 0](https://commons.wikimedia.org/wiki/File:Kingdom_Hearts_wordmark.png). Both Commons entries carry the PD-textlogo marking. The theme adds silver shading, a moving glint and an AI-generated moonlit island illustration. The original marks remain the property of their respective owners.
+The upper screen uses the first game’s title artwork from [Kingdom Hearts Wiki](https://www.khwiki.com/File:Kingdom_Hearts_Logo_KH.png), scaled to fit the DSi screen. The original logo and marks remain with their owners. The lower screen is an AI-generated watercolor interpretation of the paopu tree and bridge on Destiny Islands. The intro fades in from white.
