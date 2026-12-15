@@ -1054,6 +1054,24 @@
       "home_preview": "themes/harbor-39/home-preview.png",
       "settings_preview": "themes/harbor-39/settings-preview.png",
       "minimum_gloam_version": "1.6.1"
+    },
+    {
+      "id": "teto-cafe",
+      "name": "Teto Cafe 0401",
+      "author": "nextcode4u / Gloam project (agent-assisted)",
+      "description": "Kasane Teto above the rooftops of Paris, with cherry-red enamel icons, gold tickets and a caf\u00e9 waltz.",
+      "path": "themes/teto-cafe",
+      "theme_format": 2,
+      "origin": "Unofficial fan-art collection",
+      "source": "https://github.com/nextcode4u/gloam-shell-theme-directory",
+      "configuration_license": "GPL-3.0-or-later",
+      "asset_license": "Unofficial Kasane Teto fan art, underlying character rights reserved. CC0-1.0 original music and UI cues. SIL OFL 1.1 fonts.",
+      "credits": "themes/teto-cafe/CREDITS.md",
+      "requires_gloam": "Gloam 1.6.1 or later",
+      "preview": "themes/teto-cafe/preview.png",
+      "home_preview": "themes/teto-cafe/home-preview.png",
+      "settings_preview": "themes/teto-cafe/settings-preview.png",
+      "minimum_gloam_version": "1.6.1"
     }
   ]
 }
