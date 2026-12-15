@@ -4,8 +4,8 @@
   "files": [
     {
       "path": "tools/theme_builder.py",
-      "size": 24188,
-      "sha256": "7096a8cf61a25b2e07ed47a5934efb5c9e8ad4bcee7a42bbdc51d32aba40d6b6"
+      "size": 24320,
+      "sha256": "cde322ffc7d18f276796210c5e18e923270c109637b34df088b9985a910397fa"
     },
     {
       "path": "tools/theme_project.py",
@@ -14,8 +14,8 @@
     },
     {
       "path": "tools/theme_schema.py",
-      "size": 8324,
-      "sha256": "d688fb7dcc62d8bdf745e3d9b9cc0e87d5a100bf81ad2c715aba2242f0fa9e79"
+      "size": 8316,
+      "sha256": "3f6cbd9951e17364d97e8d6683086bf59e0b634454c16ecaa52b9874fc7420cc"
     },
     {
       "path": "tools/theme_validate.py",
@@ -29,13 +29,13 @@
     },
     {
       "path": "tools/theme_preview.py",
-      "size": 35720,
-      "sha256": "a7097a55303876be34b57b99c7e56abe7dc571aef784b674b36a0b754b7822d8"
+      "size": 41581,
+      "sha256": "d15d0267e03b202f2a0dc2258b71f51f4ec9b4d0e1e49f4bd9fb15958b3436b6"
     },
     {
       "path": "tools/theme_studio/index.html",
-      "size": 9717,
-      "sha256": "70a610aa2d96fe31e0f231a6f72fcfd2d3d5fade1e7abb641aebf18c8d8af025"
+      "size": 10625,
+      "sha256": "4c3d11a91804b5b932f8e9cbd6f2b774bd3a71b065607a09a77bc24849d5f456"
     },
     {
       "path": "tools/theme_studio/gloam-icon.png",
@@ -44,13 +44,13 @@
     },
     {
       "path": "tools/theme_studio/studio.css",
-      "size": 13510,
-      "sha256": "f420bce60395327e184324799a4d39fb52d9b7d84b295faca359d0567bd3ffde"
+      "size": 13544,
+      "sha256": "225fd854df9924c60223f76b810dbc5496238d4c84daa04ce8ad61154d4fcb87"
     },
     {
       "path": "tools/theme_studio/studio.js",
-      "size": 92047,
-      "sha256": "43f909fff186710834b4f5fe40161e27b04e6e0298d30aabac9022dee555f2e5"
+      "size": 93099,
+      "sha256": "9fade57221f3d206a5a76ff0d84ff2e1ced6a6dc4b60a18e3978861d0763f8b7"
     },
     {
       "path": "tools/theme_native/__init__.py",
@@ -99,8 +99,8 @@
     },
     {
       "path": "docs/THEME_STUDIO.md",
-      "size": 17780,
-      "sha256": "5253aa46b0e20ec2009154e90e3cd2985ca42a27417488df082b4f8575edccac"
+      "size": 18077,
+      "sha256": "ce79971732f0a27f1e9530f0f456248d79a7124da3f7e12c6387b671125c572a"
     },
     {
       "path": "LICENSE",

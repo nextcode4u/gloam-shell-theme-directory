@@ -474,6 +474,8 @@ class Handler(BaseHTTPRequestHandler):
                         query.get("view", [None])[0],
                         int(query.get("selected", ["1"])[0]),
                         query.get("guides", ["0"])[0] == "1",
+                        density=query.get("density", [""])[0],
+                        labels=query.get("labels", ["1"])[0] != "0",
                     )
                     self.send(theme_media.png(image), "image/png")
                 elif name == "/api/motion-preview":

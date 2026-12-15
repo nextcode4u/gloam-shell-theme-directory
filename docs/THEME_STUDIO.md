@@ -118,7 +118,14 @@ clips, with the length bounded by their rate and PCM cap.
 The two-screen authoring preview is **approximate**. It uses shared prepared
 background conversion, sprites and packed font glyphs, but its composition is a
 PC illustration of Gloam’s layout. Switch browser views, settings context, focus
-and guides to inspect common cases. Native banners, marquees, touch behavior,
+and guides to inspect common cases.
+
+Choose **Grid** in the preview toolbar to try all five Gloam 1.6 grid sizes.
+**Focus** starts at 0. Set it to 59 to check the last tile in a 10×6 grid.
+**Labels** applies to Grid and Shelf. The two densest grids always hide captions.
+These controls simulate console preferences and stay out of the exported theme.
+
+Native banners, marquees, touch behavior,
 ambient animation, Reduced motion and LCD contrast still require Gloam testing.
 
 Publish can run a trusted local Gloam `build/host/preview` executable. Build it in
@@ -275,8 +282,7 @@ usable, including cached and offline startup.
 
 ### Top-screen content presets
 
-Layout → **Top content** offers Theme, Neighbors and Smart for development builds
-of Gloam after 1.2.0. Y remains the console item-details control. These presets
+Layout → **Top content** offers Theme, Neighbors and Smart for Gloam 1.3 and later. Y remains the console item-details control. These presets
 replace the artwork composition with a bounded content body and bottom tab dock;
 Theme (or Inherit/omit) keeps the original layout. Cards, backgrounds, fonts and
 status skins remain yours. The quick preview uses example facts and artwork,

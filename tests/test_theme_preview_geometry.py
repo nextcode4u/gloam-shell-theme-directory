@@ -34,6 +34,53 @@ class PreviewGeometryTests(unittest.TestCase):
         self.config.setdefault("layout", {}).update(layout)
         self.project.update(config=self.config)
 
+    def test_dense_preview_reuses_art_and_settings_follow_focus(self):
+        from unittest.mock import patch
+        import theme_preview
+
+        self.apply(view="grid")
+        with patch("theme_preview.load_skin", wraps=theme_preview.load_skin) as load:
+            render(self.project, density="10x6")
+        names = [call.args[1] for call in load.call_args_list]
+        self.assertLessEqual(names.count("card"), 2)
+        self.assertEqual(names.count("icon-frame"), 1)
+        first = render(self.project, sample="settings", selected=0)
+        last = render(self.project, sample="settings", selected=4)
+        self.assertNotEqual(
+            first.crop((0, 26, 256, 168)).tobytes(),
+            last.crop((0, 26, 256, 168)).tobytes(),
+        )
+
+    def test_grid_zoom_centers_tiles_and_keeps_focus_visible(self):
+        from theme_preview import grid_geometry
+
+        self.apply(view="grid", icon_size="large")
+        for columns, rows in [(3, 2), (4, 3), (6, 4), (8, 5), (10, 6)]:
+            density = f"{columns}x{rows}"
+            with self.subTest(density=density):
+                geometry = grid_geometry(self.config["layout"], density, True, 12, 0)
+                self.assertEqual(geometry[:2], (columns, rows))
+                self.assertEqual(geometry[3], rows <= 4)
+                image = render(self.project, selected=59, density=density)
+                width, height = 244 // columns, 128 // rows
+                left = (256 - width * columns) // 2
+                x = left + (59 % columns) * width
+                y = 204 + 41 + (rows - 1) * height
+                self.assertEqual(image.getpixel((x, y)), (255, 0, 255))
+                self.assertNotEqual(image.getpixel((x + width - 1, y)), (255, 0, 255))
+        self.assertFalse(grid_geometry({}, "6x4", True, 16, 2)[3])
+
+    def test_focus_changes_both_screens_and_shelf_stays_centered(self):
+        self.apply()
+        for view in ("classic", "extended", "list", "shelf", "grid"):
+            a = render(self.project, view=view, selected=0)
+            b = render(self.project, view=view, selected=5)
+            for y in (0, 204):
+                box = (0, y, 256, y + 192)
+                self.assertNotEqual(a.crop(box).tobytes(), b.crop(box).tobytes())
+            if view == "shelf":
+                self.assertEqual(b.getpixel((97, 204 + 143)), (255, 0, 255))
+
     def test_smallest_valid_scene_cover_can_be_previewed(self):
         self.apply(
             top_layout="scene",

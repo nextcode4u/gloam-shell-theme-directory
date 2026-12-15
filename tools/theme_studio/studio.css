@@ -278,14 +278,15 @@ nav button.active .nav-icon {
 }
 .preview-controls {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
   align-items: center;
   margin-bottom: 12px;
   flex-shrink: 0;
 }
-.preview-controls input {
-  width: 47px;
+.preview-controls input[type="number"] {
+  width: 54px;
 }
 .preview-controls select {
   font-size: 11px;

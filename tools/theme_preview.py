@@ -18,7 +18,7 @@ from theme_schema import COLORS
 from theme_validate import inside, font_info
 
 
-def content_preview(project, top, palette, mode):
+def content_preview(project, top, palette, mode, selected=0):
     """Illustrative fixture for the bounded native content presets."""
     p = palette
     draw = theme_draw(project, top)
@@ -27,7 +27,7 @@ def content_preview(project, top, palette, mode):
     title = (
         "sd:/roms"
         if mode == "folder"
-        else "Home activity" if mode == "activity" else "Adventure"
+        else "Home activity" if mode == "activity" else sample_name(selected)
     )
     text(draw, (12, 31), title, p["text"], 232, size=13)
     if mode == "context":
@@ -58,12 +58,12 @@ def content_preview(project, top, palette, mode):
         )
     elif mode == "neighbors":
         for i in range(3):
-            selected = i == 1
-            x, y, w, h = (89, 50, 78, 79) if selected else (12 + i * 82, 60, 66, 61)
+            focused = i == 1
+            x, y, w, h = (89, 50, 78, 79) if focused else (12 + i * 82, 60, 66, 61)
             skin(
                 project,
                 top,
-                "card-selected" if selected else "card",
+                "card-selected" if focused else "card",
                 (x, y, x + w, y + h),
                 p["surface"],
             )
@@ -72,7 +72,14 @@ def content_preview(project, top, palette, mode):
                 icon(project, "folder", size),
                 (x + (w - size) // 2, y + (h - size) // 2),
             )
-        text(draw, (12, 132), "2 / 6", p["muted"], 232, size=10)
+        text(
+            draw,
+            (12, 132),
+            f"{selected+1} / {max(6,selected+1)}",
+            p["muted"],
+            232,
+            size=10,
+        )
     else:
         text(
             draw,
@@ -320,33 +327,45 @@ def slice_positions(length, border, tiled):
     return tuple(result)
 
 
-def skin(project, screen, name, box, fallback):
+def load_skin(project, name):
     options = project.data["config"].get("components", {})
     directory = options.get("directory", "")
     path = inside(project.theme, directory + "/" + name + ".png") if directory else None
+    if not path or not path.is_file():
+        return None
+    with Image.open(path) as image:
+        if image.size != (32, 32):
+            return None
+        source = image.convert("RGBA")
+    if options.get("alpha") == "coverage":
+        source.putalpha(source.getchannel("A").point(lambda a: round(a / 85) * 85))
+    else:
+        source.putalpha(source.getchannel("A").point(lambda a: 255 if a >= 128 else 0))
+    field = skin_material(project, name) if source.getpixel((16, 16))[3] else None
+    return source, field
+
+
+def skin(project, screen, name, box, fallback, cache=None):
     x, y, right, bottom = box
     width, height = right - x, bottom - y
     if width <= 0 or height <= 0:
         return
-    if not path or not path.is_file():
+    if cache is None:
+        cache = {}
+    if name not in cache:
+        cache[name] = load_skin(project, name)
+    if cache[name] is None:
         if fallback is not None:
             ImageDraw.Draw(screen).rectangle(
                 (x, y, right - 1, bottom - 1), fill=fallback
             )
         return
-    with Image.open(path) as image:
-        source = image.convert("RGBA")
-    if source.size != (32, 32):
-        return
-    if options.get("alpha") == "coverage":
-        source.putalpha(source.getchannel("A").point(lambda a: round(a / 85) * 85))
-    else:
-        source.putalpha(source.getchannel("A").point(lambda a: 255 if a >= 128 else 0))
+    source, field = cache[name]
+    options = project.data["config"].get("components", {})
     border = int(options.get("border", "8"))
     tiled = options.get("fill") == "tile" and name in SLICED_SKINS
     columns = slice_positions(width, border, tiled)
     rows = slice_positions(height, border, tiled)
-    field = skin_material(project, name) if source.getpixel((16, 16))[3] else None
     base = tuple(c >> 3 for c in source.getpixel((16, 16))[:3])
     shades = [
         tuple(max(0, min(31, c + shade - 8)) * 255 // 31 for c in base)
@@ -513,10 +532,152 @@ def browser_row_height(project, style, size, available=128, font_height=12):
     return available // rows if rows else minimum
 
 
-def render(project, sample="browser", view=None, selected=1, guides=False):
+GRID_PRESETS = {
+    "3x2": (3, 2, 32),
+    "4x3": (4, 3, 28),
+    "6x4": (6, 4, 22),
+    "8x5": (8, 5, 20),
+    "10x6": (10, 6, 16),
+}
+FOLDERS = (
+    "Adventure",
+    "Homebrew",
+    "Nintendo DS",
+    "Puzzle",
+    "A long title to check clipping",
+    "Music collection",
+)
+
+
+def sample_name(index):
+    return FOLDERS[index] if index < len(FOLDERS) else f"Folder {index + 1}"
+
+
+def grid_geometry(layout, density, labels, font, bezel):
+    """Mirror the file browser's 244 x 128 viewport and minimum label clearance."""
+    size = layout.get("icon_size", "large")
+    stacked = size != "small"
+    if density in GRID_PRESETS:
+        columns, rows, pixels = GRID_PRESETS[density]
+        stacked = True
+        labels = labels and rows <= 4 and 128 // rows - font - 2 * bezel - 2 >= 16
+    else:
+        columns = {
+            "small": 2,
+            "medium": 3,
+            "large": int(layout.get("large_grid_columns", "4")),
+        }[size]
+        pixels = {"small": 16, "medium": 24, "large": 32}[size]
+        minimum = pixels + 2 * bezel + 2
+        if labels and stacked:
+            minimum = max(
+                46 if size == "large" else 40, min(26, pixels) + 2 * bezel + font + 2
+            )
+        elif labels:
+            minimum = max(minimum, font + 2)
+        preferred = (pixels + 20 if stacked else 20) + int(layout.get("row_padding", 0))
+        rows = max(1, 128 // max(preferred, minimum))
+        if stacked:
+            rows = max(rows, min(3 if labels else 4, 128 // minimum))
+    width, height = 244 // columns, 128 // rows
+    space = height - 2 * bezel - (font + 2 if labels and stacked else 0)
+    return columns, rows, min(pixels, space, width - 2 * bezel - 2), labels, stacked
+
+
+def browser_cards(project, screen, draw, palette, style, selected, density, labels):
+    layout = project.data["config"].get("layout", {})
+    size = layout.get("icon_size", "large")
+    font = (draw.theme_fonts.get("ui") or ({}, 12))[1]
+    frame = load_skin(project, "icon-frame")
+    # Keep decoded art only for this render so edits are visible on the next frame.
+    cache = {"icon-frame": frame}
+    bezel = 2 if frame else 0
+    if style == "shelf":
+        columns, rows, pixels = 3, 1, {"small": 32, "medium": 40, "large": 48}[size]
+        first, left, top, width, height = selected - 1, 17, 56, 80, 84
+        draw.rectangle((10, 140, 245, 141), fill=palette["line"])
+        draw.rectangle((97, 143, 158, 144), fill=palette["accent"])
+        text(draw, (12, 42), f"{selected + 1} / {len(FOLDERS)}", palette["muted"])
+        if labels:
+            text(draw, (12, 151), sample_name(selected), palette["text"], 230)
+        draw.line((12, 168, 243, 168), fill=palette["line"])
+        progress = 12 + 224 * selected // (len(FOLDERS) - 1)
+        draw.rectangle((progress, 167, progress + 7, 169), fill=palette["accent"])
+    else:
+        columns, rows, pixels, labels, stacked = grid_geometry(
+            layout, density, labels, font, bezel
+        )
+        width, height = 244 // columns, 128 // rows
+        first = max(0, selected // columns + 1 - rows) * columns
+        left, top = (256 - columns * width) // 2, 41
+        size_label = palette.get("header_link_text", palette["accent"])
+        if density != "10x6":
+            draw.rectangle((132, 11, 145, 12), fill=size_label)
+        if density != "3x2":
+            draw.rectangle((158, 11, 171, 12), fill=size_label)
+            draw.rectangle((164, 5, 165, 18), fill=size_label)
+    folder = icon(project, "folder", pixels)
+    for cell in range(columns * rows):
+        index = first + cell
+        x, y = left + (cell % columns) * width, top + (cell // columns) * height
+        current = index == selected
+        if style == "shelf":
+            if not 0 <= index < len(FOLDERS):
+                continue
+            box = (x, y, x + 62, y + 84)
+            ix, iy = x + (62 - pixels) // 2, y + (84 - pixels) // 2
+        else:
+            box = (x, y, x + width - 1, y + height - 1)
+            ix = x + (4 if labels and not stacked else (width - pixels) // 2)
+            space = height - (font + 2 if labels and stacked else 0)
+            iy = y + (space - pixels) // 2
+        fallback = palette["surface"] if style == "shelf" else None
+        skin(
+            project,
+            screen,
+            "card-selected" if current else "card",
+            box,
+            palette["accent"] if current else fallback,
+            cache,
+        )
+        if frame:
+            skin(
+                project,
+                screen,
+                "icon-frame",
+                (ix - 2, iy - 2, ix + pixels + 2, iy + pixels + 2),
+                None,
+                cache,
+            )
+        screen.alpha_composite(folder, (ix, iy))
+        if style == "grid" and labels:
+            inset = 5 if stacked else 4 + pixels + bezel + 2
+            ty = height - font - 2 if stacked else (height - font) // 2
+            ink = (
+                palette.get("selection_text", palette["ink"])
+                if current
+                else palette["text"]
+            )
+            text(draw, (x + inset, y + ty), sample_name(index), ink, width - inset - 5)
+
+
+def render(
+    project,
+    sample="browser",
+    view=None,
+    selected=1,
+    guides=False,
+    density="",
+    labels=True,
+):
     config = project.data["config"]
     p = COLORS | config.get("colors", {})
     layout = config.get("layout", {})
+    style = view or layout.get("view", "extended")
+    icon_size = layout.get("icon_size", "large")
+    limit = 4 if sample == "settings" else 59 if style == "grid" else len(FOLDERS) - 1
+    selected = max(0, min(selected, limit))
+    title = sample_name(selected)
     parser = configparser.ConfigParser(interpolation=None)
     parser.read_dict(config)
     from theme_native.theme_prepared_surfaces import screens
@@ -580,8 +741,26 @@ def render(project, sample="browser", view=None, selected=1, guides=False):
                 top.alpha_composite(image.convert("RGBA").resize((14, 14)), (x, 6))
     composition = layout.get("top_layout", "sidebar")
     content = layout.get("top_content", "theme")
-    if content not in ("theme", "layout"):
-        content_preview(project, top, p, content)
+    if sample == "settings":
+        settings = (
+            (
+                "Theme",
+                config.get("theme", {}).get("name", "My theme"),
+                "Choose a theme from the SD card.",
+            ),
+            ("Icon size", icon_size.title(), "Change the size of browser icons."),
+            ("Browser view", style.title(), "Choose a layout for this tab."),
+            ("Reduced motion", "Off", "Limit animations and scrolling."),
+            ("Background music", "Theme", "Use the theme's music while browsing."),
+        )
+        label, value, help_text = settings[selected]
+        skin(project, top, "panel", (5, 26, 251, 168), p["surface"])
+        heading(d, (12, 35), label, p["text"], 232)
+        text(d, (12, 62), value, p["accent"], 232)
+        text(d, (12, 93), help_text, p["text"], 232)
+        text(d, (12, 147), "Preferences saved", p["muted"], 232)
+    elif content not in ("theme", "layout"):
+        content_preview(project, top, p, content, selected)
     elif composition in ("sidebar", "sidebar_left"):
         offset = 78 if composition == "sidebar_left" else 0
         art_x, art_y = offset + 15, 53
@@ -597,7 +776,7 @@ def render(project, sample="browser", view=None, selected=1, guides=False):
             (art_x + (96 - outer) // 2 + 2, art_y + padding + 2),
         )
         text(d, (art_x + padding, label_y), "FOLDER", p["text"], 96 - padding * 2)
-        heading(d, (offset + 12, 31), "Adventure", p["text"], 154)
+        heading(d, (offset + 12, 31), title, p["text"], 154)
         text(d, (offset + 119, 59), "FOLDER", p["accent"], 49)
         text(d, (offset + 119, 115), "DSi", p["muted"], 49)
         text(d, (offset + 119, 131), "SD CARD", p["muted"], 56)
@@ -646,9 +825,9 @@ def render(project, sample="browser", view=None, selected=1, guides=False):
             panel_y = bottom_edge - height
             heading_pack = d.theme_fonts.get("heading")
             name_width = (
-                sum(heading_pack[0][ord(c)][0] for c in "Adventure")
+                sum(heading_pack[0].get(ord(c), (7,))[0] for c in title)
                 if heading_pack
-                else 63
+                else 7 * len(title)
             )
             width = min(244, max(24, name_width + 12)) if icons else 244
             x = (256 - width) // 2
@@ -662,7 +841,7 @@ def render(project, sample="browser", view=None, selected=1, guides=False):
             text(
                 d,
                 (x + 6, panel_y + padding),
-                "Adventure",
+                title,
                 p["text"],
                 width - 12,
                 size=13,
@@ -678,7 +857,7 @@ def render(project, sample="browser", view=None, selected=1, guides=False):
                 )
         elif boxes:
             tx, ty, tw, _ = boxes["title"]
-            heading(d, (tx, ty + 2), "Adventure", p["text"], tw)
+            heading(d, (tx, ty + 2), title, p["text"], tw)
             if boxes["information"]:
                 ix, iy, iw, ih = boxes["information"]
                 text(d, (ix, iy), "FOLDER", p["accent"], iw)
@@ -687,7 +866,7 @@ def render(project, sample="browser", view=None, selected=1, guides=False):
                 if ih >= 78:
                     text(d, (ix, iy + 66), "Y: details", p["muted"], iw)
         else:
-            heading(d, (12, 31), "Adventure", p["text"], 232)
+            heading(d, (12, 31), title, p["text"], 232)
             text(d, (130, 53), "FOLDER", p["accent"], 112)
             text(d, (130, 105), "Nintendo DSi", p["muted"], 112)
             text(d, (130, 131), "Y: details", p["muted"], 112)
@@ -697,7 +876,14 @@ def render(project, sample="browser", view=None, selected=1, guides=False):
             else (144 if layout.get("tab_style") == "icons" else 155)
         )
         horizontal_tabs(project, top, p, nav_y)
-    text(d, (10, 178), "20:30  L/R tabs", p.get("footer_text", p["muted"]), 164, size=9)
+    text(
+        d,
+        (10, 178),
+        "L/R pages" if sample == "settings" else "20:30  L/R tabs",
+        p.get("footer_text", p["muted"]),
+        164,
+        size=9,
+    )
     text(d, (202, 178), "SD OK", p.get("footer_text", p["accent"]), 48, size=9)
     d = theme_draw(project, bottom)
     heading(
@@ -707,30 +893,16 @@ def render(project, sample="browser", view=None, selected=1, guides=False):
         p.get("header_text", p["text"]),
         170,
     )
-    text(d, (202, 7), "Settings", p.get("header_link_text", p["accent"]), 48, size=9)
-    text(d, (10, 23), "sd:/roms", p.get("header_text", p["muted"]), 225, size=9)
-    style = view or layout.get("view", "extended")
-    icon_size = layout.get("icon_size", "large")
-    large = icon_size == "large"
-    medium = icon_size == "medium"
-    names = [
-        "Adventure",
-        "Homebrew",
-        "Nintendo DS",
-        "Puzzle",
-        "A long title to check clipping",
-        "Music collection",
-    ]
     if sample == "settings":
-        for i, (label, value) in enumerate(
-            (
-                ("Theme", "My theme"),
-                ("Icon size", "Large"),
-                ("Browser view", style),
-                ("Reduced motion", "Off"),
-                ("Background music", "Theme"),
-            )
-        ):
+        text(d, (202, 7), "1 / 7", p.get("header_text", p["muted"]), 48, size=9)
+        text(d, (10, 23), "L previous                 R next", p["muted"], 236, size=9)
+    else:
+        text(
+            d, (188, 7), "Settings", p.get("header_link_text", p["accent"]), 58, size=9
+        )
+        text(d, (10, 23), "sd:/roms", p.get("header_text", p["muted"]), 225, size=9)
+    if sample == "settings":
+        for i, (label, value, _) in enumerate(settings):
             y = 46 + i * 23
             skin(
                 project,
@@ -743,53 +915,29 @@ def render(project, sample="browser", view=None, selected=1, guides=False):
                 d,
                 (14, y + 3),
                 label,
-                p.get("selection_text", p["text"]) if i == selected else p["text"],
+                p.get("selection_text", p["ink"]) if i == selected else p["text"],
                 140,
                 size=10,
             )
-            text(d, (162, y + 3), value, p["accent"], 80, size=10)
-    elif style in ("grid", "shelf"):
-        columns = (
-            3
-            if style == "shelf" or medium
-            else (2 if not large else int(layout.get("large_grid_columns", "3")))
-        )
-        rows = 1 if style == "shelf" else 2
-        w = 240 // columns
-        h = 120 // rows
-        for i in range(columns * rows):
-            x = 8 + (i % columns) * w
-            y = 43 + (i // columns) * h
-            skin(
-                project,
-                bottom,
-                "card-selected" if i == selected else "card",
-                (x + 1, y, x + w - 3, y + h - 4),
-                p["accent"] if i == selected else p["surface"],
-            )
-            size = (
-                (48 if large else 40 if medium else 32)
-                if style == "shelf"
-                else (32 if large else 24 if medium else 16)
-            )
-            bottom.alpha_composite(
-                icon(project, "folder", size), (x + (w - size) // 2, y + 7)
-            )
             text(
                 d,
-                (x + 5, y + h - 18),
-                names[i % len(names)],
-                p.get("selection_text", p["text"]) if i == selected else p["text"],
-                w - 12,
-                size=9,
+                (162, y + 3),
+                value,
+                p.get("selection_text", p["ink"]) if i == selected else p["accent"],
+                80,
+                size=10,
             )
+    elif style in ("grid", "shelf"):
+        browser_cards(project, bottom, d, p, style, selected, density, labels)
     else:
         font_height = getattr(d, "theme_fonts", {}).get("ui", ({}, 12))[1]
         text_height, text_line = browser_text_metrics(style, font_height)
         height = browser_row_height(project, style, icon_size, font_height=font_height)
         size = {"small": 16, "medium": 24, "large": 32}[icon_size]
-        for i, label in enumerate(names[: 128 // height]):
-            y = 41 + i * height
+        rows = max(1, 128 // height)
+        first = max(0, selected - rows + 1)
+        for i, label in enumerate(FOLDERS[first : first + rows], start=first):
+            y = 41 + (i - first) * height
             skin(
                 project,
                 bottom,
@@ -810,7 +958,11 @@ def render(project, sample="browser", view=None, selected=1, guides=False):
     text(
         d,
         (10, 178),
-        "A Open  B Back  X Tabs  Y Info  SEL",
+        (
+            "L/R pages  B / START close"
+            if sample == "settings"
+            else "A Open  B Back  X Search  Y Info  SEL"
+        ),
         p.get("footer_text", p["muted"]),
         236,
         size=9,

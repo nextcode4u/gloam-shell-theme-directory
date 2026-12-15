@@ -14,6 +14,26 @@ from test_theme_studio_user_journeys import editor, draw
     "Optional Chromium layout checks",
 )
 class LayoutJourneys(unittest.TestCase):
+    def test_grid_preview_is_temporary_and_respects_density(self):
+        with editor() as (page, root, expect):
+            density = page.locator("#preview-density")
+            expect(density).to_be_hidden()
+            page.locator("#preview-view").select_option("grid")
+            expect(density).to_be_visible()
+            density.select_option("10x6")
+            expect(page.locator("#preview-labels")).to_be_disabled()
+            page.locator("#selected").fill("59")
+            page.locator("#selected").press("Tab")
+            page.wait_for_function(
+                "() => { const img = document.querySelector('#preview'); return img.src.includes('selected=59') && img.src.includes('density=10x6') && img.complete && img.naturalWidth === 256; }"
+            )
+            density.select_option("4x3")
+            expect(page.locator("#preview-labels")).to_be_enabled()
+            page.locator("#sample").select_option("settings")
+            expect(density).to_be_hidden()
+            expect(page.locator("#selected")).to_have_value("4")
+            self.assertNotIn("grid_zoom", (root / "theme-project.json").read_text())
+
     def test_reading_surface_opacity_controls_share_layout_values_and_persist(self):
         with editor() as (page, root, expect):
             page.locator("[data-section=layout]").click()

@@ -58,7 +58,7 @@ SCHEMA = {
         "large_grid_columns": number(2, 4, "3"),
         "top_content": choice(
             "theme neighbors smart",
-            help="Optional preset for development Gloam after 1.2.0. Theme follows the layout below. Neighbors shows nearby covers; Smart adapts to the selection. Users press Y for item details and can override this setting in Gloam.",
+            help="Top-screen preset for Gloam 1.3 and later. Theme follows the layout below. Neighbors shows nearby covers; Smart adapts to the selection. Users press Y for item details and can override this setting in Gloam.",
         ),
         "top_layout": choice(
             "sidebar sidebar_left poster scene spotlight gallery journal panorama dossier portrait",

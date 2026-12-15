@@ -107,7 +107,22 @@
               <option>grid</option>
               <option>shelf</option>
               <option>index</option></select
-            ><label
+            >
+            <label id="preview-density-field" class="hidden" title="Try the per-tab grid zoom from Gloam 1.6. This only changes the preview.">
+              Grid zoom
+              <select id="preview-density">
+                <option value="">Theme</option>
+                <option value="3x2">3 × 2</option>
+                <option value="4x3">4 × 3</option>
+                <option value="6x4">6 × 4</option>
+                <option value="8x5">8 × 5</option>
+                <option value="10x6">10 × 6</option>
+              </select>
+            </label>
+            <label id="preview-labels-field" class="hidden" title="Preview the console's icon label preference. Dense grids always hide labels.">
+              <input id="preview-labels" type="checkbox" checked /> Labels
+            </label>
+            <label title="Select an example item, starting at 0. The preview scrolls to keep it in view."
               >Focus
               <input id="selected" type="number" min="0" max="5" value="1"
             /></label>

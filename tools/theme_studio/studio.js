@@ -40,6 +40,8 @@ function captureNavigation() {
       sample: $("sample").value,
       view: $("preview-view").value,
       selected: $("selected").value,
+      density: $("preview-density").value,
+      labels: $("preview-labels").checked,
       guides: $("guides").checked,
       zoom: $("zoom").value,
       left: $("preview-viewport").scrollLeft,
@@ -121,6 +123,8 @@ async function returnToPreviousView() {
       $("sample").value = target.preview.sample;
       $("preview-view").value = target.preview.view;
       $("selected").value = target.preview.selected;
+      $("preview-density").value = target.preview.density;
+      $("preview-labels").checked = target.preview.labels;
       $("guides").checked = target.preview.guides;
       $("zoom").value = target.preview.zoom;
       $("zoom").onchange();
@@ -562,10 +566,25 @@ function updateShell() {
     ? state.report.errors.length + " errors"
     : "No blocking errors";
 }
+function syncPreviewControls() {
+  const settings = $("sample").value === "settings";
+  const view = $("preview-view").value || state.config.layout?.view || "extended";
+  const grid = !settings && view === "grid";
+  const density = grid ? $("preview-density").value : "";
+  $("preview-density-field").classList.toggle("hidden", !grid);
+  $("preview-labels-field").classList.toggle("hidden", !grid && (settings || view !== "shelf"));
+  $("preview-labels").disabled = ["8x5", "10x6"].includes(density);
+  const focus = $("selected");
+  const limit = settings ? 4 : grid ? 59 : 5;
+  focus.max = limit;
+  focus.value = Math.max(0, Math.min(limit, Math.trunc(Number(focus.value) || 0)));
+}
+
 function refreshPreview() {
   clearTimeout(previewTimer);
   previewTimer = setTimeout(() => {
     if (!state) return;
+    syncPreviewControls();
     $("native-preview-back").classList.add("hidden");
     document.querySelector(".caption").textContent =
       "256 × 192 · authoring preview · validate on the console";
@@ -579,6 +598,8 @@ function refreshPreview() {
       sample: $("sample").value,
       view: $("preview-view").value,
       selected: $("selected").value,
+      density: $("preview-density").value,
+      labels: $("preview-labels").checked ? "1" : "0",
       guides: $("guides").checked ? "1" : "0",
     });
   }, 180);
@@ -2803,7 +2824,7 @@ previewViewport.onkeydown = (e) => {
     else stepPreviewZoom(["+", "="].includes(e.key) ? 1 : -1);
   }
 };
-for (const id of ["sample", "preview-view", "selected", "guides"])
+for (const id of ["sample", "preview-view", "preview-density", "preview-labels", "selected", "guides"])
   $(id).onchange = refreshPreview;
 document.querySelectorAll("[data-stage]").forEach(
   (b) =>
