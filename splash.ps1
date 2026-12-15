@@ -64,7 +64,7 @@ function Get-SplashCachedPackage([string]$Cache) {
 
 function Get-SplashPackage([string]$Cache, [string]$LocalSource, [bool]$UseOffline) {
     if ($LocalSource) {
-        $folder = (Resolve-Path -LiteralPath $LocalSource).Path
+        $folder = (Resolve-Path -LiteralPath $LocalSource).ProviderPath
         $null = Test-SplashPackage $folder
         return $folder
     }

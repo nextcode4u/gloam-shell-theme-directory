@@ -87,7 +87,7 @@ function Get-ThemeCachedPackage([string]$Cache) {
 
 function Get-ThemePackage([string]$Cache, [string]$LocalSource, [bool]$UseOffline) {
     if ($LocalSource) {
-        $folder = (Resolve-Path -LiteralPath $LocalSource).Path
+        $folder = (Resolve-Path -LiteralPath $LocalSource).ProviderPath
         $null = Test-ThemePackage $folder
         return $folder
     }
