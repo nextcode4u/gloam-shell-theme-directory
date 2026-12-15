@@ -60,17 +60,17 @@
     {
       "path": "tools/theme_native/UPSTREAM.json",
       "size": 468,
-      "sha256": "f518d368af00f1059aafdbb1c01e35dbc0f3f8bc37a10d1b4678007f288551fd"
+      "sha256": "fafcf50c9e1504018e244b1bad60faf40eedc2cbd3f9a4d7fe27f26f9c805010"
     },
     {
       "path": "tools/theme_native/pack_theme_assets.py",
-      "size": 4114,
-      "sha256": "f0c725b082c302f4e05a9611a3ae82656c62775081cde05bb86926662fc8d13d"
+      "size": 4156,
+      "sha256": "25e67f3a25df467b8efba14f5af2f0c128e54b74638544d11051972d60bf29cc"
     },
     {
       "path": "tools/theme_native/theme_prepared_surfaces.py",
-      "size": 7029,
-      "sha256": "04b1a409df8eb5dca4b0744c15256bad1e4425557e7d34c3f1952e9dbf2a1e4c"
+      "size": 7212,
+      "sha256": "53d14c77501bf3b57494b36dd0240c34e65d94cd55b0451ed7fa7d0f512fa757"
     },
     {
       "path": "tools/theme_native/pack_theme_font.py",

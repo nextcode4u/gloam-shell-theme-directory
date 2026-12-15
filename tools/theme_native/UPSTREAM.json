@@ -1,10 +1,10 @@
 {
   "repository": "https://github.com/nextcode4u/gloam-shell-ndx",
-  "revision": "ced8a5f0e1f85303317d2c33ad71df4b9d89f4bb",
+  "revision": "3bd4f185c80a204b05103c4f71ff684f8d1106f6",
   "license": "GPL-3.0-or-later",
   "files": {
-    "pack_theme_assets.py": "f0c725b082c302f4e05a9611a3ae82656c62775081cde05bb86926662fc8d13d",
+    "pack_theme_assets.py": "25e67f3a25df467b8efba14f5af2f0c128e54b74638544d11051972d60bf29cc",
     "pack_theme_font.py": "1dfbb728890dd8461bd0ade1a7e6db69fafdc97bd46de70f7bce28e451ee001e",
-    "theme_prepared_surfaces.py": "04b1a409df8eb5dca4b0744c15256bad1e4425557e7d34c3f1952e9dbf2a1e4c"
+    "theme_prepared_surfaces.py": "53d14c77501bf3b57494b36dd0240c34e65d94cd55b0451ed7fa7d0f512fa757"
   }
 }
