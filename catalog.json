@@ -1036,6 +1036,24 @@
       "minimum_gloam_commit": "e486c4647a0cb6249dddab84e25c21581e318269",
       "home_preview": "themes/relay-bay/home-preview.png",
       "settings_preview": "themes/relay-bay/settings-preview.png"
+    },
+    {
+      "id": "harbor-39",
+      "name": "Miku Harbor 39",
+      "author": "nextcode4u / Gloam project (agent-assisted)",
+      "description": "Hatsune Miku live on the waterfront. Neon glow sticks, a sunset skyline and an original synth-pop loop.",
+      "path": "themes/harbor-39",
+      "theme_format": 2,
+      "origin": "Unofficial fan-art collection",
+      "source": "https://github.com/nextcode4u/gloam-shell-theme-directory",
+      "configuration_license": "GPL-3.0-or-later",
+      "asset_license": "Original fan art, character rights reserved by Crypton Future Media, Inc. CC0-1.0 original music and UI cues. SIL OFL 1.1 fonts.",
+      "credits": "themes/harbor-39/CREDITS.md",
+      "requires_gloam": "Gloam 1.6.1 or later",
+      "preview": "themes/harbor-39/preview.png",
+      "home_preview": "themes/harbor-39/home-preview.png",
+      "settings_preview": "themes/harbor-39/settings-preview.png",
+      "minimum_gloam_version": "1.6.1"
     }
   ]
 }
