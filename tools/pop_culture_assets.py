@@ -14,7 +14,9 @@ import numpy as np
 from PIL import Image, ImageColor, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[1]
-SPECS = json.loads((ROOT / "config/pop-culture-themes.json").read_text())["themes"]
+SPECS = json.loads(
+    (ROOT / "config/pop-culture-themes.json").read_text(encoding="utf-8")
+)["themes"]
 KEYS = "background surface line text muted accent ink".split()
 COMPONENTS = "header footer panel row-selected tab-selected card card-selected row icon-frame artwork-frame battery-empty battery-low battery-half battery-high battery-full battery-charging battery-unknown wireless-idle update-available check-off check-on toggle-off toggle-on arrow-left arrow-right arrow-up arrow-down scroll-track scroll-thumb busy".split()
 SECONDARY = {

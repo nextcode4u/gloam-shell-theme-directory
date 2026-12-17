@@ -145,9 +145,11 @@ class FandomCollectionTests(unittest.TestCase):
                         )
 
     def test_reviewed_source_pins_cover_every_retained_master(self):
-        entries = json.loads((ROOT / "config/fandom-art.json").read_text())["sources"]
+        entries = json.loads(
+            (ROOT / "config/fandom-art.json").read_text(encoding="utf-8")
+        )["sources"]
         actual = {
-            str(p.relative_to(ROOT))
+            p.relative_to(ROOT).as_posix()
             for p in (ROOT / "source/art/fandom").iterdir()
             if p.is_file()
         }
@@ -166,11 +168,13 @@ class FandomCollectionTests(unittest.TestCase):
                 self.assertIn(path, entries)
 
     def test_packs_are_complete_and_readable_at_rgb555_precision(self):
-        music = json.loads((ROOT / "config/theme-music.json").read_text())["themes"]
+        music = json.loads(
+            (ROOT / "config/theme-music.json").read_text(encoding="utf-8")
+        )["themes"]
         for theme in SPECS:
             with self.subTest(theme=theme):
                 folder = ROOT / "themes" / theme
-                config = parse_ini((folder / "theme.ini").read_text())
+                config = parse_ini((folder / "theme.ini").read_text(encoding="utf-8"))
                 result = check(folder, config)
                 self.assertTrue(result["valid"], result["errors"])
                 colors = config["colors"]
@@ -210,7 +214,10 @@ class FandomCollectionTests(unittest.TestCase):
                 self.assertEqual(len(zlib.decompress(data[16:])), size)
                 self.assertLessEqual(size, 512 * 1024)
                 self.assertLessEqual(len(data), 256 * 1024)
-                self.assertIn(music[theme]["title"], (folder / "MUSIC.md").read_text())
+                self.assertIn(
+                    music[theme]["title"],
+                    (folder / "MUSIC.md").read_text(encoding="utf-8"),
+                )
         # Independently licensed recordings, not the same loop on every pack.
         self.assertEqual(len({music[t]["wav_sha256"] for t in SPECS}), len(SPECS))
 

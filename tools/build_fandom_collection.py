@@ -28,7 +28,9 @@ from theme_typography import prepare_fonts
 
 
 def verify_art(theme):
-    manifest = json.loads((ROOT / "config/fandom-art.json").read_text())["sources"]
+    manifest = json.loads(
+        (ROOT / "config/fandom-art.json").read_text(encoding="utf-8")
+    )["sources"]
     spec = SPECS[theme]
     paths = [
         f"source/art/fandom/{theme}-{suffix}.png" for suffix in ("panorama", "icons")
@@ -107,7 +109,9 @@ still frame. Native title banners and individual cover art retain priority.
 Checked with Gloam’s host renderer across every browser view/icon size, Home,
 Games, Apps, Media, System, preview/apply/cancel and settings bounds. This is not
 a physical DSi LCD or performance certification.
-"""
+""",
+        encoding="utf-8",
+        newline="\n",
     )
     art_note = spec.get(
         "art_note",
@@ -142,7 +146,9 @@ Original synthesized UI cues are separate from background music. The custom
 splash has no audio and is generated offline from the retained artwork.
 
 Configuration and build tools: GPL-3.0-or-later. See the repository LICENSE.
-"""
+""",
+        encoding="utf-8",
+        newline="\n",
     )
 
 
@@ -193,7 +199,7 @@ def build(theme, gloam, download=False):
             folder / "components" / f"{name}.png", optimize=True
         )
     config = configuration(theme, spec)
-    with (folder / "theme.ini").open("w") as stream:
+    with (folder / "theme.ini").open("w", encoding="utf-8", newline="\n") as stream:
         config.write(stream, space_around_delimiters=False)
     font_tool = load_tool(gloam / "tools/pack_theme_font.py", "fandom_fonts")
     notes = prepare_fonts(
@@ -201,7 +207,9 @@ def build(theme, gloam, download=False):
     )
     # The font packer adds sections; keep one final newline in the saved config.
     ini = folder / "theme.ini"
-    ini.write_text(ini.read_text().rstrip() + "\n")
+    ini.write_text(
+        ini.read_text(encoding="utf-8").rstrip() + "\n", encoding="utf-8", newline="\n"
+    )
     packer = load_tool(gloam / "tools/pack_theme_assets.py", "fandom_graphics")
     frames = [packer.sprite(ambient(theme, step)) for step in range(8)]
     (folder / "motion/ambient.gtm").write_bytes(
@@ -211,9 +219,9 @@ def build(theme, gloam, download=False):
     music = ROOT / "themes" / spec["music_source"]
     for name in ("sounds/loop.wav", "MUSIC.md", "MUSIC-LICENSE.txt"):
         shutil.copyfile(music / name, folder / name)
-    music_entry = json.loads((ROOT / "config/theme-music.json").read_text())["themes"][
-        theme
-    ]
+    music_entry = json.loads(
+        (ROOT / "config/theme-music.json").read_text(encoding="utf-8")
+    )["themes"][theme]
     (folder / "MUSIC.md").write_text(
         f"""# Background music
 
@@ -225,7 +233,9 @@ License: [{music_entry['license']}]({music_entry['license_url']}).
 Prepared as a quiet mono PCM16 excerpt with a circular loop join, for this theme.
 Full terms are included in MUSIC-LICENSE.txt. This is an independent recording,
 not music from {spec['inspiration']}.
-"""
+""",
+        encoding="utf-8",
+        newline="\n",
     )
     borrowed = spec.get("borrowed_art")
     if borrowed:

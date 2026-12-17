@@ -11,7 +11,9 @@ from pop_culture_assets import coverage
 from theme_preview import composition_boxes
 
 ROOT = Path(__file__).resolve().parents[1]
-SPECS = json.loads((ROOT / "config/fandom-themes.json").read_text())["themes"]
+SPECS = json.loads((ROOT / "config/fandom-themes.json").read_text(encoding="utf-8"))[
+    "themes"
+]
 
 
 def palette(theme):

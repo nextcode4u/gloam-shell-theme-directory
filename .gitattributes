@@ -7,3 +7,5 @@
 *.js text eol=lf
 LICENSE text eol=lf
 *.txt text eol=lf
+# Artwork hashes must be identical on Windows and Linux.
+*.svg text eol=lf

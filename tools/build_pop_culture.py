@@ -35,7 +35,7 @@ from theme_typography import prepare_fonts
 
 def font_profiles():
     path = ROOT / "config/theme-fonts.json"
-    manifest = json.loads(path.read_text())
+    manifest = json.loads(path.read_text(encoding="utf-8"))
     for theme, spec in SPECS.items():
         roles = {}
         for role in ("body", "heading"):
@@ -56,11 +56,15 @@ def font_profiles():
                 original["weight"] = spec[role + "_weight"]
             roles[role] = original
         manifest["themes"][theme] = roles
-    path.write_text(json.dumps(manifest, indent=2) + "\n")
+    path.write_text(
+        json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n"
+    )
 
 
 def verify_art(theme):
-    manifest = json.loads((ROOT / "config/pop-culture-art.json").read_text())["sources"]
+    manifest = json.loads(
+        (ROOT / "config/pop-culture-art.json").read_text(encoding="utf-8")
+    )["sources"]
     names = [f"{theme}-panorama.png", f"{theme}-icons.png"]
     if SPECS[theme].get("vector_icons"):
         names.append(f"{theme}-icons.svg")
@@ -276,6 +280,7 @@ Unofficial fan interpretation of {s['inspiration']}. See [credits](CREDITS.md)
 and [music attribution](MUSIC.md). Previews use Gloam's renderer, not a DSi LCD.
 """,
         encoding="utf-8",
+        newline="\n",
     )
     (folder / "CREDITS.md").write_text(
         f"""# {s['name']} — credits
@@ -316,6 +321,7 @@ The splash uses the pack's own artwork and pinned fonts with bounded motion.
 No extra sound plays during the splash. Reduced motion and skipping are supported.
 """,
         encoding="utf-8",
+        newline="\n",
     )
 
 
@@ -337,7 +343,7 @@ def build(theme, gloam, download=False):
             folder / "components" / f"{name}.png", optimize=True
         )
     config = configuration(theme)
-    with (folder / "theme.ini").open("w") as stream:
+    with (folder / "theme.ini").open("w", encoding="utf-8", newline="\n") as stream:
         config.write(stream, space_around_delimiters=False)
     packer = load_tool(gloam / "tools/pack_theme_font.py", "fan_font_packer")
     notes = prepare_fonts(

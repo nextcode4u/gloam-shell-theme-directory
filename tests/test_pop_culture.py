@@ -50,14 +50,17 @@ class PopCultureTests(unittest.TestCase):
         for theme in SPECS:
             with self.subTest(theme=theme):
                 folder = ROOT / "themes" / theme
-                result = check(folder, parse_ini((folder / "theme.ini").read_text()))
+                result = check(
+                    folder,
+                    parse_ini((folder / "theme.ini").read_text(encoding="utf-8")),
+                )
                 self.assertTrue(result["valid"], result["errors"])
                 self.assertIn(theme, ALL_THEMES)
 
     def test_reviewed_sources_and_native_icons(self):
-        sources = json.loads((ROOT / "config/pop-culture-art.json").read_text())[
-            "sources"
-        ]
+        sources = json.loads(
+            (ROOT / "config/pop-culture-art.json").read_text(encoding="utf-8")
+        )["sources"]
         expected = {
             f"source/art/pop-culture/{theme}-{suffix}.png"
             for theme in SPECS
@@ -140,7 +143,9 @@ class PopCultureTests(unittest.TestCase):
                 splash_info((folder / "splash.gsp").read_bytes())
 
     def test_licensed_music_and_all_companions_ship_together(self):
-        music = json.loads((ROOT / "config/theme-music.json").read_text())["themes"]
+        music = json.loads(
+            (ROOT / "config/theme-music.json").read_text(encoding="utf-8")
+        )["themes"]
         self.assertEqual(len({music[t]["isrc"] for t in SPECS}), 10)
         for theme in SPECS:
             with self.subTest(theme=theme), tempfile.TemporaryDirectory() as temp:
