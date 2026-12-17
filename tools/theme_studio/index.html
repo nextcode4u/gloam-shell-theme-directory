@@ -126,6 +126,7 @@
               >Focus
               <input id="selected" type="number" min="0" max="5" value="1"
             /></label>
+            <button id="reset-preview" title="Restore the theme view, labels, focus and zoom without changing the theme">Reset preview</button>
           </div>
           <div
             id="preview-viewport"
@@ -147,10 +148,9 @@
             </div>
           </div>
           <p id="preview-pan-hint" class="caption">
-            Drag to pan · + / − to zoom · 0 to fit. With Scene safe areas on,
-            drag its artwork box to reposition it; Alt-drag pans instead.
+            Drag to pan · + / − to zoom · 0 to fit · Alt-drag to pan over Scene artwork
           </p>
-          <p class="caption">
+          <p id="preview-caption" class="caption">
             256 × 192 · authoring preview · validate on the console
           </p>
           <div id="preview-loading" role="status"></div>
@@ -257,6 +257,7 @@
       </main>
       <aside class="inspector">
         <div class="inspector-heading">
+          <button id="jump-stage">Back to workspace ↑</button>
           <span id="section-kicker">PROJECT</span>
           <h1 id="section-title">Theme</h1>
           <p id="section-description"></p>

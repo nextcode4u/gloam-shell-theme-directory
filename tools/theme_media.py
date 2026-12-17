@@ -153,7 +153,7 @@ def generate_set(project, kind, options):
     names = ICONS if kind == "icons" else COMPONENTS
     directory = project.data["config"].get(kind, {}).get("directory", kind)
     files = [directory + "/" + name + ".png" for name in names]
-    project.checkpoint(files)
+    changes = {}
     palette = COLORS | project.data["config"].get("colors", {})
     for name, relative in zip(names, files):
         target = inside(project.theme, relative)
@@ -240,13 +240,11 @@ def generate_set(project, kind, options):
                 )
                 x = 20 if active else 10
                 draw.ellipse((x - 6, 10, x + 6, 22), fill=palette["text"])
-        from splash_project import atomic_write
-
-        project.clear_artboard(relative)
-        atomic_write(target, png(image))
-    project.data["config"].setdefault(kind, {})["directory"] = directory
-    project.save()
-    return len(files)
+        changes[relative] = png(image)
+    project.write_assets(
+        changes, binding=dict(section=kind, key="directory", value=directory)
+    )
+    return len(changes)
 
 
 def atlas_import(project, data, kind, columns, rows):
@@ -262,12 +260,8 @@ def atlas_import(project, data, kind, columns, rows):
         w, h = source.width // columns, source.height // rows
         directory = project.data["config"].get(kind, {}).get("directory", kind)
         names = names[: columns * rows]
-        project.checkpoint([directory + "/" + n + ".png" for n in names])
-        project.record_source("atlas.png", data)
-        from splash_project import atomic_write
-
+        changes = {}
         for i, name in enumerate(names):
-            project.clear_artboard(directory + "/" + name + ".png")
             image = source.crop(
                 (
                     i % columns * w,
@@ -276,11 +270,12 @@ def atlas_import(project, data, kind, columns, rows):
                     (i // columns + 1) * h,
                 )
             ).resize((32, 32), Image.Resampling.LANCZOS)
-            atomic_write(
-                inside(project.theme, directory + "/" + name + ".png"), png(image)
-            )
-        project.data["config"].setdefault(kind, {})["directory"] = directory
-        project.save()
+            changes[directory + "/" + name + ".png"] = png(image)
+        project.write_assets(
+            changes,
+            binding=dict(section=kind, key="directory", value=directory),
+            source=("atlas.png", data),
+        )
     return len(names)
 
 

@@ -170,20 +170,33 @@ class ThemeProject:
     def save(self):
         self.assert_current()
         self.validate_state(self.data)
-        self.theme.mkdir(parents=True, exist_ok=True)
-        if self.file.exists():
-            atomic_write(
-                inside(self.root, "theme-project.previous.json"), self.file.read_bytes()
+        encoded = (json.dumps(self.data, indent=2, ensure_ascii=False) + "\n").encode()
+        if len(encoded) > 262144:
+            raise ValueError(
+                "Project metadata exceeds 256 KiB. Shorten credits or add a credits file."
             )
-        atomic_write(
-            inside(self.theme, "theme.ini"), to_ini(self.data["config"]).encode()
-        )
-        atomic_write(
-            self.file,
-            (json.dumps(self.data, indent=2, ensure_ascii=False) + "\n").encode(),
-        )
-        self.disk_revision = self.file.read_bytes()
-        self.ini_revision = inside(self.theme, "theme.ini").read_bytes()
+        manifest = to_ini(self.data["config"]).encode()
+        self.theme.mkdir(parents=True, exist_ok=True)
+        ini = inside(self.theme, "theme.ini")
+        if self.disk_revision is not None and encoded != self.disk_revision:
+            atomic_write(
+                inside(self.root, "theme-project.previous.json"), self.disk_revision
+            )
+        if manifest != self.ini_revision:
+            atomic_write(ini, manifest)
+        try:
+            if encoded != self.disk_revision:
+                atomic_write(self.file, encoded)
+        except OSError:
+            # Avoid leaving a new INI paired with old project settings.
+            if manifest != self.ini_revision and ini.read_bytes() == manifest:
+                if self.ini_revision is None:
+                    ini.unlink()
+                else:
+                    atomic_write(ini, self.ini_revision)
+            raise
+        self.disk_revision = encoded
+        self.ini_revision = manifest
 
     def assert_current(self):
         disk = bounded_file(self.file, 262144)
@@ -265,9 +278,20 @@ class ThemeProject:
         if id is not None:
             candidate["id"] = id
         self.validate_state(candidate)
+        if candidate == self.data:
+            # A second Save must not consume history or clear Redo.
+            self.assert_current()
+            return
+        previous = self.data
+        undo, redo = self.undo_stack.copy(), self.redo_stack.copy()
         self.checkpoint()
         self.data = candidate
-        self.save()
+        try:
+            self.save()
+        except Exception:
+            self.data = previous
+            self.undo_stack, self.redo_stack = undo, redo
+            raise
 
     def palette(self, name):
         if name not in PALETTES:
@@ -323,47 +347,78 @@ class ThemeProject:
         self.data["config"] = config
 
     def write_asset(
-        self, relative, data, source_name=None, binding=None, *, source_data=None
+        self,
+        relative,
+        data,
+        source_name=None,
+        binding=None,
+        *,
+        source_data=None,
+        artboard=None,
     ):
-        if relative.casefold() == "theme.ini":
-            raise ValueError("Use the manifest editor to change theme.ini.")
-        if len(data) > MAX_FILE:
-            raise ValueError("Asset exceeds 32 MiB.")
-        target = inside(self.theme, relative)
-        previous = copy.deepcopy(self.data)
-        undo, redo = list(self.undo_stack), list(self.redo_stack)
-        try:
-            self.checkpoint([relative])
-            self.bind_asset(relative, binding)
-            if source_name:
-                self.record_source(
-                    source_name, data if source_data is None else source_data
-                )
-            # Keep editable layers until the replacement has reached disk. A full
-            # disk or invalid assignment must not destroy the previous drawing.
-            atomic_write(target, data)
-        except Exception:
-            self.data = previous
-            self.undo_stack, self.redo_stack = undo, redo
-            raise
-        self.clear_artboard(relative)
-        self.save()
+        source = (
+            (source_name, data if source_data is None else source_data)
+            if source_name
+            else None
+        )
+        self.write_assets(
+            {relative: data}, binding=binding, source=source, artboard=artboard
+        )
 
-    def clear_artboard(self, relative):
-        self.artboard_path(relative).unlink(missing_ok=True)
+    def write_assets(self, changes, *, binding=None, source=None, artboard=None):
+        """Commit converted outputs, layers and assignments as a single undo step."""
+        if artboard is not None and len(changes) != 1:
+            raise ValueError("Editable layers belong to one image.")
+        for name, data in changes.items():
+            if name.casefold() == "theme.ini":
+                raise ValueError("Use the manifest editor to change theme.ini.")
+            if data is not None and len(data) > MAX_FILE:
+                raise ValueError("Asset exceeds 32 MiB.")
+        if not changes and not binding:
+            return
+        undo, redo = self.undo_stack.copy(), self.redo_stack.copy()
+        self.checkpoint(changes)
+        snapshot = self.undo_stack[-1]
+        written = []
+        try:
+            self.bind_asset(next(iter(changes), ""), binding)
+            if source:
+                self.record_source(*source)
+            if not changes and self.data == snapshot["state"]:
+                self.undo_stack, self.redo_stack = undo, redo
+                return
+            # Keep the existing layers until all flattened outputs succeed.
+            for name, data in changes.items():
+                target = inside(self.theme, name)
+                if data is None:
+                    target.unlink(missing_ok=True)
+                else:
+                    atomic_write(target, data)
+                written.append((target, snapshot["files"][name]))
+            for name in changes:
+                board = self.artboard_path(name)
+                if artboard is None:
+                    board.unlink(missing_ok=True)
+                else:
+                    atomic_write(board, artboard)
+                written.append((board, snapshot["artboards"][name]))
+            self.save()
+        except Exception:
+            self.data = snapshot["state"]
+            self.undo_stack, self.redo_stack = undo, redo
+            for path, original in reversed(written):
+                if original is None:
+                    path.unlink(missing_ok=True)
+                else:
+                    atomic_write(path, original)
+            raise
 
     def artboard_path(self, relative):
         name = hashlib.sha256(relative.encode()).hexdigest() + ".json"
         return inside(self.root, "artboards/" + name)
 
     def remove_asset(self, relative):
-        target = inside(self.theme, relative)
-        if relative.casefold() == "theme.ini":
-            raise ValueError("Use the manifest editor to edit theme.ini.")
-        self.checkpoint([relative])
-        self.clear_artboard(relative)
-        target.unlink(missing_ok=True)
-        self.save()
+        self.write_assets({relative: None})
 
     def image_asset(self, relative, data, options, binding=None):
         if not relative.lower().endswith(".png"):
@@ -550,8 +605,16 @@ class ThemeProject:
             result.append(entry)
         return result
 
+    def missing_details(self):
+        return [
+            label
+            for key, label in (("author", "Author"), ("license", "Asset terms"))
+            if not self.data["metadata"].get(key, "").strip()
+        ]
+
     def state(self):
         return copy.deepcopy(self.data) | dict(
+            missing_details=self.missing_details(),
             workspace=str(self.root),
             raw=to_ini(self.data["config"]),
             assets=self.assets(),
@@ -646,19 +709,16 @@ class ThemeProject:
         return len(data)
 
     def export(self, prepare=True):
+        metadata = self.data["metadata"]
+        if self.missing_details():
+            raise ValueError(
+                "Enter the author and license/attribution before exporting."
+            )
         if prepare:
             self.prepare()
         report = check(self.theme, self.data["config"], self.data["metadata"])
         if not report["valid"]:
             raise ValueError("\n".join(report["errors"]))
-        metadata = self.data["metadata"]
-        if (
-            not metadata.get("author", "").strip()
-            or not metadata.get("license", "").strip()
-        ):
-            raise ValueError(
-                "Enter the author and license/attribution before exporting."
-            )
         marker = (
             GENERATED_CREDITS + f"<!-- Workspace: {self.data['authoring_id']} -->\n"
         )
@@ -711,16 +771,10 @@ class ThemeProject:
             raise ValueError(
                 "Choose an SD root or staging folder outside the theme source folder."
             )
-        if target.exists() and not replace:
+        replacing = target.exists()
+        if replacing and not replace:
             raise ValueError("Theme already exists. Enable replacement to install it.")
         archive = self.export()
-        if target.exists():
-            backup = inside(
-                self.root,
-                "exports/backups/" + self.data["id"] + "-" + os.urandom(4).hex(),
-            )
-            safe_tree(target)
-            shutil.copytree(target, backup)
         target.parent.mkdir(parents=True, exist_ok=True)
         stage = Path(tempfile.mkdtemp(prefix=".gloam-theme-", dir=target.parent))
         old = None
@@ -732,6 +786,16 @@ class ThemeProject:
                     dest.parent.mkdir(parents=True, exist_ok=True)
                     dest.write_bytes(package.read(name))
             if target.exists():
+                if not replacing:
+                    raise ValueError(
+                        "The theme folder appeared during installation. Check it and retry."
+                    )
+                backup = inside(
+                    self.root,
+                    "exports/backups/" + self.data["id"] + "-" + os.urandom(4).hex(),
+                )
+                safe_tree(target)
+                shutil.copytree(target, backup)
                 old = target.with_name(".previous-" + os.urandom(6).hex())
                 target.rename(old)
             try:

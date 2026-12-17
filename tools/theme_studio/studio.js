@@ -346,7 +346,7 @@ for (const [id, help] of Object.entries({
   "delete-layer":
     "Remove the selected artwork layer; drawing Undo can restore it.",
   validate:
-    "Check paths, asset formats, size limits, layout settings, contrast and required notices before export.",
+    "Save pending artwork and manifest edits, then check formats, layout, contrast and export requirements.",
   "reload-project":
     "Read the working folder again, including external edits. Pending artwork or INI edits are handled before reloading.",
 }))
@@ -438,6 +438,9 @@ async function settleEdits(art = true, manifest = false) {
     if (art && dirtyArt) {
       dirtyArt = false;
       layers = [];
+      paintHistory = [];
+      paintFuture = [];
+      canvasNeedsReload = true;
       setStage("preview", false);
     }
     if (manifest) rawDraft = null;
@@ -479,12 +482,16 @@ async function api(action, data = {}, refresh = true) {
       ["undo", "redo", "workspace", "import"].includes(action),
     );
   if (["export", "install", "native", "prepare"].includes(action)) {
-    if (dirtyArt) await saveArtwork();
-    await saveManifest();
-    if (dirtyArt || rawDraft !== null)
+    await saveDrafts();
+    if (["export", "install"].includes(action) && state.missing_details.length) {
+      if (epoch === navigationEpoch) {
+        await selectSection("publish");
+        document.querySelector(".inspector").scrollTop = 0;
+      }
       throw Error(
-        "Newer edits arrived during save. Finish editing and try this action again.",
+        "Enter " + state.missing_details.join(" and ") + " in Project before exporting or installing.",
       );
+    }
   }
   const shouldReload =
     layers.length &&
@@ -516,6 +523,17 @@ async function api(action, data = {}, refresh = true) {
       if (["workspace", "import"].includes(action)) {
         navigationHistory = [];
         navigationEpoch++;
+        resetPreview();
+        document.querySelector(".inspector").scrollTop = 0;
+        $("asset-search").value = "";
+        const dir = result.state.config.icons?.directory || "icons";
+        selectedSlot = activeAsset = loadedAsset = dir + "/folder.png";
+        assetBinding = null;
+        artWidth = artHeight = 32;
+        layers = [];
+        paintHistory = [];
+        paintFuture = [];
+        canvasNeedsReload = true;
         section = "project";
         setStage("preview", false);
         document
@@ -557,15 +575,34 @@ async function api(action, data = {}, refresh = true) {
   } else if (shouldReload) canvasNeedsReload = true;
   return result;
 }
+function checkSummary() {
+  const count = state.report.errors.length;
+  if (count) return count === 1 ? "1 format error" : count + " format errors";
+  return state.missing_details.length
+    ? "Before export: " + state.missing_details.join(" and ")
+    : "No blocking errors";
+}
 function updateShell() {
   $("project-name").textContent = state.config.theme?.name || state.id;
   $("workspace-path").textContent = state.workspace;
   $("undo").disabled = !state.undo;
   $("redo").disabled = !state.redo;
-  $("error-count").textContent = state.report.errors.length
-    ? state.report.errors.length + " errors"
-    : "No blocking errors";
+  $("error-count").textContent = checkSummary();
 }
+function resetPreview() {
+  $("sample").value = "browser";
+  $("preview-view").value = "";
+  $("preview-density").value = "";
+  $("preview-labels").checked = true;
+  $("guides").checked = false;
+  $("selected").value = "1";
+  $("zoom").value = "fit";
+  applyPreviewZoom(true);
+}
+$("reset-preview").onclick = () => {
+  resetPreview();
+  refreshPreview();
+};
 function syncPreviewControls() {
   const settings = $("sample").value === "settings";
   const view = $("preview-view").value || state.config.layout?.view || "extended";
@@ -586,7 +623,7 @@ function refreshPreview() {
     if (!state) return;
     syncPreviewControls();
     $("native-preview-back").classList.add("hidden");
-    document.querySelector(".caption").textContent =
+    $("preview-caption").textContent =
       "256 × 192 · authoring preview · validate on the console";
     $("preview-loading").textContent = "Preparing preview…";
     const image = $("preview");
@@ -618,10 +655,12 @@ function setStage(name, remember = true) {
 }
 function selectSection(name) {
   return guard(async () => {
+    if (section === "project") checkFolderId();
     if (name !== section && rawDraft !== null) await settleEdits(false, true);
     if (name !== section) {
       rememberNavigation();
       stopMedia();
+      document.querySelector(".inspector").scrollTop = 0;
     }
     section = name;
     if (
@@ -964,14 +1003,35 @@ function inspect() {
 }
 async function importTheme(path) {
   await api("import", { path });
-  layers = [];
-  dirtyArt = false;
-  setStage("preview");
+}
+function checkFolderId() {
+  const id = $("folder-id");
+  if (id && !id.validity.valid) {
+    id.focus();
+    throw Error("Invalid Folder ID. " + id.title + " Escape restores the previous ID.");
+  }
 }
 function projectInspector(host) {
-  const id = el("input", { value: state.id });
-  const author = el("input", { value: state.metadata.author || "" });
+  const id = el("input", {
+    id: "folder-id",
+    value: state.id,
+    required: true,
+    pattern: "[A-Za-z0-9_\\-]{1,63}",
+    title: "Use 1–63 letters A–Z, digits, hyphens or underscores. Put spaces in the display name instead.",
+  });
+  id.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || id.validity.valid) return;
+    event.preventDefault();
+    event.stopPropagation();
+    id.value = state.id;
+    saveStatus();
+  });
+  const author = el("input", {
+    id: "project-author",
+    value: state.metadata.author || "",
+  });
   const license = el("input", {
+    id: "project-license",
     value: state.metadata.license || "",
     placeholder: "Your asset license / mixed terms",
   });
@@ -981,24 +1041,20 @@ function projectInspector(host) {
     placeholder:
       "Credit each font, image, recording and contributor. Include source links and full license files.",
   });
-  for (const input of [id, author, license, desc, credits]) {
-    input.onchange = () =>
-      guard(() =>
-        api(
-          "save",
-          {
-            id: id.value,
-            metadata: {
-              author: author.value,
-              license: license.value,
-              description: desc.value,
-              credits: credits.value,
-            },
-          },
-          false,
-        ),
-      );
+  function saveDetails() {
+    checkFolderId();
+    return api("save", {
+      id: id.value,
+      metadata: {
+        author: author.value,
+        license: license.value,
+        description: desc.value,
+        credits: credits.value,
+      },
+    }, false);
   }
+  for (const input of [id, author, license, desc, credits])
+    input.onchange = () => guard(saveDetails);
   host.append(
     field(
       "Folder ID",
@@ -1009,20 +1065,7 @@ function projectInspector(host) {
     field("Asset terms", license),
     field("Description", desc),
     field("Credits and source links", credits),
-    button(
-      "Save project details",
-      () =>
-        api("save", {
-          id: id.value,
-          metadata: {
-            author: author.value,
-            license: license.value,
-            description: desc.value,
-            credits: credits.value,
-          },
-        }),
-      true,
-    ),
+    button("Save project details", saveDetails, true),
   );
   renderFields(host, "theme");
   const source = pathPicker("", "directory");
@@ -1839,6 +1882,16 @@ function splashInspector(host) {
 }
 function publishInspector(host) {
   const report = state.report;
+  if (state.missing_details.length) {
+    host.append(
+      note("Before export or installation, enter " + state.missing_details.join(" and ") + " under Project."),
+      button("Complete project details", async () => {
+        await selectSection("project");
+        const id = state.missing_details[0] === "Author" ? "project-author" : "project-license";
+        $(id)?.focus();
+      }),
+    );
+  }
   host.append(
     note(
       report.valid
@@ -1927,8 +1980,8 @@ function publishInspector(host) {
         rememberNavigation(previous);
         clearTimeout(previewTimer);
         $("native-preview-back").classList.remove("hidden");
-        document.querySelector(".caption").textContent =
-          "Native Gloam renderer · synthetic library";
+        $("preview-caption").textContent =
+          "Native Gloam renderer · theme layout with sample items";
         $("preview").src = url("/api/export-file", { path: file });
         setStage("preview", false);
         toast("Native renderer output loaded");
@@ -2125,6 +2178,8 @@ async function editAsset(path, width = 32, height = 32, binding = null) {
   if (previous.stage !== "canvas" || previous.asset !== path)
     rememberNavigation(previous);
   setStage("canvas", false);
+  if (matchMedia("(max-width: 850px)").matches)
+    document.querySelector(".stage").scrollIntoView();
 }
 function composite() {
   const c = canvas();
@@ -2678,10 +2733,18 @@ for (const name of ["pixel-grid", "slice-grid"])
   $(name).onchange = () => paintRender();
 $("undo").onclick = () => guard(() => api("undo"));
 $("redo").onclick = () => guard(() => api("redo"));
-async function saveProject() {
+async function saveDrafts() {
+  checkFolderId();
   document.activeElement.blur();
+  await pending;
+  await paintHistoryQueue;
   if (dirtyArt) await saveArtwork();
   await saveManifest();
+  if (dirtyArt || rawDraft !== null)
+    throw Error("Newer edits arrived during save. Finish editing and try this action again.");
+}
+async function saveProject() {
+  await saveDrafts();
   await api("save");
   toast(
     dirtyArt || rawDraft !== null
@@ -2692,11 +2755,13 @@ async function saveProject() {
 $("save").onclick = () => guard(saveProject);
 $("validate").onclick = () =>
   guard(async () => {
+    await saveDrafts();
     await api("state");
     state.report.errors.forEach((t) => log(t, "error"));
     state.report.warnings.forEach((t) => log(t, "warning"));
-    if (state.report.valid) log("No blocking format errors.");
-    selectSection("publish");
+    if (state.report.valid) log(checkSummary());
+    await selectSection("publish");
+    document.querySelector(".inspector").scrollTop = 0;
   });
 $("export").onclick = () => guard(exportTheme);
 $("open-project").onclick = () =>
@@ -2705,26 +2770,11 @@ $("open-project").onclick = () =>
       "directory",
       "Create or reopen a Theme Studio working folder",
     );
-    if (path) {
-      await api("workspace", { path, create: true });
-      layers = [];
-      dirtyArt = false;
-      setStage("preview");
-      selectSection("project");
-    }
+    if (path) await api("workspace", { path, create: true });
   });
 $("open-folder").onclick = () => guard(() => api("open-folder", { path: "." }));
 $("reload-project").onclick = () =>
-  guard(async () => {
-    await api("workspace", { path: state.workspace });
-    rawDraft = null;
-    layers = [];
-    dirtyArt = false;
-    assetBinding = null;
-    setStage("preview");
-    selectSection("project");
-    saveStatus();
-  });
+  guard(() => api("workspace", { path: state.workspace }));
 $("toggle-log").onclick = () =>
   document.querySelector(".activity").classList.toggle("open");
 $("asset-search").oninput = renderAssets;
@@ -2832,13 +2882,14 @@ document.querySelectorAll("[data-stage]").forEach(
       guard(async () => {
         if (activeStage === "canvas" && b.dataset.stage !== "canvas")
           await settleEdits(true, false);
-        if (b.dataset.stage === "canvas" && canvasNeedsReload) {
+        if (b.dataset.stage === "canvas" && (canvasNeedsReload || !layers.length)) {
           await editAsset(activeAsset, artWidth, artHeight, assetBinding);
           return;
         }
         setStage(b.dataset.stage);
       })),
 );
+$("jump-stage").onclick = () => document.querySelector(".stage").scrollIntoView();
 $("view-back").onclick = $("native-preview-back").onclick = () => guard(goBack);
 for (const [id, icon, label] of sections)
   $("navigation").append(
@@ -2847,7 +2898,11 @@ for (const [id, icon, label] of sections)
       {
         "data-section": id,
         class: id === section ? "active" : "",
-        onclick: () => selectSection(id),
+        onclick: async () => {
+          await selectSection(id);
+          if (section === id && matchMedia("(max-width: 850px)").matches)
+            document.querySelector(".inspector").scrollIntoView();
+        },
       },
       el("span", { class: "nav-icon", text: icon }),
       label,
@@ -2931,24 +2986,10 @@ $("preview").onpointerup = (e) =>
     coverDrag = null;
     const w = Number(state.config.layout.scene_cover_width || 48),
       h = Number(state.config.layout.scene_cover_height || 72);
-    await api(
-      "field",
-      {
-        section: "layout",
-        key: "scene_cover_x",
-        value: String(
-          Math.max(2, Math.min(254 - w, Math.round(drag.ox + x - drag.x))),
-        ),
-      },
-      false,
-    );
-    await api("field", {
-      section: "layout",
-      key: "scene_cover_y",
-      value: String(
-        Math.max(26, Math.min(116 - h, Math.round(drag.oy + y - drag.y))),
-      ),
-    });
+    const nextX = Math.max(2, Math.min(254 - w, Math.round(drag.ox + x - drag.x)));
+    const nextY = Math.max(26, Math.min(116 - h, Math.round(drag.oy + y - drag.y)));
+    if (nextX !== drag.ox || nextY !== drag.oy)
+      await api("move-cover", { x: nextX, y: nextY });
   });
 guard(async () => {
   const response = await fetch(url("/api/state"));

@@ -990,8 +990,23 @@ def native(project, executable, sample="browser"):
         shutil.copytree(project.theme, folder)
         for name in ("Adventure", "Homebrew", "Nintendo DS", "Puzzle"):
             (sd / "roms" / name).mkdir(parents=True)
+        # Gloam restores per-tab preferences at boot. Seed this temporary
+        # card with the pack defaults, matching BrowserStyle and IconSize.
+        layout = project.data["config"].get("layout", {})
+        views = {
+            "classic": 0,
+            "extended": 1,
+            "list": 2,
+            "grid": 3,
+            "shelf": 4,
+            "index": 5,
+        }
+        sizes = {"small": 0, "large": 1, "medium": 2}
+        view = views.get(layout.get("view"), 1)
+        size = sizes.get(layout.get("icon_size"), 1)
         (sd / "_nds/dsi-frontend/state.ini").write_text(
-            "version=1\ntheme_id=" + project.data["id"] + "\ncategory=1\n"
+            f"version=1\ntheme_id={project.data['id']}\ncategory=1\n"
+            f"browser_style={view}\nicon_size={size}\n"
         )
         args = [str(executable), str(sd), str(root / "preview"), "1"]
         if sample == "settings":

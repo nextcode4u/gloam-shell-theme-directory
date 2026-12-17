@@ -116,6 +116,15 @@ class Studio:
         result = None
         if action == "state":
             pass
+        elif action == "move-cover":
+            config = copy.deepcopy(p.data["config"])
+            layout = config.setdefault("layout", {})
+            if layout.get("top_layout") != "scene":
+                raise ValueError("Choose the Scene layout before moving its cover.")
+            layout.update(
+                scene_cover_x=str(request["x"]), scene_cover_y=str(request["y"])
+            )
+            p.update(config=config)
         elif action == "field":
             config = copy.deepcopy(p.data["config"])
             section, key = request["section"], request["key"]
@@ -154,6 +163,14 @@ class Studio:
             )
         elif action == "workspace":
             folder = Path(request["path"]).expanduser()
+            if (
+                folder.resolve() != p.root
+                and self.splash_process is not None
+                and self.splash_process.poll() is None
+            ):
+                raise ValueError(
+                    "Save and close the open splash designer before switching projects."
+                )
             if request.get("create"):
                 folder.mkdir(parents=True, exist_ok=True)
             self.project = ThemeProject(folder)
@@ -217,9 +234,9 @@ class Studio:
             encoded = json.dumps(document).encode()
             if len(encoded) > MAX_FILE:
                 raise ValueError("Artboard project is oversized.")
-            name = hashlib.sha256(request["path"].encode()).hexdigest() + ".json"
-            p.write_asset(request["path"], data, binding=request.get("binding"))
-            atomic_write(inside(p.root, "artboards/" + name), encoded)
+            p.write_asset(
+                request["path"], data, binding=request.get("binding"), artboard=encoded
+            )
         elif action == "remove":
             p.remove_asset(request["path"])
         elif action == "copy":
@@ -227,13 +244,9 @@ class Studio:
             targets = request["targets"]
             if not isinstance(targets, list) or len(targets) > 64:
                 raise ValueError("Copy to at most 64 asset slots.")
-            for name in targets:
-                inside(p.theme, name)
-            p.checkpoint(targets)
-            for name in targets:
-                p.clear_artboard(name)
-                atomic_write(inside(p.theme, name), data)
-            p.save()
+            p.write_assets(
+                {name: data for name in targets if name != request["source"]}
+            )
         elif action == "material":
             p.write_asset(
                 request["path"],

@@ -91,3 +91,6 @@ class PreviewZoomJourneys(unittest.TestCase):
             page.keyboard.up("Alt")
             self.assertGreater(viewport.evaluate("(e) => e.scrollTop"), 0)
             self.assertEqual((root / "theme-project.json").read_bytes(), saved)
+            page.locator("#undo").click()
+            expect(page.get_by_label("scene cover x", exact=True)).to_have_value("18")
+            expect(page.get_by_label("scene cover y", exact=True)).to_have_value("34")
