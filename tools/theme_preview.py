@@ -14,6 +14,7 @@ import tempfile
 from functools import lru_cache
 
 from PIL import Image, ImageDraw, ImageFont, ImageColor
+from theme_media import image_pixels
 from theme_schema import COLORS
 from theme_validate import inside, font_info
 
@@ -275,7 +276,7 @@ def material_field(data):
         if image.getchannel("A").getextrema() != (255, 255):
             return None
         return tuple(
-            (77 * r + 150 * g + 29 * b) >> 12 for r, g, b, _ in image.getdata()
+            (77 * r + 150 * g + 29 * b) >> 12 for r, g, b, _ in image_pixels(image)
         )
 
 

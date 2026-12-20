@@ -24,13 +24,13 @@
     },
     {
       "path": "tools/theme_media.py",
-      "size": 17183,
-      "sha256": "fe902edd6492568218319be757f0fe7776fa1e32be544420841396310430baaf"
+      "size": 17405,
+      "sha256": "7d225606dea95e00ba6931ae8b64fdcc48db7b369ae5adda0319fdc5584e5c5f"
     },
     {
       "path": "tools/theme_preview.py",
-      "size": 42169,
-      "sha256": "e67cedbd759a70d30010c284cbb80605263a97ec2e985b7c0aa7e665270243a3"
+      "size": 42210,
+      "sha256": "e363a8347d845d7eb3053466015d9af5b69df1ae946f9d4cb68310da5dbcc430"
     },
     {
       "path": "tools/theme_studio/index.html",

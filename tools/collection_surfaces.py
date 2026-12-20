@@ -5,6 +5,7 @@ from functools import lru_cache
 from pathlib import Path
 import math
 from PIL import Image, ImageColor, ImageDraw, ImageStat
+from theme_media import image_pixels
 
 ROOT = Path(__file__).resolve().parents[1]
 CELLS = {
@@ -53,7 +54,7 @@ def tint(theme, color, selected=False, amplitude=6):
                 max(0, min(255, round(b + (c - m) / deviation * amplitude)))
                 for b, c, m in zip(base, pixel, stats.mean)
             )
-            for pixel in source.getdata()
+            for pixel in image_pixels(source)
         ]
     )
     return result
@@ -71,7 +72,7 @@ def prepare_materials(theme, folder, config):
         field.putdata(
             [
                 max(0, min(15, round((value - 128) / 8) + 8))
-                for value in source.getdata()
+                for value in image_pixels(source)
             ]
         )
         field.save(folder / "components" / (name + ".png"), bits=4, optimize=True)

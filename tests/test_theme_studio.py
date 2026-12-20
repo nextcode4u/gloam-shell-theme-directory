@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from theme_project import ThemeProject
 from theme_validate import check, inside, parse_ini, font_info, audio_info
 from theme_media import (
+    image_pixels,
     generate_set,
     material,
     png,
@@ -188,7 +189,7 @@ class ThemeStudioTests(unittest.TestCase):
     def test_material_atlas_audio_and_motion_conversion(self):
         image = material(dict(width=256, height=192, style="paper", opacity=170))
         self.assertEqual(image.size, (256, 192))
-        self.assertTrue(set(image.getchannel("A").getdata()) <= {0, 85, 170, 255})
+        self.assertTrue(set(image_pixels(image.getchannel("A"))) <= {0, 85, 170, 255})
         atlas = png(Image.new("RGBA", (128, 128), "red"))
         self.assertEqual(atlas_import(self.project, atlas, "icons", 4, 4), 16)
         with Image.open(self.project.theme / "icons/folder.png") as image:

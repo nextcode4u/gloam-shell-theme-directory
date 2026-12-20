@@ -15,6 +15,7 @@ from PIL import Image, ImageColor
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
+from theme_media import image_pixels
 from pop_culture_assets import SPECS, COMPONENTS
 from package_collection import ALL_THEMES, package
 from theme_icons import CELLS
@@ -127,7 +128,7 @@ class PopCultureTests(unittest.TestCase):
                     with Image.open(folder / "components" / f"{name}.png") as image:
                         self.assertEqual(image.size, (32, 32))
                         self.assertLessEqual(
-                            set(image.getchannel("A").getdata()), {0, 85, 170, 255}
+                            set(image_pixels(image.getchannel("A"))), {0, 85, 170, 255}
                         )
                 motion = (folder / "motion/ambient.gtm").read_bytes()
                 self.assertEqual(

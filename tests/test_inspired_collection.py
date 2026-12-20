@@ -15,6 +15,7 @@ from PIL import Image, ImageColor
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
+from theme_media import image_pixels
 from inspired_assets import SPECS, COMPONENTS
 from theme_icons import CELLS
 from package_collection import package, INSPIRED_COLLECTION
@@ -135,7 +136,7 @@ class InspiredCollectionTests(unittest.TestCase):
         for box in ((12, 28, 244, 44), (120, 51, 244, 138)):
             for key in ("text", "muted", "accent"):
                 ink = luminance(ImageColor.getrgb(config["colors"][key]))
-                for rgb in composed.crop(box).getdata():
+                for rgb in image_pixels(composed.crop(box)):
                     paper = luminance(rgb[:3])
                     ratio = (max(ink, paper) + 0.05) / (min(ink, paper) + 0.05)
                     self.assertGreaterEqual(ratio, 4.5, ("aero-glass", box, key))
@@ -156,7 +157,7 @@ class InspiredCollectionTests(unittest.TestCase):
                 self.assertEqual(corner[3], 255)
         for name, dominant in (("battery-low", 0), ("battery-full", 1)):
             with Image.open(folder / "components" / (name + ".png")) as status:
-                pixels = [p for p in status.getdata() if p[3] == 255]
+                pixels = [p for p in image_pixels(status) if p[3] == 255]
                 self.assertTrue(
                     any(
                         p[dominant]
@@ -177,13 +178,15 @@ class InspiredCollectionTests(unittest.TestCase):
         self.assertEqual(len(list((folder / "backgrounds").glob("*.png"))), 2)
         for path in (folder / "icons").glob("*.png"):
             with Image.open(path) as icon:
-                self.assertTrue(set(icon.getchannel("A").getdata()) <= {0, 255})
+                self.assertTrue(set(image_pixels(icon.getchannel("A"))) <= {0, 255})
                 self.assertLessEqual(len(icon.getcolors()), 32, path.name)
 
     def test_pokedex_keeps_casing_outside_readable_celadon_surfaces(self):
         folder = ROOT / "themes/pokedex"
         for screen in ("top", "bottom"):
-            with Image.open(folder / "backgrounds" / ("material-" + screen + ".png")) as surface:
+            with Image.open(
+                folder / "backgrounds" / ("material-" + screen + ".png")
+            ) as surface:
                 self.assertEqual(surface.getpixel((0, 0))[3], 0)
                 self.assertGreaterEqual(surface.getpixel((128, 100))[3], 170)
                 self.assertLessEqual(surface.getpixel((128, 100))[3], 205)
@@ -207,18 +210,27 @@ class InspiredCollectionTests(unittest.TestCase):
         folder = ROOT / "themes/pokedex"
         config = configparser.ConfigParser()
         config.read(folder / "theme.ini", encoding="utf-8")
+
         def light(pixel):
             values = [((pixel >> shift) & 31) / 31 for shift in (0, 5, 10)]
-            return sum(w * (v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4)
-                       for v, w in zip(values, (0.2126, 0.7152, 0.0722)))
-        inks = [light(color555(config['colors'][key])) for key in ('text','muted','accent')]
+            return sum(
+                w * (v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4)
+                for v, w in zip(values, (0.2126, 0.7152, 0.0722))
+            )
+
+        inks = [
+            light(color555(config["colors"][key]))
+            for key in ("text", "muted", "accent")
+        ]
         for _, _, data in screens(folder, config, lambda root, path: root / path):
-            pixels = struct.unpack_from('<' + 'H' * (256 * 192), data, 8)
+            pixels = struct.unpack_from("<" + "H" * (256 * 192), data, 8)
             for y in range(32, 171):
                 for x in range(10, 247):
                     background = light(pixels[y * 256 + x])
                     for ink in inks:
-                        ratio = (max(ink, background) + 0.05) / (min(ink, background) + 0.05)
+                        ratio = (max(ink, background) + 0.05) / (
+                            min(ink, background) + 0.05
+                        )
                         self.assertGreaterEqual(ratio, 4.5, (x, y, ratio))
 
     def test_intros_use_three_still_layers_not_full_screen_movies(self):

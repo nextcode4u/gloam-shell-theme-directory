@@ -11,6 +11,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
+from theme_media import image_pixels
 from theme_media import png
 from theme_preview import render
 from theme_project import ThemeProject
@@ -114,7 +115,7 @@ class PreviewGeometryTests(unittest.TestCase):
                     (130, 105, 244, 118),
                     (130, 131, 244, 144),
                 ):
-                    colors = image.crop(box).convert("RGB").getdata()
+                    colors = image_pixels(image.crop(box).convert("RGB"))
                     self.assertTrue(
                         any(
                             (r > 80 and b > 80 and g < 40)
@@ -144,10 +145,8 @@ class PreviewGeometryTests(unittest.TestCase):
                 self.apply(top_layout=name)
                 image = render(self.project)
                 self.assertEqual(image.getpixel((offset + 110, 150))[:3], (32, 32, 32))
-                colors = (
-                    image.crop((offset + 119, 115, offset + 168, 146))
-                    .convert("RGB")
-                    .getdata()
+                colors = image_pixels(
+                    image.crop((offset + 119, 115, offset + 168, 146)).convert("RGB")
                 )
                 self.assertTrue(any(g > 80 and b > 80 and r < 40 for r, g, b in colors))
 

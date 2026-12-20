@@ -15,6 +15,7 @@ from PIL import Image, ImageColor
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
+from theme_media import image_pixels
 from console_material_assets import SPECS, COMPONENTS
 from package_collection import ALL_THEMES, package
 from theme_icons import CELLS
@@ -123,7 +124,7 @@ class ConsoleMaterialTests(unittest.TestCase):
                     with Image.open(folder / "components" / f"{name}.png") as im:
                         self.assertEqual(im.size, (32, 32))
                         self.assertLessEqual(
-                            set(im.getchannel("A").getdata()), {0, 85, 170, 255}
+                            set(image_pixels(im.getchannel("A"))), {0, 85, 170, 255}
                         )
                 for name in CELLS:
                     with Image.open(folder / "icons" / f"{name}.png") as im:

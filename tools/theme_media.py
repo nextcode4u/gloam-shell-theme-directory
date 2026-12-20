@@ -18,6 +18,13 @@ from theme_schema import COLORS, COMPONENTS, ICONS
 from theme_validate import inside, audio_info
 
 
+def image_pixels(image):
+    """Read pixels in row order on both the pinned Pillow and newer versions."""
+    if hasattr(image, "get_flattened_data"):
+        return image.get_flattened_data()
+    return image.getdata()
+
+
 def png(image):
     output = io.BytesIO()
     image.save(output, "PNG", optimize=True)

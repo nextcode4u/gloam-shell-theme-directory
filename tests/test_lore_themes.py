@@ -17,6 +17,7 @@ from PIL import Image, ImageColor
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
+from theme_media import image_pixels
 from lore_assets import SPECS, COMPONENTS
 from package_collection import ALL_THEMES, package
 from theme_icons import CELLS
@@ -52,7 +53,9 @@ class LoreThemeTests(unittest.TestCase):
             for suffix in ("icons", "panorama")
         )
         expected.add("source/art/lore/death-city-moon.png")
-        expected.update(path for spec in SPECS.values() for path in spec.get("art_sources", []))
+        expected.update(
+            path for spec in SPECS.values() for path in spec.get("art_sources", [])
+        )
         expected.update(
             path
             for spec in SPECS.values()
@@ -141,7 +144,7 @@ class LoreThemeTests(unittest.TestCase):
                     with Image.open(folder / "components" / f"{name}.png") as im:
                         self.assertEqual(im.size, (32, 32))
                         self.assertLessEqual(
-                            set(im.getchannel("A").getdata()), {0, 85, 170, 255}
+                            set(image_pixels(im.getchannel("A"))), {0, 85, 170, 255}
                         )
                 for name in CELLS:
                     with Image.open(folder / "icons" / f"{name}.png") as im:
@@ -169,7 +172,7 @@ class LoreThemeTests(unittest.TestCase):
     def test_generated_moon_keeps_transparency_and_native_color_details(self):
         with Image.open(ROOT / "source/art/lore/death-city-moon.png") as source:
             image = source.convert("RGBA")
-            colors = list(image.getdata())
+            colors = list(image_pixels(image))
             # Ensure real cutout alpha and preserve the characteristic yellow,
             # black eye, white teeth and red mouth details after importing art.
             self.assertEqual(image.getchannel("A").getextrema(), (0, 255))
@@ -183,7 +186,7 @@ class LoreThemeTests(unittest.TestCase):
                     sum(a > 200 and predicate(r, g, b) for r, g, b, a in colors), 50
                 )
         with Image.open(ROOT / "themes/death-city/icons/folder.png") as icon:
-            colors = list(icon.convert("RGBA").getdata())
+            colors = list(image_pixels(icon.convert("RGBA")))
             self.assertGreater(
                 sum(
                     r > 150 and g > 100 and b < 120 and a > 200 for r, g, b, a in colors
@@ -232,7 +235,7 @@ class LoreThemeTests(unittest.TestCase):
                     # A pictured checkerboard previously came back with alpha
                     # everywhere above 116. Reject such an opaque backdrop.
                     self.assertGreater(
-                        sum(a == 0 for a in alpha.getdata()),
+                        sum(a == 0 for a in image_pixels(alpha)),
                         master.width * master.height // 5,
                     )
                 for role in ("folder", "game", "application", "camera"):
@@ -256,7 +259,7 @@ class LoreThemeTests(unittest.TestCase):
             x0, y0, x1, y1 = icon.getchannel("A").getbbox()
             self.assertGreater(x1 - x0, (y1 - y0) * 1.1)
         with Image.open(ROOT / "themes/royal-cosmos/icons/config.png") as icon:
-            colors = list(icon.convert("RGBA").getdata())
+            colors = list(image_pixels(icon.convert("RGBA")))
             self.assertGreater(
                 sum(
                     r > 130 and b > 80 and b > g * 1.1 and a > 200
