@@ -4,23 +4,23 @@
   "files": [
     {
       "path": "tools/theme_builder.py",
-      "size": 24840,
-      "sha256": "b7e3b12e925de9c6ef740e8182b737b845f5f8e6c2238b5910b912ac74213863"
+      "size": 24893,
+      "sha256": "467d7c16a2c1ae31ab7f489fee87bab8d3186c65de3b443590defd58d6912a9c"
     },
     {
       "path": "tools/theme_project.py",
-      "size": 33006,
-      "sha256": "e4167f4d827a13d1744ef0f77015a527e739a970608a05f9528661227417dc8b"
+      "size": 33215,
+      "sha256": "cf0e3bbc599c21d68f1d30513b528c0f4a2ea880565651952bffdb9f0d56b7d4"
     },
     {
       "path": "tools/theme_schema.py",
-      "size": 8316,
-      "sha256": "3f6cbd9951e17364d97e8d6683086bf59e0b634454c16ecaa52b9874fc7420cc"
+      "size": 9588,
+      "sha256": "e5eb48201ea3223b92c9dfc73918e4d62fcf067ee8407ac23e9a9467d163d244"
     },
     {
       "path": "tools/theme_validate.py",
-      "size": 18497,
-      "sha256": "304acc6704e9a28e78182025fbc2a953ca8bebaec81f901afd7b546711a6f1d2"
+      "size": 19740,
+      "sha256": "be7c6eae32ea1ecc42666b52486cb40664b1049cec2538dca778fa8876535774"
     },
     {
       "path": "tools/theme_media.py",
@@ -29,8 +29,8 @@
     },
     {
       "path": "tools/theme_preview.py",
-      "size": 42210,
-      "sha256": "e363a8347d845d7eb3053466015d9af5b69df1ae946f9d4cb68310da5dbcc430"
+      "size": 43442,
+      "sha256": "f60fd4698b5a89dbd6695ba9b96bb5a18dc1f2803e29e81ec68c6c9922af88c8"
     },
     {
       "path": "tools/theme_studio/index.html",
@@ -49,8 +49,8 @@
     },
     {
       "path": "tools/theme_studio/studio.js",
-      "size": 95400,
-      "sha256": "dd0ec30afcc4ed41cac4dd8b63b55b783b993e8449e44bb922e47d71265c265b"
+      "size": 97630,
+      "sha256": "5203770b075c88cf64521ffa70d1c0f1ff6e69a003e01f2c0dbdad2195dfb9ef"
     },
     {
       "path": "tools/theme_native/__init__.py",
@@ -99,8 +99,8 @@
     },
     {
       "path": "docs/THEME_STUDIO.md",
-      "size": 18856,
-      "sha256": "f9bd322686bd269beb6ea1e57b0d257851b45740484a527e4b596cc9b3f70084"
+      "size": 19816,
+      "sha256": "b1323acec0111292a65983a2e2db72ab148963b04654595b87e00f8f82a9f92c"
     },
     {
       "path": "LICENSE",

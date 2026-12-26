@@ -26,7 +26,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 from PIL import Image
 from splash_project import atomic_write
 from theme_project import ThemeProject, MAX_FILE, recover_project
-from theme_schema import SCHEMA, PALETTES, ICONS, COMPONENTS
+from theme_schema import SCHEMA, PALETTES, ICONS, COMPONENTS, FOLDER_SLOTS
 from theme_validate import inside
 import theme_media
 import theme_preview
@@ -105,6 +105,7 @@ class Studio:
             schema=SCHEMA,
             palettes=PALETTES,
             icons=ICONS,
+            folder_slots=FOLDER_SLOTS,
             components=COMPONENTS,
             ffmpeg=bool(shutil.which("ffmpeg")),
             splash_running=self.splash_process is not None

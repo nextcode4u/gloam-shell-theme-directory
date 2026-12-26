@@ -54,7 +54,19 @@ class ThemeBrowserTests(unittest.TestCase):
                             29 if kind == "icons" else 30
                         )
                     page.locator("[data-section=icons]").click()
+                    page.get_by_label("Console", exact=True).select_option("nds")
+                    page.get_by_role(
+                        "button", name="Edit folder icon", exact=True
+                    ).click()
+                    expect(page.locator("#artboard-name")).to_contain_text("nds.png")
+                    page.get_by_role("button", name="Save artwork", exact=True).click()
+                    expect(page.locator("#artboard-name")).not_to_contain_text(
+                        "unsaved"
+                    )
                     page.locator('.slot[title="icons/folder.png"]').click()
+                    expect(page.locator("#artboard-name")).to_contain_text(
+                        "icons/folder.png"
+                    )
                     expect(page.locator("#canvas-stage")).to_be_visible()
                     page.get_by_role("button", name="Duplicate", exact=True).click()
                     expect(page.locator("#layer-list .layer")).to_have_count(2)
@@ -63,8 +75,14 @@ class ThemeBrowserTests(unittest.TestCase):
                         "unsaved"
                     )
                     page.locator('.slot[title="icons/game.png"]').click()
+                    expect(page.locator("#artboard-name")).to_contain_text(
+                        "icons/game.png"
+                    )
                     expect(page.locator("#layer-list .layer")).to_have_count(1)
                     page.locator('.slot[title="icons/folder.png"]').click()
+                    expect(page.locator("#artboard-name")).to_contain_text(
+                        "icons/folder.png"
+                    )
                     expect(page.locator("#layer-list .layer")).to_have_count(2)
                     for name in (
                         "colors",

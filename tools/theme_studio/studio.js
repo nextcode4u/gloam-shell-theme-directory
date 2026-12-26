@@ -1324,6 +1324,82 @@ function spriteInspector(host, kind) {
       ),
     ),
   );
+  if (kind === "icons") {
+    const prefix = directory + "/folders/";
+    const existing = state.assets.filter(
+      (a) => a.path.startsWith(prefix) && /\.png$/i.test(a.path),
+    );
+    const choices = [
+      ...new Set([
+        ...(state.folder_slots || []),
+        ...existing.map((a) => a.path.slice(prefix.length, -4)),
+      ]),
+    ];
+    const selected = selectedSlot.startsWith(prefix)
+      ? selectedSlot.slice(prefix.length, -4)
+      : "gba";
+    const presets = select(choices, selected);
+    const name = el("input", {
+      value: selected,
+      maxLength: 63,
+      placeholder: "Folder name",
+    });
+    presets.onchange = () => {
+      name.value = presets.value;
+    };
+    const edit = async () => {
+      const key = name.value.trim();
+      if (
+        !key ||
+        key.startsWith(".") ||
+        /[\\/:*?"<>|]/.test(key) ||
+        new TextEncoder().encode(key).length > 63 ||
+        !key.replace(/[ ._-]/g, "")
+      )
+        throw Error(
+          "Choose a folder name up to 63 bytes without path separators.",
+        );
+      const normalize = (s) =>
+        s.replace(/[ ._-]/g, "").replace(/[A-Z]/g, (c) => c.toLowerCase());
+      const file = existing.find(
+        (a) => normalize(a.path.slice(prefix.length, -4)) === normalize(key),
+      );
+      const path = file?.path || prefix + key + ".png";
+      if (!file && existing.length >= 48)
+        throw Error("Remove a folder icon before adding another.");
+      await editAsset(path, 32, 32, {
+        section: "icons",
+        key: "directory",
+        value: directory,
+      });
+      selectedSlot = path;
+      inspect();
+    };
+    const panel = group(
+      "Folder icons",
+      note(
+        "Choose a console or enter a folder name. A personal icon.png takes priority.",
+      ),
+      field("Console", presets),
+      field("Folder name", name),
+      row(
+        button("Edit folder icon", edit),
+        button("Import folder icon…", async () => {
+          await edit();
+          await importImage(
+            selectedSlot,
+            32,
+            32,
+            "icons",
+            "directory",
+            null,
+            directory,
+          );
+        }),
+      ),
+    );
+    grid.before(panel);
+  }
   renderFields(host, kind);
 }
 function generatorInspector(kind) {

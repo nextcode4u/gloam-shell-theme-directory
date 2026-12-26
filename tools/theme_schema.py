@@ -206,3 +206,43 @@ PALETTES = {
         ink="#271333",
     ),
 }
+
+# Optional per-folder sprites live outside the fixed atlas and prepared bank.
+FOLDER_ALIASES = {
+    "gameboyadvance": "gba",
+    "gameboycolor": "gbc",
+    "gameboy": "gb",
+    "nintendods": "nds",
+    "ds": "nds",
+    "supernintendo": "snes",
+    "supernintendoentertainmentsystem": "snes",
+    "superfamicom": "snes",
+    "nintendoentertainmentsystem": "nes",
+    "famicom": "nes",
+    "megadrive": "genesis",
+    "segamegadrive": "genesis",
+    "segagenesis": "genesis",
+    "segamastersystem": "sms",
+    "mastersystem": "sms",
+    "gamegear": "gg",
+    "segagamegear": "gg",
+    "commodore64": "c64",
+    "pcengine": "pce",
+    "turbografx16": "pce",
+    "neogeopocket": "ngp",
+    "wonderswan": "ws",
+    "homebrewgames": "homebrew",
+    "atari2600": "atari",
+    "amstradcpc": "cpc",
+    "nintendodsiware": "dsiware",
+    "zxspectrum": "spectrum",
+}
+FOLDER_SLOTS = "gba gb gbc nds dsiware nes snes genesis gg sms sg1000 neogeo ngp pce ws pokemonmini homebrew scummvm atari c64 colecovision cpc intellivision msx msx2 spectrum sordm5 ti99 dragon32 tandycoco tandymc10 watarasupervision".split()
+
+
+def folder_key(name):
+    return name.translate(
+        str.maketrans(
+            "ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz", " -_."
+        )
+    )

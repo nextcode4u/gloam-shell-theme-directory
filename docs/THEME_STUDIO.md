@@ -306,3 +306,11 @@ Existing themes keep their layout and explicit content preset. Older Context,
 Folder overview, Home activity and Layout only presets remain visible only when
 already used by the loaded theme; unrelated edits preserve them. New designs
 choose Theme, Neighbors or Smart.
+
+## Folder icons
+
+In **Icons → Folder icons**, choose a console or enter a folder name. Use **Edit folder icon** to draw or **Import folder icon** to start from a picture. Save your artwork. The main atlas still contains the shared icons.
+
+Studio exports up to 48 optional 32×32 PNGs in `icons/folders/` under the configured icon directory. Each PNG can be up to 64 KiB. Use `gba.png` for GBA and Game Boy Advance, `nds.png` for Nintendo DS and `genesis.png` for Mega Drive. For custom folders, use the folder name without its parent path. Gloam ignores spaces, periods, hyphens, underscores and ASCII letter case. Keep each name unique and within 63 UTF-8 bytes before the extension.
+
+The exact normalized folder name wins over a console alias. A personal browser icon or an `icon.png` inside the SD folder wins over both. Press **Clear browser icon** and remove the personal PNG to see the theme artwork. Earlier Gloam builds use the shared folder image.

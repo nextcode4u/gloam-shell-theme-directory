@@ -18,7 +18,7 @@ import zipfile
 from PIL import Image, ImageOps
 from splash_project import atomic_write
 from theme_schema import defaults, PALETTES, ICONS, COMPONENTS
-from theme_validate import inside, parse_ini, to_ini, check
+from theme_validate import inside, parse_ini, to_ini, check, folder_sprites
 
 PROJECT = "theme-project.json"
 MAX_FILE = 32 * 1024 * 1024
@@ -637,6 +637,9 @@ class ThemeProject:
                     continue
                 if key == "directory":
                     directory = inside(self.theme, value)
+                    if section == "icons":
+                        for file in folder_sprites(self.theme, value).values():
+                            names.add(f"{value}/folders/{file.name}")
                     for file in directory.glob("*.png") if directory.is_dir() else []:
                         if file.stem in (ICONS if section == "icons" else COMPONENTS):
                             names.add(file.relative_to(self.theme).as_posix())

@@ -15,13 +15,14 @@ from functools import lru_cache
 
 from PIL import Image, ImageDraw, ImageFont, ImageColor
 from theme_media import image_pixels
-from theme_schema import COLORS
-from theme_validate import inside, font_info
+from theme_schema import COLORS, FOLDER_ALIASES, folder_key
+from theme_validate import inside, font_info, folder_sprites
 
 
-def content_preview(project, top, palette, mode, selected=0):
+def content_preview(project, top, palette, mode, selected=0, folders=None):
     """Illustrative fixture for the bounded native content presets."""
     p = palette
+    folders = folders or folder_art(project)
     draw = theme_draw(project, top)
     if mode == "smart":
         mode = "folder"
@@ -33,7 +34,7 @@ def content_preview(project, top, palette, mode, selected=0):
     text(draw, (12, 31), title, p["text"], 232, size=13)
     if mode == "context":
         skin(project, top, "card-selected", (10, 51, 74, 111), p["surface"])
-        top.alpha_composite(icon(project, "folder", 40), (22, 61))
+        top.alpha_composite(folders(sample_name(selected), 40), (22, 61))
         for y, value, color in (
             (54, "Nintendo DS", p["accent"]),
             (70, "Header selects launch route", p["text"]),
@@ -70,7 +71,7 @@ def content_preview(project, top, palette, mode, selected=0):
             )
             size = min(w - 20, h - 20)
             top.alpha_composite(
-                icon(project, "folder", size),
+                folders(sample_name(max(0, selected + i - 1)), size),
                 (x + (w - size) // 2, y + (h - size) // 2),
             )
         text(
@@ -405,6 +406,35 @@ def icon(project, name, size=32):
     )
 
 
+def folder_art(project):
+    """Resolve once per preview so grid cells never rescan the icon directory."""
+    directory = project.data["config"].get("icons", {}).get("directory")
+    try:
+        slots = folder_sprites(project.theme, directory) if directory else {}
+    except (OSError, ValueError):
+        slots = {}
+
+    @lru_cache(maxsize=64)
+    def draw(path, size):
+        if path:
+            try:
+                if path.stat().st_size <= 65536:
+                    with Image.open(path) as image:
+                        if image.size == (32, 32) and image.format == "PNG":
+                            return image.convert("RGBA").resize(
+                                (size, size), Image.Resampling.NEAREST
+                            )
+            except (OSError, ValueError):
+                pass
+        return icon(project, "folder", size)
+
+    def resolve(label, size):
+        key = folder_key(label)
+        return draw(slots.get(key) or slots.get(FOLDER_ALIASES.get(key)), size)
+
+    return resolve
+
+
 def tab_highlight(project, screen, palette, box):
     """Shared tab highlight and text roles, matching draw_tab_highlight."""
     x, y, width, height = box
@@ -585,7 +615,10 @@ def grid_geometry(layout, density, labels, font, bezel):
     return columns, rows, min(pixels, space, width - 2 * bezel - 2), labels, stacked
 
 
-def browser_cards(project, screen, draw, palette, style, selected, density, labels):
+def browser_cards(
+    project, screen, draw, palette, style, selected, density, labels, folders=None
+):
+    folders = folders or folder_art(project)
     layout = project.data["config"].get("layout", {})
     size = layout.get("icon_size", "large")
     font = (draw.theme_fonts.get("ui") or ({}, 12))[1]
@@ -617,7 +650,6 @@ def browser_cards(project, screen, draw, palette, style, selected, density, labe
         if density != "3x2":
             draw.rectangle((158, 11, 171, 12), fill=size_label)
             draw.rectangle((164, 5, 165, 18), fill=size_label)
-    folder = icon(project, "folder", pixels)
     for cell in range(columns * rows):
         index = first + cell
         x, y = left + (cell % columns) * width, top + (cell // columns) * height
@@ -650,7 +682,7 @@ def browser_cards(project, screen, draw, palette, style, selected, density, labe
                 None,
                 cache,
             )
-        screen.alpha_composite(folder, (ix, iy))
+        screen.alpha_composite(folders(sample_name(index), pixels), (ix, iy))
         if style == "grid" and labels:
             inset = 5 if stacked else 4 + pixels + bezel + 2
             ty = height - font - 2 if stacked else (height - font) // 2
@@ -672,6 +704,7 @@ def render(
     labels=True,
 ):
     config = project.data["config"]
+    folders = folder_art(project)
     p = COLORS | config.get("colors", {})
     layout = config.get("layout", {})
     style = view or layout.get("view", "extended")
@@ -761,7 +794,7 @@ def render(
         text(d, (12, 93), help_text, p["text"], 232)
         text(d, (12, 147), "Preferences saved", p["muted"], 232)
     elif content not in ("theme", "layout"):
-        content_preview(project, top, p, content, selected)
+        content_preview(project, top, p, content, selected, folders)
     elif composition in ("sidebar", "sidebar_left"):
         offset = 78 if composition == "sidebar_left" else 0
         art_x, art_y = offset + 15, 53
@@ -773,7 +806,7 @@ def render(
         label_y = art_y + 104 - padding - body_height * 2 - 2
         outer = min(68, 96 - padding * 2, label_y - 2 - art_y - padding)
         top.alpha_composite(
-            icon(project, "folder", outer - 4),
+            folders(title, outer - 4),
             (art_x + (96 - outer) // 2 + 2, art_y + padding + 2),
         )
         text(d, (art_x + padding, label_y), "FOLDER", p["text"], 96 - padding * 2)
@@ -814,7 +847,7 @@ def render(
             box = (x, y, x + w, y + h)
         skin(project, top, "card", box, p["surface"])
         top.alpha_composite(
-            icon(project, "folder", size), (x + (w - size) // 2, y + (h - size) // 2)
+            folders(title, size), (x + (w - size) // 2, y + (h - size) // 2)
         )
         if composition == "scene":
             heading_height = (d.theme_fonts.get("heading") or ({}, 12))[1]
@@ -929,7 +962,7 @@ def render(
                 size=10,
             )
     elif style in ("grid", "shelf"):
-        browser_cards(project, bottom, d, p, style, selected, density, labels)
+        browser_cards(project, bottom, d, p, style, selected, density, labels, folders)
     else:
         font_height = getattr(d, "theme_fonts", {}).get("ui", ({}, 12))[1]
         text_height, text_line = browser_text_metrics(style, font_height)
@@ -948,7 +981,7 @@ def render(
             )
             if style != "list":
                 bottom.alpha_composite(
-                    icon(project, "folder", size), (14, y + (height - size) // 2)
+                    folders(label, size), (14, y + (height - size) // 2)
                 )
             x = 14 if style == "list" else 14 + size + 6
             text_y = y + (height - text_height) // 2

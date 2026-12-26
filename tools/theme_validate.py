@@ -12,7 +12,7 @@ import wave
 import zlib
 
 from PIL import Image
-from theme_schema import SCHEMA, COLORS, ICONS, COMPONENTS
+from theme_schema import SCHEMA, COLORS, ICONS, COMPONENTS, folder_key
 
 VERSION = re.compile(
     r"v(0|[1-9][0-9]{0,5})\.(0|[1-9][0-9]{0,5})\.(0|[1-9][0-9]{0,5})(?:-(?:preview|rc)\.(0|[1-9][0-9]{0,5}))?\Z"
@@ -39,6 +39,28 @@ def inside(root, relative):
         if current.is_symlink():
             raise ValueError("Linked project assets are not supported.")
     return target
+
+
+def folder_sprites(root, directory):
+    folder = inside(root, directory + "/folders")
+    if not folder.exists():
+        return {}
+    if not folder.is_dir():
+        raise ValueError("Expected a folder for console icons.")
+    result = {}
+    for file in sorted(folder.iterdir()):
+        if file.suffix.lower() != ".png":
+            continue
+        relative = f"{directory}/folders/{file.name}"
+        key = folder_key(file.stem)
+        if not key or file.name.startswith(".") or len(file.stem.encode()) > 63:
+            raise ValueError("Choose a folder name up to 63 bytes for " + relative)
+        if key in result:
+            raise ValueError("Duplicate folder icon name: " + relative)
+        if len(result) >= 48:
+            raise ValueError("A theme supports up to 48 folder icons.")
+        result[key] = inside(root, relative)
+    return result
 
 
 def parse_ini(text):
@@ -263,8 +285,11 @@ def check(root, config, metadata=None):
                 error("Invalid text: " + label)
                 continue
             kind = spec["type"]
-            if (kind == "choice" and value not in spec["choices"]
-                    and value not in spec.get("legacy_choices", {})):
+            if (
+                kind == "choice"
+                and value not in spec["choices"]
+                and value not in spec.get("legacy_choices", {})
+            ):
                 error("Unsupported option: " + label)
             if kind == "number" and (
                 not re.fullmatch("[0-9]+", value)
@@ -369,8 +394,16 @@ def check(root, config, metadata=None):
         directory = config.get(section, {}).get("directory")
         if not directory:
             continue
-        for name in names:
-            relative = directory + "/" + name + ".png"
+        paths = [directory + "/" + name + ".png" for name in names]
+        if section == "icons":
+            try:
+                paths.extend(
+                    f"{directory}/folders/{file.name}"
+                    for file in folder_sprites(root, directory).values()
+                )
+            except (ValueError, OSError) as exc:
+                error(str(exc))
+        for relative in paths:
             try:
                 file = inside(root, relative)
                 if not file.is_file():
