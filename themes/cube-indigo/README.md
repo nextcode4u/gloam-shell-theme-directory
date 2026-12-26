@@ -15,6 +15,8 @@ Use **Gloam 1.3.0 or later**. Copy the complete folder to
 Defaults: Dossier top screen, Grid browser,
 large icons and icons tabs. Includes separate screen artwork, a full
 icon/control set, paired fonts, licensed music, UI sounds and a short splash.
+Folder artwork is included for GB, GBC, GBA, Nintendo DS, DSiWare, NES, SNES, Genesis, Game Gear, Master System, Neo Geo and Homebrew. Gloam builds with folder icon support load it automatically. Older builds use the regular folder icon.
+
 Title banners and associated application icons retain priority.
 
 Choose **Startup splash → Theme** for the intro. Any button skips it;
