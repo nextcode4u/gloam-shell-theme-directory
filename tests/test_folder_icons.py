@@ -21,6 +21,26 @@ def png(size=32, color="blue"):
 
 
 class FolderIconTests(unittest.TestCase):
+    def test_console_artwork_matches_pack_palettes(self):
+        from console_folder_icons import PACKS, SLOTS, build_folders
+        import shutil
+
+        root = Path(__file__).resolve().parents[1] / "themes"
+        for pack in PACKS:
+            with self.subTest(pack=pack), tempfile.TemporaryDirectory() as tmp:
+                folder = Path(tmp)
+                shutil.copy(root / pack / "theme.ini", folder)
+                build_folders(pack, folder)
+                for slot in SLOTS:
+                    file = Path("icons/folders") / (slot + ".png")
+                    with Image.open(folder / file) as generated, Image.open(
+                        root / pack / file
+                    ) as published:
+                        self.assertEqual(published.size, (32, 32))
+                        self.assertEqual(
+                            generated.tobytes(), published.convert("RGBA").tobytes()
+                        )
+
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)

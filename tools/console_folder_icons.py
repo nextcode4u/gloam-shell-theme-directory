@@ -1,9 +1,77 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Draw original 32-pixel console emblems for the Cube and Channels packs."""
+"""Draw original 32-pixel console emblems for the bundled theme collection."""
+from configparser import ConfigParser
 from pathlib import Path
-from PIL import Image, ImageDraw
+from PIL import Image, ImageColor, ImageDraw
 
-PACKS = ("cube-indigo", "channel-board")
+PACKS = (
+    "aerial",
+    "aero-glass",
+    "aperture-chamber",
+    "beyond-the-walls",
+    "bikini-bottom",
+    "bounty-terminal",
+    "buuf",
+    "celestial-brush",
+    "channel-board",
+    "classic-ds",
+    "crystal-temple",
+    "cube-indigo",
+    "danielle-plaid",
+    "death-city",
+    "deep-sea-observatory",
+    "deoxys-signal",
+    "desktop-98",
+    "digital-circus",
+    "dragon-radar",
+    "dreamcast-spiral",
+    "egadd-lab",
+    "evening-post",
+    "fallen-human",
+    "folio",
+    "forest-journal",
+    "four-nations",
+    "grand-line-charts",
+    "great-sea",
+    "green-hill",
+    "half-blood",
+    "happy-hotel",
+    "harbor-39",
+    "heart-tide",
+    "hidden-leaf",
+    "homebrew-water",
+    "ink-exchange",
+    "koi",
+    "land-of-ooo",
+    "luna",
+    "maple-moon",
+    "mega-drive",
+    "midnight-calling",
+    "midnight-channel",
+    "midnight-wave",
+    "mockingjay",
+    "moonlight-letters",
+    "morrow",
+    "nerv-interface",
+    "night-shift",
+    "overworld",
+    "phosphor",
+    "pokedex",
+    "portal-terminal",
+    "rainy-night-stop",
+    "relay-bay",
+    "royal-cosmos",
+    "saturn-orbit",
+    "slate",
+    "stained-glass",
+    "state-alchemist",
+    "synthwave",
+    "teto-cafe",
+    "tidal",
+    "time-vortex",
+    "vesper",
+    "y2k-bubble",
+)
 SLOTS = (
     "gba",
     "nds",
@@ -20,7 +88,33 @@ SLOTS = (
 )
 
 
-def emblem(pack, slot):
+def palette(folder):
+    config = ConfigParser(interpolation=None)
+    config.read(folder / "theme.ini", encoding="utf-8-sig")
+    colors = config["colors"]
+    accent, surface, line = [
+        ImageColor.getrgb(colors[key]) for key in ("accent", "surface", "line")
+    ]
+
+    def mix(a, b, weight):
+        return tuple(round(u * (1 - weight) + v * weight) for u, v in zip(a, b))
+
+    # Keep dark outlines and highlights legible on both light and dark surfaces.
+    black, white = (8, 10, 20), (255, 255, 250)
+    edge = mix(surface, black, 0.85)
+    base = mix(mix(line, accent, 0.55), white, 0.26)
+    return (
+        edge,
+        mix(base, edge, 0.42),
+        base,
+        mix(base, white, 0.73),
+        white,
+        mix(accent, edge, 0.74),
+        accent,
+    )
+
+
+def emblem(pack, slot, colors=None):
     cube = pack == "cube-indigo"
     image = Image.new("RGBA", (32, 32))
     d = ImageDraw.Draw(image)
@@ -37,6 +131,8 @@ def emblem(pack, slot):
             "#00cefa",
         )
     )
+    if colors:
+        edge, shade, base, rim, white, dark, accent = colors
     cyan, red, green = "#55e5fb", "#fa5876", "#42d3a0"
 
     def shell(box, radius, fill=base):
@@ -213,8 +309,9 @@ def build_folders(theme, folder):
         return
     target = folder / "icons" / "folders"
     target.mkdir(exist_ok=True, parents=True)
+    colors = None if theme in ("cube-indigo", "channel-board") else palette(folder)
     for slot in SLOTS:
-        emblem(theme, slot).save(target / (slot + ".png"), optimize=True)
+        emblem(theme, slot, colors).save(target / (slot + ".png"), optimize=True)
 
 
 if __name__ == "__main__":

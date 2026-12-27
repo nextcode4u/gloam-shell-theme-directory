@@ -282,7 +282,6 @@ def build(theme, gloam, download=False):
     music = json.loads((ROOT / "config/theme-music.json").read_text())["themes"][theme]
     verify_music(folder / "sounds/loop.wav", music)
     artwork(theme, folder)
-    build_folders(theme, folder)
     for name in COMPONENTS:
         image = skin(theme, name) if name in COMPONENTS[:10] else control(theme, name)
         image.save(folder / "components" / f"{name}.png", optimize=True)
@@ -296,6 +295,7 @@ def build(theme, gloam, download=False):
         )
     with (folder / "theme.ini").open("w") as f:
         configuration(theme).write(f, space_around_delimiters=False)
+    build_folders(theme, folder)
     packer = load_tool(gloam / "tools/pack_theme_font.py", "console_font_packer")
     notes = prepare_fonts(
         theme, folder, packer, {}, Path("/usr/share/fonts/truetype/dejavu"), download
