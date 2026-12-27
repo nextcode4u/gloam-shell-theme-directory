@@ -1344,8 +1344,38 @@ function spriteInspector(host, kind) {
       maxLength: 63,
       placeholder: "Folder name",
     });
+    const normalize = (s) =>
+      s.replace(/[ ._-]/g, "").replace(/[A-Z]/g, (c) => c.toLowerCase());
+    const match = (key) =>
+      existing.find((a) => normalize(a.path.slice(prefix.length, -4)) === key);
+    const preview = el("div", { id: "folder-preview" });
+    const updatePreview = () => {
+      const key = normalize(name.value.trim());
+      const alias = state.folder_aliases?.[key];
+      const icon =
+        match(key) ||
+        (typeof alias === "string" && match(alias)) ||
+        state.assets.find((a) => a.path === directory + "/folder.png");
+      if (!icon) {
+        preview.replaceChildren(note("Uses the built-in folder icon."));
+        return;
+      }
+      preview.replaceChildren(
+        el("img", {
+          src: assetUrl(icon.path),
+          alt: "Folder icon preview",
+          width: 64,
+          height: 64,
+          style: "image-rendering:pixelated",
+        }),
+        note(icon.path),
+      );
+    };
+    name.oninput = updatePreview;
+    updatePreview();
     presets.onchange = () => {
       name.value = presets.value;
+      updatePreview();
     };
     const edit = async () => {
       const key = name.value.trim();
@@ -1359,11 +1389,7 @@ function spriteInspector(host, kind) {
         throw Error(
           "Choose a folder name up to 63 bytes without path separators.",
         );
-      const normalize = (s) =>
-        s.replace(/[ ._-]/g, "").replace(/[A-Z]/g, (c) => c.toLowerCase());
-      const file = existing.find(
-        (a) => normalize(a.path.slice(prefix.length, -4)) === normalize(key),
-      );
+      const file = match(normalize(key));
       const path = file?.path || prefix + key + ".png";
       if (!file && existing.length >= 48)
         throw Error("Remove a folder icon before adding another.");
@@ -1382,6 +1408,7 @@ function spriteInspector(host, kind) {
       ),
       field("Console", presets),
       field("Folder name", name),
+      preview,
       row(
         button("Edit folder icon", edit),
         button("Import folder icon…", async () => {

@@ -4,8 +4,8 @@
   "files": [
     {
       "path": "tools/theme_builder.py",
-      "size": 24893,
-      "sha256": "467d7c16a2c1ae31ab7f489fee87bab8d3186c65de3b443590defd58d6912a9c"
+      "size": 24952,
+      "sha256": "745b9d6846de46320668fa5dcef6245dc988fe189022c8d81d015ae7dab5c9ca"
     },
     {
       "path": "tools/theme_project.py",
@@ -49,8 +49,8 @@
     },
     {
       "path": "tools/theme_studio/studio.js",
-      "size": 97630,
-      "sha256": "5203770b075c88cf64521ffa70d1c0f1ff6e69a003e01f2c0dbdad2195dfb9ef"
+      "size": 98486,
+      "sha256": "8c6fcf778e24bbcee84a2bbe2c0779e6d3cdb99104a414f05e3d8bb185723a88"
     },
     {
       "path": "tools/theme_native/__init__.py",

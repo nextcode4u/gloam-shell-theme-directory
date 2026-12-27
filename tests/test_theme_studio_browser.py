@@ -55,6 +55,8 @@ class ThemeBrowserTests(unittest.TestCase):
                         )
                     page.locator("[data-section=icons]").click()
                     page.get_by_label("Console", exact=True).select_option("nds")
+                    preview = page.locator("#folder-preview")
+                    expect(preview).to_contain_text("icons/folder.png")
                     page.get_by_role(
                         "button", name="Edit folder icon", exact=True
                     ).click()
@@ -63,6 +65,10 @@ class ThemeBrowserTests(unittest.TestCase):
                     expect(page.locator("#artboard-name")).not_to_contain_text(
                         "unsaved"
                     )
+                    page.get_by_label("Folder name", exact=True).fill("Nintendo DS")
+                    expect(preview).to_contain_text("folders/nds.png")
+                    page.get_by_label("Folder name", exact=True).fill("Unknown")
+                    expect(preview).to_contain_text("icons/folder.png")
                     page.locator('.slot[title="icons/folder.png"]').click()
                     expect(page.locator("#artboard-name")).to_contain_text(
                         "icons/folder.png"
