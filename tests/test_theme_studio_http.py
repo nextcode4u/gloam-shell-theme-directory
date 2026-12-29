@@ -60,6 +60,27 @@ class ThemeStudioHttpTests(unittest.TestCase):
         with self.assertRaises(HTTPError):
             urlopen(self.base + "/api/asset?path=../secret&token=" + self.server.token)
 
+    def test_live_backdrops_are_reused_without_trails_and_invalidated_by_edits(self):
+        def live(selected):
+            with urlopen(
+                f"{self.base}/api/preview?token={self.server.token}&live=1&selected={selected}"
+            ) as result:
+                frame = json.load(result)
+            self.assertEqual(frame["selected"], selected)
+            return base64.b64decode(frame["image"])
+
+        first = live(0)
+        screens = tuple(self.server.studio.backdrops)
+        self.assertEqual(len(screens), 2)
+        self.assertNotEqual(first, live(1))
+        self.assertEqual(first, live(0))
+        self.assertIs(screens[0], self.server.studio.backdrops[0])
+        self.request("field", dict(section="colors", key="background", value="#123456"))
+        self.assertEqual(self.server.studio.backdrops, [])
+        self.assertNotEqual(first, live(0))
+        self.request("undo")
+        self.assertEqual(first, live(0))
+
     def test_editable_layers_survive_a_new_server(self):
         data = (
             "data:image/png;base64,"

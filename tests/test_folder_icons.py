@@ -88,3 +88,70 @@ class FolderIconTests(unittest.TestCase):
     def test_folder_only_pack(self):
         with zipfile.ZipFile(self.p.export()) as z:
             self.assertTrue(any(f.endswith("folders/nds.png") for f in z.namelist()))
+
+    def test_folder_set_undo_alias_priority_and_export(self):
+        p = self.p
+        p.add_folder_icons(
+            [("Nintendo DS.png", png(color="green")), ("任天堂.PNG", png())]
+        )
+        self.assertEqual(
+            folder_art(p)("nintendo-ds", 32).getpixel((0, 0)), (0, 128, 0, 255)
+        )
+        p.undo()
+        self.assertEqual(list(folder_sprites(p.theme, "symbols")), ["nds"])
+        self.assertEqual(
+            folder_art(p)("Nintendo DS", 32).getpixel((0, 0)), (0, 0, 255, 255)
+        )
+        p.undo(redo=True)
+        with zipfile.ZipFile(p.export()) as z:
+            self.assertTrue(
+                any(f.endswith("/symbols/folders/任天堂.PNG") for f in z.namelist())
+            )
+
+    def test_batch_rejects_all_before_writing(self):
+        p = self.p
+        for name, data in [
+            ("n-D.s.png", png()),
+            ("bad.png", png(33)),
+            ("x.png", b"no"),
+            ("../bad.png", png()),
+            ("a" * 64 + ".png", png()),
+            ("folder.png", png()),
+            ("bad.png", bytes(65537)),
+        ]:
+            with self.assertRaises(ValueError):
+                p.add_folder_icons([("folder.png", png()), (name, data)])
+            self.assertEqual(list(folder_sprites(p.theme, "symbols")), ["nds"])
+        p.add_folder_icons([(str(i) + ".png", png()) for i in range(47)])
+        with self.assertRaisesRegex(ValueError, "48"):
+            p.add_folder_icons([("last.png", png())])
+        self.assertEqual(len(folder_sprites(p.theme, "symbols")), 48)
+
+    def test_live_renderer(self):
+        for style in ("list", "index", "classic", "extended", "shelf", "grid"):
+            for density in (
+                ["3x2", "4x3", "6x4", "8x5", "10x6"] if style == "grid" else [""]
+            ):
+                info = {}
+                pixels = render(
+                    self.p,
+                    view=style,
+                    density=density,
+                    folder="Nintendo DS",
+                    selected=0,
+                    targets=info,
+                )
+                self.assertEqual(info["title"], "Nintendo DS")
+                self.assertEqual(
+                    info["columns"], int(density.split("x")[0]) if density else 1
+                )
+                self.assertTrue(any(cell[0] == 0 for cell in info["cells"]))
+                if style in ("classic", "extended", "grid", "shelf"):
+                    self.assertIn(
+                        (0, 0, 255), set(pixels.crop((0, 204, 256, 396)).getdata())
+                    )
+                self.assertIn((0, 0, 255), set(pixels.crop((0, 0, 256, 192)).getdata()))
+                for i, x, y, r, b in info["cells"]:
+                    self.assertTrue(
+                        0 <= x < r <= 256 and 0 <= y < b <= 192 and i <= info["limit"]
+                    )
