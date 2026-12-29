@@ -126,7 +126,19 @@
               >Focus
               <input id="selected" type="number" min="0" max="5" value="1"
             /></label>
+            <button id="play-toggle" aria-pressed="false" title="Try this theme with sample folders and settings">▶ Play</button>
             <button id="reset-preview" title="Restore the theme view, labels, focus and zoom without changing the theme">Reset preview</button>
+          </div>
+          <div id="play-controls" class="hidden" role="group" aria-label="Live preview controls">
+            <select id="play-folder" aria-label="Try folder artwork"></select>
+            <button data-play="left" aria-label="Move left">←</button>
+            <button data-play="up" aria-label="Move up">↑</button>
+            <button data-play="down" aria-label="Move down">↓</button>
+            <button data-play="right" aria-label="Move right">→</button>
+            <button id="play-open" data-play="open">A Open</button>
+            <button id="play-back" data-play="back">B Back</button>
+            <button id="play-settings" data-play="settings">Settings</button>
+            <output id="play-title" aria-live="polite"></output>
           </div>
           <div
             id="preview-viewport"
@@ -136,7 +148,7 @@
             aria-describedby="preview-pan-hint"
           >
             <div class="preview-plane">
-              <div class="device">
+              <div class="device"><div class="screen-stack">
                 <img
                   id="preview"
                   width="512"
@@ -144,6 +156,10 @@
                   draggable="false"
                   alt="Top and bottom screen authoring preview"
                 />
+                <img id="play-accent" alt="" hidden />
+                <span id="play-gleam" hidden></span>
+                <span id="play-highlight"></span>
+              </div>
               </div>
             </div>
           </div>

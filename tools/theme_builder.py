@@ -26,7 +26,14 @@ from urllib.parse import parse_qs, unquote, urlsplit
 from PIL import Image
 from splash_project import atomic_write
 from theme_project import ThemeProject, MAX_FILE, recover_project
-from theme_schema import SCHEMA, PALETTES, ICONS, COMPONENTS, FOLDER_SLOTS, FOLDER_ALIASES
+from theme_schema import (
+    SCHEMA,
+    PALETTES,
+    ICONS,
+    COMPONENTS,
+    FOLDER_SLOTS,
+    FOLDER_ALIASES,
+)
 from theme_validate import inside
 import theme_media
 import theme_preview
@@ -97,6 +104,7 @@ def decode(value):
 class Studio:
     def __init__(self, workspace):
         self.project = ThemeProject(workspace)
+        self.backdrops = []
         self.lock = threading.RLock()
         self.splash_process = None
 
@@ -114,6 +122,9 @@ class Studio:
         )
 
     def action(self, action, request):
+        # Reuse only the two unmarked screens between navigation requests.
+        # Even undo, reload and workspace changes invalidate this pair.
+        self.backdrops.clear()
         p = self.project
         result = None
         if action == "state":
@@ -258,6 +269,13 @@ class Studio:
         elif action == "generate":
             result = theme_media.generate_set(
                 p, request["kind"], request.get("options", {})
+            )
+        elif action == "folder-icons":
+            files = request.get("files")
+            if not isinstance(files, list) or not 1 <= len(files) <= 48:
+                raise ValueError("Choose 1–48 folder icons.")
+            result = p.add_folder_icons(
+                (item["name"], decode(item["data"])) for item in files
             )
         elif action == "atlas":
             result = theme_media.atlas_import(
@@ -483,6 +501,7 @@ class Handler(BaseHTTPRequestHandler):
                 if name == "/api/state":
                     self.send(self.server.studio.state())
                 elif name == "/api/preview":
+                    targets = {} if query.get("live") == ["1"] else None
                     image = theme_preview.render(
                         p,
                         query.get("sample", ["browser"])[0],
@@ -491,8 +510,25 @@ class Handler(BaseHTTPRequestHandler):
                         query.get("guides", ["0"])[0] == "1",
                         density=query.get("density", [""])[0],
                         labels=query.get("labels", ["1"])[0] != "0",
+                        folder=query.get("folder", [""])[0],
+                        parent=query.get("parent", [""])[0],
+                        targets=targets,
+                        backdrops=(
+                            self.server.studio.backdrops
+                            if targets is not None
+                            else None
+                        ),
                     )
-                    self.send(theme_media.png(image), "image/png")
+                    if targets is None:
+                        self.send(theme_media.png(image), "image/png")
+                    else:
+                        # Favor latency over package compression on the loopback preview.
+                        buf = io.BytesIO()
+                        image.save(buf, "PNG", compress_level=1)
+                        targets["image"] = base64.b64encode(buf.getvalue()).decode(
+                            "ascii"
+                        )
+                        self.send(targets)
                 elif name == "/api/motion-preview":
                     self.send(
                         theme_preview.motion_preview(

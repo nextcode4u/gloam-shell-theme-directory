@@ -260,6 +260,9 @@ function el(tag, attrs = {}, ...children) {
   return node;
 }
 const BUTTON_HELP = {
+  "Add PNG set…": "Add several named 32×32 PNG icons together. Existing assignments are protected.",
+  "Try on screens": "Show this name and its matching artwork in the sample browser.",
+  "Remove folder icon": "Remove the exact folder assignment. Console aliases and the default icon stay available.",
   "Generate texture…":
     "Create a paper, linen, glass, metal, wood, flat-color or gradient image with adjustable colors, grain and edges. Generating replaces this asset; it is not an overlay on the existing image.",
   "Edit / draw":
@@ -468,6 +471,7 @@ async function api(action, data = {}, refresh = true) {
     "material",
     "generate",
     "atlas",
+    "folder-icons",
     "remove",
     "copy",
     "upload",
@@ -590,6 +594,7 @@ function updateShell() {
   $("error-count").textContent = checkSummary();
 }
 function resetPreview() {
+  setPlay(false);
   $("sample").value = "browser";
   $("preview-view").value = "";
   $("preview-density").value = "";
@@ -605,45 +610,330 @@ $("reset-preview").onclick = () => {
 };
 function syncPreviewControls() {
   const settings = $("sample").value === "settings";
-  const view = $("preview-view").value || state.config.layout?.view || "extended";
+  const view =
+    $("preview-view").value || state.config.layout?.view || "extended";
   const grid = !settings && view === "grid";
   const density = grid ? $("preview-density").value : "";
   $("preview-density-field").classList.toggle("hidden", !grid);
-  $("preview-labels-field").classList.toggle("hidden", !grid && (settings || view !== "shelf"));
+  $("preview-labels-field").classList.toggle(
+    "hidden",
+    !grid && (settings || view !== "shelf"),
+  );
   $("preview-labels").disabled = ["8x5", "10x6"].includes(density);
   const focus = $("selected");
-  const limit = settings ? 4 : grid ? 59 : 5;
+  const limit = settings
+    ? 4
+    : grid
+      ? 59
+      : play.active && play.folder && !play.parent
+        ? 48
+        : 5;
   focus.max = limit;
-  focus.value = Math.max(0, Math.min(limit, Math.trunc(Number(focus.value) || 0)));
+  focus.value = Math.max(
+    0,
+    Math.min(limit, Math.trunc(Number(focus.value) || 0)),
+  );
+}
+
+// The renderer supplies the actual row and card bounds, including scrolled grids.
+const play = {
+  active: false,
+  frame: null,
+  request: 0,
+  parent: "",
+  folder: "",
+  rootIndex: 0,
+  browserIndex: 0,
+  pending: null,
+};
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+function setPlay(active) {
+  play.active = active;
+  play.frame = null;
+  play.lastCell = null;
+  play.request++;
+  play.pending?.abort();
+  play.pending = play.queued = null;
+  play.rootIndex = play.browserIndex = 0;
+  play.parent = "";
+  play.folder = "";
+  $("play-toggle").textContent = active ? "Stop preview" : "▶ Play";
+  $("play-toggle").setAttribute("aria-pressed", String(active));
+  $("play-controls").classList.toggle("hidden", !active);
+  $("preview-viewport").classList.toggle("playing", active);
+  $("preview-pan-hint").classList.toggle("hidden", active);
+  $("play-accent").removeAttribute("src");
+  $("play-gleam").hidden = true;
+  for (const id of ["play-highlight", "play-gleam"])
+    $(id)
+      .getAnimations()
+      .forEach((a) => a.cancel());
+  $("play-title").textContent = "";
+  $("preview-loading").textContent = "";
+  requestAnimationFrame(() => applyPreviewZoom());
+}
+function setPlayFolder(name) {
+  play.folder = name;
+  play.parent = "";
+  $("sample").value = "browser";
+  $("selected").value = "0";
+  refreshPreview();
+  $("preview-viewport").focus({ preventScroll: true });
+}
+function playControls() {
+  const prefix = (state.config.icons?.directory || "icons") + "/folders/";
+  const slots = state.assets
+    .filter((a) => a.path.startsWith(prefix) && /\.png$/i.test(a.path))
+    .map((a) => a.path.slice(prefix.length, -4));
+  const picker = $("play-folder");
+  const names = [...new Set([play.folder, ...slots].filter(Boolean))];
+  if (picker.dataset.entries !== JSON.stringify(names)) {
+    picker.replaceChildren(
+      new Option("Sample folders", ""),
+      ...names.map((n) => new Option(n, n)),
+    );
+    picker.dataset.entries = JSON.stringify(names);
+  }
+  picker.value = play.folder;
+  picker.classList.toggle("hidden", !names.length);
+  const settings = $("sample").value === "settings";
+  $("play-open").disabled = settings || !!play.parent;
+  $("play-back").disabled = !settings && !play.parent;
+  $("play-settings").disabled = settings;
+  const accent = $("play-accent");
+  const src = state.config.motion?.ambient
+    ? url("/api/motion-preview", {
+        kind: "overlay",
+        play: reduceMotion.matches ? "0" : "1",
+      })
+    : "";
+  if (src && accent.getAttribute("src") !== src) {
+    accent.hidden = false;
+    accent.src = src;
+  } else if (!src) accent.removeAttribute("src");
+}
+$("play-accent").onerror = () => ($("play-accent").hidden = true);
+reduceMotion.onchange = () => {
+  if (!play.active) return;
+  for (const id of ["play-highlight", "play-gleam"])
+    $(id)
+      .getAnimations()
+      .forEach((a) => a.cancel());
+  playControls();
+};
+async function liveFrame(params, request) {
+  // A renderer already working on a frame cannot be stopped by canceling fetch.
+  // Keep only the newest repeat while that frame finishes.
+  if (play.pending) {
+    play.queued = { params, request };
+    return;
+  }
+  playControls();
+  const controller = new AbortController();
+  play.pending = controller;
+  try {
+    const response = await fetch(
+      url("/api/preview", {
+        ...params,
+        live: "1",
+        folder: play.folder,
+        parent: play.parent,
+      }),
+      { signal: controller.signal },
+    );
+    const frame = await response.json();
+    if (request !== play.request) return;
+    if (!response.ok) throw Error(frame.error || "Preview failed");
+    const image = $("preview");
+    image.onload = () => {
+      if (request !== play.request) return;
+      play.frame = frame;
+      image.dataset.columns = frame.columns;
+      $("selected").max = frame.limit;
+      $("selected").value = frame.selected;
+      $("preview-loading").textContent = "";
+      $("play-title").textContent = frame.title;
+      $("preview-caption").textContent =
+        "Arrows move · Enter opens · Backspace returns · S settings · Esc stops";
+      const hit = frame.cells.find((cell) => cell[0] === frame.selected);
+      if (!hit || reduceMotion.matches) return;
+      if (
+        play.lastCell &&
+        play.lastCell.index !== frame.selected &&
+        params.sample === play.lastCell.sample
+      ) {
+        const [, x, y, r, b] = hit,
+          flash = $("play-highlight");
+        Object.assign(flash.style, {
+          left: (x / 256) * 100 + "%",
+          top: ((204 + y) / 396) * 100 + "%",
+          width: ((r - x) / 256) * 100 + "%",
+          height: ((b - y) / 396) * 100 + "%",
+          borderColor: state.config.colors?.accent || "#fff",
+        });
+        flash.getAnimations().forEach((a) => a.cancel());
+        flash.animate(
+          [
+            { transform: "scale(0.94)", opacity: 0.8 },
+            { transform: "scale(1)", opacity: 0 },
+          ],
+          155,
+        );
+      }
+      play.lastCell = { index: frame.selected, sample: params.sample };
+      if (state.config.motion?.focus === "pulse") {
+        const [, x, y, , bottom] = hit,
+          gleam = $("play-gleam");
+        gleam.hidden = false;
+        Object.assign(gleam.style, {
+          left: ((x + 2) / 256) * 100 + "%",
+          top: ((204 + y + 3) / 396) * 100 + "%",
+          height: ((bottom - y - 6) / 396) * 100 + "%",
+          backgroundColor: state.config.colors?.accent || "#fff",
+        });
+        gleam.getAnimations().forEach((a) => a.cancel());
+        gleam.animate(
+          [{ opacity: 0.67 }, { opacity: 0.33, offset: 1 / 3 }, { opacity: 0 }],
+          200,
+        );
+      }
+    };
+    image.src = "data:image/png;base64," + frame.image;
+  } catch (err) {
+    if (request === play.request && err.name !== "AbortError")
+      $("preview-loading").textContent = err.message;
+  } finally {
+    if (play.pending === controller) {
+      const queued = play.queued;
+      play.pending = play.queued = null;
+      if (queued && queued.request === play.request)
+        liveFrame(queued.params, queued.request);
+    }
+  }
+}
+function playAction(action) {
+  if (!play.active) return;
+  const sample = $("sample"),
+    focus = $("selected"),
+    settings = sample.value === "settings";
+  const index = Number(focus.value),
+    frame = play.frame;
+  if (action === "settings" && !settings) {
+    play.browserIndex = index;
+    sample.value = "settings";
+    focus.value = 0;
+  } else if (action === "back" && settings) {
+    sample.value = "browser";
+    focus.value = play.browserIndex;
+  } else if (action === "back" && play.parent) {
+    play.parent = "";
+    focus.value = play.rootIndex;
+  } else if (
+    action === "open" &&
+    !settings &&
+    !play.parent &&
+    frame?.selected === index &&
+    $("preview").dataset.columns
+  ) {
+    play.rootIndex = index;
+    play.parent = frame.title;
+    focus.value = 0;
+  } else {
+    const step = settings ? 1 : frame?.columns || 1;
+    const delta = { left: -1, right: 1, up: -step, down: step }[action];
+    if (!delta) return;
+    const next = Math.max(0, Math.min(Number(focus.max), index + delta));
+    if (next === index) return;
+    focus.value = next;
+  }
+  refreshPreview();
+}
+function tapPreview(e) {
+  const r = $("preview").getBoundingClientRect();
+  const x = ((e.clientX - r.left) * 256) / r.width,
+    y = ((e.clientY - r.top) * 396) / r.height - 204;
+  const frame = play.frame;
+  if (
+    !frame ||
+    !$("preview").dataset.columns ||
+    y < 0 ||
+    y >= 192 ||
+    x < 0 ||
+    x >= 256
+  )
+    return;
+  if (y < 23 && $("sample").value === "browser") {
+    if (x >= 184) return playAction("settings");
+    if (frame.style === "grid" && x >= 128 && x < 176) {
+      const density = $("preview-density");
+      const sizes = ["3x2", "4x3", "6x4", "8x5", "10x6"];
+      let i = sizes.indexOf(density.value);
+      if (i < 0) i = sizes.findIndex((s) => s.startsWith(frame.columns + "x"));
+      density.value = sizes[Math.max(0, Math.min(4, i + (x < 152 ? 1 : -1)))];
+      refreshPreview();
+    }
+    return;
+  }
+  const cell = frame.cells.find(
+    ([, l, t, r, b]) => x >= l && x < r && y >= t && y < b,
+  );
+  if (!cell) return;
+  if (cell[0] === Number($("selected").value)) return playAction("open");
+  $("selected").value = cell[0];
+  refreshPreview();
+}
+$("play-toggle").onclick = () => {
+  setPlay(!play.active);
+  refreshPreview();
+  $("preview-viewport").focus({ preventScroll: true });
+};
+$("play-folder").onchange = (e) => setPlayFolder(e.target.value);
+for (const b of document.querySelectorAll("[data-play]")) {
+  b.onclick = () => {
+    playAction(b.dataset.play);
+    $("preview-viewport").focus({ preventScroll: true });
+  };
 }
 
 function refreshPreview() {
+  const request = ++play.request;
+  delete $("preview").dataset.columns;
   clearTimeout(previewTimer);
-  previewTimer = setTimeout(() => {
-    if (!state) return;
-    syncPreviewControls();
-    $("native-preview-back").classList.add("hidden");
-    $("preview-caption").textContent =
-      "256 × 192 · authoring preview · validate on the console";
-    $("preview-loading").textContent = "Preparing preview…";
-    const image = $("preview");
-    image.onload = () => ($("preview-loading").textContent = "");
-    image.onerror = () =>
-      ($("preview-loading").textContent =
-        "Preview unavailable — check theme values.");
-    image.src = url("/api/preview", {
-      sample: $("sample").value,
-      view: $("preview-view").value,
-      selected: $("selected").value,
-      density: $("preview-density").value,
-      labels: $("preview-labels").checked ? "1" : "0",
-      guides: $("guides").checked ? "1" : "0",
-    });
-  }, 180);
+  previewTimer = setTimeout(
+    () => {
+      if (!state) return;
+      syncPreviewControls();
+      $("native-preview-back").classList.add("hidden");
+      $("preview-caption").textContent =
+        "256 × 192 · authoring preview · validate on the console";
+      if (!play.active || !play.frame)
+        $("preview-loading").textContent = "Preparing preview…";
+      const image = $("preview");
+      image.onload = () => ($("preview-loading").textContent = "");
+      image.onerror = () =>
+        ($("preview-loading").textContent =
+          "Preview unavailable — check theme values.");
+      const params = {
+        sample: $("sample").value,
+        view: $("preview-view").value,
+        selected: $("selected").value,
+        density: $("preview-density").value,
+        labels: $("preview-labels").checked ? "1" : "0",
+        guides: $("guides").checked ? "1" : "0",
+      };
+      if (play.active) liveFrame(params, request);
+      else image.src = url("/api/preview", params);
+    },
+    play.active ? 0 : 180,
+  );
 }
 function setStage(name, remember = true) {
   if (name !== activeStage && remember) rememberNavigation();
   if (name !== activeStage) stopMedia();
+  if (name !== "preview" && play.active) {
+    setPlay(false);
+    refreshPreview();
+  }
   activeStage = name;
   for (const item of ["preview", "canvas", "assets"])
     $(item + "-stage").classList.toggle("hidden", item !== name);
@@ -714,13 +1004,14 @@ function select(values, value) {
 async function pick(kind, title) {
   return await api("choose", { kind, title }, false);
 }
-async function upload(accept) {
+async function upload(accept, multiple = false) {
   return new Promise((resolve) => {
     const input = $("file-picker");
     input.value = "";
     input.accept = accept;
+    input.multiple = multiple;
     input.oncancel = () => resolve(null);
-    input.onchange = () => resolve(input.files[0] || null);
+    input.onchange = () => resolve(multiple ? [...input.files] : input.files[0] || null);
     input.click();
   });
 }
@@ -1349,11 +1640,18 @@ function spriteInspector(host, kind) {
     const match = (key) =>
       existing.find((a) => normalize(a.path.slice(prefix.length, -4)) === key);
     const preview = el("div", { id: "folder-preview" });
+    const remove = button("Remove folder icon", async () => {
+      const file = match(normalize(name.value.trim()));
+      if (!file || !confirm("Remove " + file.path + "?")) return;
+      await api("remove", { path: file.path });
+    });
     const updatePreview = () => {
       const key = normalize(name.value.trim());
       const alias = state.folder_aliases?.[key];
+      const direct = match(key);
+      remove.disabled = !direct;
       const icon =
-        match(key) ||
+        direct ||
         (typeof alias === "string" && match(alias)) ||
         state.assets.find((a) => a.path === directory + "/folder.png");
       if (!icon) {
@@ -1369,6 +1667,13 @@ function spriteInspector(host, kind) {
           style: "image-rendering:pixelated",
         }),
         note(icon.path),
+        note(
+          direct
+            ? "Exact match"
+            : icon.path.startsWith(prefix)
+              ? "Console alias. Editing this name creates a separate override."
+              : "Default folder artwork",
+        ),
       );
     };
     name.oninput = updatePreview;
@@ -1377,7 +1682,7 @@ function spriteInspector(host, kind) {
       name.value = presets.value;
       updatePreview();
     };
-    const edit = async () => {
+    const folderPath = () => {
       const key = name.value.trim();
       if (
         !key ||
@@ -1393,6 +1698,10 @@ function spriteInspector(host, kind) {
       const path = file?.path || prefix + key + ".png";
       if (!file && existing.length >= 48)
         throw Error("Remove a folder icon before adding another.");
+      return path;
+    };
+    const edit = async () => {
+      const path = folderPath();
       await editAsset(path, 32, 32, {
         section: "icons",
         key: "directory",
@@ -1406,15 +1715,50 @@ function spriteInspector(host, kind) {
       note(
         "Choose a console or enter a folder name. A personal icon.png takes priority.",
       ),
+      row(
+        el("span", { text: existing.length + " / 48 assigned" }),
+        button("Add PNG set…", async () => {
+          const epoch = navigationEpoch;
+          const files = await upload(".png", true);
+          if (!files?.length) return;
+          if (files.length + existing.length > 48)
+            throw Error("A theme supports up to 48 folder icons.");
+          const images = [];
+          for (const file of files) {
+            if (file.size > 65536) throw Error(file.name + " exceeds 64 KiB.");
+            images.push({ name: file.name, data: await fileData(file) });
+          }
+          if (epoch !== navigationEpoch) return;
+          const paths = await api("folder-icons", { files: images });
+          if (epoch !== navigationEpoch) return;
+          selectedSlot = paths[0];
+          inspect();
+          toast(paths.length + " folder icons added. Undo removes this set.");
+        }),
+      ),
       field("Console", presets),
       field("Folder name", name),
       preview,
       row(
+        button("Try on screens", async () => {
+          const label = name.value.trim();
+          if (
+            !label ||
+            /[\\/\x00-\x1f]/.test(label) ||
+            new TextEncoder().encode(label).length > 63
+          )
+            throw Error("Use a single folder name up to 63 bytes.");
+          if (activeStage === "canvas") await settleEdits(true, false);
+          setStage("preview");
+          setPlay(true);
+          setPlayFolder(label);
+        }),
         button("Edit folder icon", edit),
+        remove,
         button("Import folder icon…", async () => {
-          await edit();
+          const path = folderPath();
           await importImage(
-            selectedSlot,
+            path,
             32,
             32,
             "icons",
@@ -1662,6 +2006,10 @@ async function importImage(
               ? { section: bindSection, key, value: bindingValue ?? path }
               : null,
           );
+          if (bindSection === "icons" && path.startsWith(bindingValue + "/folders/")) {
+            selectedSlot = path;
+            inspect();
+          }
         },
         true,
       ),
@@ -2081,6 +2429,7 @@ function publishInspector(host) {
           return;
         }
         rememberNavigation(previous);
+        setPlay(false);
         clearTimeout(previewTimer);
         $("native-preview-back").classList.remove("hidden");
         $("preview-caption").textContent =
@@ -2945,6 +3294,7 @@ previewViewport.onpointerdown = (e) => {
   previewViewport.focus({ preventScroll: true });
   panDrag = {
     pointer: e.pointerId,
+    tap: play.active && !e.altKey && e.button === 0,
     x: e.clientX,
     y: e.clientY,
     left: previewViewport.scrollLeft,
@@ -2955,11 +3305,14 @@ previewViewport.onpointerdown = (e) => {
 };
 previewViewport.onpointermove = (e) => {
   if (!panDrag || panDrag.pointer !== e.pointerId) return;
+  if (Math.hypot(e.clientX - panDrag.x, e.clientY - panDrag.y) > 4)
+    panDrag.tap = false;
   previewViewport.scrollLeft = panDrag.left + panDrag.x - e.clientX;
   previewViewport.scrollTop = panDrag.top + panDrag.y - e.clientY;
 };
 function endPreviewPan(e) {
   if (!panDrag || e.pointerId !== panDrag.pointer) return;
+  if (panDrag.tap && e.type === "pointerup" && play.active) tapPreview(e);
   panDrag = null;
   previewViewport.classList.remove("panning");
   if (previewViewport.hasPointerCapture(e.pointerId))
@@ -2971,14 +3324,48 @@ previewViewport.onpointerup =
     endPreviewPan;
 previewViewport.onkeydown = (e) => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (play.active) {
+    const action = {
+      ArrowLeft: "left",
+      ArrowRight: "right",
+      ArrowUp: "up",
+      ArrowDown: "down",
+      Enter: "open",
+      a: "open",
+      b: "back",
+      Backspace: "back",
+      s: "settings",
+    }[e.key];
+    if (typeof action === "string" || e.key === "Escape") {
+      e.preventDefault();
+      if (action) playAction(action);
+      else $("play-toggle").click();
+      return;
+    }
+  }
   if (["+", "=", "-", "_", "0"].includes(e.key)) {
     e.preventDefault();
     if (e.key === "0") $("zoom-fit").click();
     else stepPreviewZoom(["+", "="].includes(e.key) ? 1 : -1);
   }
 };
-for (const id of ["sample", "preview-view", "preview-density", "preview-labels", "selected", "guides"])
-  $(id).onchange = refreshPreview;
+for (const id of [
+  "sample",
+  "preview-view",
+  "preview-density",
+  "preview-labels",
+  "selected",
+  "guides",
+])
+  $(id).onchange = () => {
+    if (play.active && id === "sample") {
+      if ($("sample").value === "settings") {
+        play.browserIndex = Number($("selected").value);
+        $("selected").value = 0;
+      } else $("selected").value = play.browserIndex;
+    }
+    refreshPreview();
+  };
 document.querySelectorAll("[data-stage]").forEach(
   (b) =>
     (b.onclick = () =>
@@ -3046,6 +3433,7 @@ $("preview").onpointerdown = (e) => {
   if (
     e.button !== 0 ||
     e.altKey ||
+    play.active ||
     section !== "layout" ||
     !$("guides").checked ||
     state.config.layout?.top_layout !== "scene"

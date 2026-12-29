@@ -127,6 +127,18 @@ background conversion, sprites and packed font glyphs, but its composition is a
 PC illustration of Gloam’s layout. Switch browser views, settings context, focus
 and guides to inspect common cases.
 
+Choose **Play** to use the sample browser. Click a row or card to select it,
+then click it again or press **A Open** to enter a sample folder. **B Back**
+returns to the previous selection. **Settings** shows an example page. Select
+a setting to read its description. This sandbox never opens files on your PC
+or writes settings to a console.
+
+With the preview focused, use the arrow keys, Enter, Backspace and **S** for
+Settings. Escape or **Stop preview** returns to editing. Drag to pan a zoomed
+preview. Stop playback before dragging Scene artwork. Play shows the theme's
+header accent and selection feedback. With reduced motion enabled on your
+computer, the accent holds its first frame and the selection stays still.
+
 Choose **Grid** in the preview toolbar to try all five Gloam 1.6 grid sizes.
 **Focus** starts at 0. Set it to 59 to check the last tile in a 10×6 grid.
 **Labels** applies to Grid and Shelf. The two densest grids always hide captions.
@@ -255,9 +267,8 @@ local demonstration repeats that selection with a pause; the actual appearance
 depends on the selected-row/card skin. Reduced motion disables the gleam. Native
 DS/DSi banner animation is independent.
 
-Both demonstrations start only when Play is pressed, and have visible Stop
-buttons. Switching views stops playback. Changing a setting is reflected the
-next time Play is pressed; the main two-screen authoring image remains static.
+Use the individual Play and Stop buttons in Motion for close-ups. Use
+**Play** above the two screens to try the effects together while browsing.
 
 ### Zooming and panning the two-screen preview
 
@@ -310,6 +321,16 @@ choose Theme, Neighbors or Smart.
 ## Folder icons
 
 In **Icons → Folder icons**, choose a console or enter a folder name. Use **Edit folder icon** to draw or **Import folder icon** to start from a picture. Save your artwork. The main atlas still contains the shared icons.
+
+Use **Try on screens** to see which artwork matches the name you entered.
+The folder picker in Play switches between your assigned icons. Select **Grid**
+and **10 × 6** to see the full set together. **Remove folder icon** removes
+only an exact assignment. An alias can then fall back to its console icon.
+
+For a ready-made set, choose **Add PNG set…** and select several named 32×32
+PNGs. Studio checks the whole set first. A duplicate or invalid file stops
+the import. Use single import to replace an existing icon. One Undo removes
+the whole batch.
 
 Studio exports up to 48 optional 32×32 PNGs in `icons/folders/` under the configured icon directory. Each PNG can be up to 64 KiB. Use `gba.png` for GBA and Game Boy Advance, `nds.png` for Nintendo DS and `genesis.png` for Mega Drive. For custom folders, use the folder name without its parent path. Gloam ignores spaces, periods, hyphens, underscores and ASCII letter case. Keep each name unique and within 63 UTF-8 bytes before the extension.
 

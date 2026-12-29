@@ -833,3 +833,61 @@ textarea.raw {
   .edit-decision { max-width: calc(100vw - 20px); }
   #toast { max-width: calc(100vw - 24px); width: max-content; overflow-wrap: anywhere; }
 }
+
+.screen-stack {
+  position: relative;
+}
+#play-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+#play-controls button {
+  padding: 5px 8px;
+}
+#play-folder,
+#play-title {
+  max-width: 135px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+#play-title {
+  font-size: 12px;
+  color: #c4b8ff;
+}
+#play-toggle[aria-pressed="true"] {
+  background: #493c72;
+  border-color: #bca8ff;
+}
+#preview-viewport.playing:not(.panning) #preview {
+  cursor: pointer;
+}
+#play-highlight {
+  border: 2px solid;
+  opacity: 0;
+  border-radius: 4px;
+}
+#play-accent,
+#play-gleam,
+#play-highlight {
+  position: absolute;
+  pointer-events: none;
+}
+#play-accent {
+  left: 53.125%;
+  top: 1.0101%;
+  width: 6.25%;
+  border-radius: 0;
+}
+#play-accent[hidden],
+#play-accent:not([src]) {
+  display: none;
+}
+#play-gleam {
+  width: 0.390625%;
+  opacity: 0;
+}

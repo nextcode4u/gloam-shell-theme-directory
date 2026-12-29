@@ -17,7 +17,7 @@ import zipfile
 
 from PIL import Image, ImageOps
 from splash_project import atomic_write
-from theme_schema import defaults, PALETTES, ICONS, COMPONENTS
+from theme_schema import defaults, PALETTES, ICONS, COMPONENTS, folder_key
 from theme_validate import inside, parse_ini, to_ini, check, folder_sprites
 
 PROJECT = "theme-project.json"
@@ -365,7 +365,9 @@ class ThemeProject:
             {relative: data}, binding=binding, source=source, artboard=artboard
         )
 
-    def write_assets(self, changes, *, binding=None, source=None, artboard=None):
+    def write_assets(
+        self, changes, *, binding=None, source=None, artboard=None, sources=()
+    ):
         """Commit converted outputs, layers and assignments as a single undo step."""
         if artboard is not None and len(changes) != 1:
             raise ValueError("Editable layers belong to one image.")
@@ -384,6 +386,8 @@ class ThemeProject:
             self.bind_asset(next(iter(changes), ""), binding)
             if source:
                 self.record_source(*source)
+            for entry in sources:
+                self.record_source(*entry)
             if not changes and self.data == snapshot["state"]:
                 self.undo_stack, self.redo_stack = undo, redo
                 return
@@ -416,6 +420,57 @@ class ThemeProject:
     def artboard_path(self, relative):
         name = hashlib.sha256(relative.encode()).hexdigest() + ".json"
         return inside(self.root, "artboards/" + name)
+
+    def add_folder_icons(self, files):
+        """Check the entire set before taking a single undo snapshot."""
+        directory = self.data["config"].get("icons", {}).get("directory") or "icons"
+        taken = set(folder_sprites(self.theme, directory))
+        changes = {}
+        for name, data in files:
+            if not isinstance(name, str) or not name.lower().endswith(".png"):
+                raise ValueError("Choose named PNG files for folder icons.")
+            stem = name[:-4]
+            key = folder_key(stem)
+            if (
+                not key
+                or stem.startswith(".")
+                or len(stem.encode()) > 63
+                or re.search(r'[\\/:*?"<>|\x00-\x1f]', stem)
+            ):
+                raise ValueError("Invalid folder icon name: " + name)
+            if key in taken:
+                raise ValueError(
+                    "Duplicate folder icon: "
+                    + name
+                    + ". Use single import to replace it."
+                )
+            if len(taken) >= 48:
+                raise ValueError("A theme supports up to 48 folder icons.")
+            taken.add(key)
+            try:
+                if len(data) > 65536:
+                    raise ValueError()
+                with Image.open(io.BytesIO(data)) as icon:
+                    if (
+                        icon.format != "PNG"
+                        or icon.size != (32, 32)
+                        or icon.is_animated
+                    ):
+                        raise ValueError()
+                    icon.load()
+            except (OSError, ValueError, Image.DecompressionBombError) as exc:
+                raise ValueError(
+                    f"{name} needs a still 32×32 PNG up to 64 KiB."
+                ) from exc
+            changes[f"{directory}/folders/{name}"] = data
+        if not changes:
+            raise ValueError("Choose folder icons to add.")
+        self.write_assets(
+            changes,
+            binding=dict(section="icons", key="directory", value=directory),
+            sources=[(Path(path).name, data) for path, data in changes.items()],
+        )
+        return list(changes)
 
     def remove_asset(self, relative):
         self.write_assets({relative: None})

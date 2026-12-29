@@ -19,7 +19,7 @@ from theme_schema import COLORS, FOLDER_ALIASES, folder_key
 from theme_validate import inside, font_info, folder_sprites
 
 
-def content_preview(project, top, palette, mode, selected=0, folders=None):
+def content_preview(project, top, palette, mode, selected=0, folders=None, names=None):
     """Illustrative fixture for the bounded native content presets."""
     p = palette
     folders = folders or folder_art(project)
@@ -29,12 +29,12 @@ def content_preview(project, top, palette, mode, selected=0, folders=None):
     title = (
         "sd:/roms"
         if mode == "folder"
-        else "Home activity" if mode == "activity" else sample_name(selected)
+        else "Home activity" if mode == "activity" else sample_name(selected, names)
     )
     text(draw, (12, 31), title, p["text"], 232, size=13)
     if mode == "context":
         skin(project, top, "card-selected", (10, 51, 74, 111), p["surface"])
-        top.alpha_composite(folders(sample_name(selected), 40), (22, 61))
+        top.alpha_composite(folders(sample_name(selected, names), 40), (22, 61))
         for y, value, color in (
             (54, "Nintendo DS", p["accent"]),
             (70, "Header selects launch route", p["text"]),
@@ -71,7 +71,7 @@ def content_preview(project, top, palette, mode, selected=0, folders=None):
             )
             size = min(w - 20, h - 20)
             top.alpha_composite(
-                folders(sample_name(max(0, selected + i - 1)), size),
+                folders(sample_name(max(0, selected + i - 1), names), size),
                 (x + (w - size) // 2, y + (h - size) // 2),
             )
         text(
@@ -406,13 +406,18 @@ def icon(project, name, size=32):
     )
 
 
-def folder_art(project):
+def folder_slots(project):
     """Resolve once per preview so grid cells never rescan the icon directory."""
     directory = project.data["config"].get("icons", {}).get("directory")
     try:
-        slots = folder_sprites(project.theme, directory) if directory else {}
+        return folder_sprites(project.theme, directory) if directory else {}
     except (OSError, ValueError):
-        slots = {}
+        return {}
+
+
+def folder_art(project, slots=None):
+    if slots is None:
+        slots = folder_slots(project)
 
     @lru_cache(maxsize=64)
     def draw(path, size):
@@ -580,8 +585,9 @@ FOLDERS = (
 )
 
 
-def sample_name(index):
-    return FOLDERS[index] if index < len(FOLDERS) else f"Folder {index + 1}"
+def sample_name(index, names=None):
+    names = names or FOLDERS
+    return names[index] if index < len(names) else f"Folder {index + 1}"
 
 
 def grid_geometry(layout, density, labels, font, bezel):
@@ -616,7 +622,17 @@ def grid_geometry(layout, density, labels, font, bezel):
 
 
 def browser_cards(
-    project, screen, draw, palette, style, selected, density, labels, folders=None
+    project,
+    screen,
+    draw,
+    palette,
+    style,
+    selected,
+    density,
+    labels,
+    folders=None,
+    names=FOLDERS,
+    targets=None,
 ):
     folders = folders or folder_art(project)
     layout = project.data["config"].get("layout", {})
@@ -631,11 +647,11 @@ def browser_cards(
         first, left, top, width, height = selected - 1, 17, 56, 80, 84
         draw.rectangle((10, 140, 245, 141), fill=palette["line"])
         draw.rectangle((97, 143, 158, 144), fill=palette["accent"])
-        text(draw, (12, 42), f"{selected + 1} / {len(FOLDERS)}", palette["muted"])
+        text(draw, (12, 42), f"{selected + 1} / {len(names)}", palette["muted"])
         if labels:
-            text(draw, (12, 151), sample_name(selected), palette["text"], 230)
+            text(draw, (12, 151), sample_name(selected, names), palette["text"], 230)
         draw.line((12, 168, 243, 168), fill=palette["line"])
-        progress = 12 + 224 * selected // (len(FOLDERS) - 1)
+        progress = 12 + 224 * selected // (len(names) - 1)
         draw.rectangle((progress, 167, progress + 7, 169), fill=palette["accent"])
     else:
         columns, rows, pixels, labels, stacked = grid_geometry(
@@ -653,9 +669,11 @@ def browser_cards(
     for cell in range(columns * rows):
         index = first + cell
         x, y = left + (cell % columns) * width, top + (cell // columns) * height
+        if index >= 60:
+            break
         current = index == selected
         if style == "shelf":
-            if not 0 <= index < len(FOLDERS):
+            if not 0 <= index < len(names):
                 continue
             box = (x, y, x + 62, y + 84)
             ix, iy = x + (62 - pixels) // 2, y + (84 - pixels) // 2
@@ -664,6 +682,9 @@ def browser_cards(
             ix = x + (4 if labels and not stacked else (width - pixels) // 2)
             space = height - (font + 2 if labels and stacked else 0)
             iy = y + (space - pixels) // 2
+        if targets is not None and index <= targets["limit"]:
+            targets["cells"].append([index, *box])
+            targets["columns"] = columns if style == "grid" else 1
         fallback = palette["surface"] if style == "shelf" else None
         skin(
             project,
@@ -682,7 +703,7 @@ def browser_cards(
                 None,
                 cache,
             )
-        screen.alpha_composite(folders(sample_name(index), pixels), (ix, iy))
+        screen.alpha_composite(folders(sample_name(index, names), pixels), (ix, iy))
         if style == "grid" and labels:
             inset = 5 if stacked else 4 + pixels + bezel + 2
             ty = height - font - 2 if stacked else (height - font) // 2
@@ -691,27 +712,16 @@ def browser_cards(
                 if current
                 else palette["text"]
             )
-            text(draw, (x + inset, y + ty), sample_name(index), ink, width - inset - 5)
+            text(
+                draw,
+                (x + inset, y + ty),
+                sample_name(index, names),
+                ink,
+                width - inset - 5,
+            )
 
 
-def render(
-    project,
-    sample="browser",
-    view=None,
-    selected=1,
-    guides=False,
-    density="",
-    labels=True,
-):
-    config = project.data["config"]
-    folders = folder_art(project)
-    p = COLORS | config.get("colors", {})
-    layout = config.get("layout", {})
-    style = view or layout.get("view", "extended")
-    icon_size = layout.get("icon_size", "large")
-    limit = 4 if sample == "settings" else 59 if style == "grid" else len(FOLDERS) - 1
-    selected = max(0, min(selected, limit))
-    title = sample_name(selected)
+def preview_backgrounds(project, config, p, layout):
     parser = configparser.ConfigParser(interpolation=None)
     parser.read_dict(config)
     from theme_native.theme_prepared_surfaces import screens
@@ -750,11 +760,66 @@ def render(
                 image.paste(strip, (0, 24))
     except (OSError, ValueError):
         pass
-    top, bottom = output
     for screen in output:
         if layout.get("chrome", "full") == "full":
             skin(project, screen, "header", (4, 2, 252, 24), None)
             skin(project, screen, "footer", (4, 176, 252, 192), None)
+    return output
+
+
+def render(
+    project,
+    sample="browser",
+    view=None,
+    selected=1,
+    guides=False,
+    density="",
+    labels=True,
+    folder="",
+    parent="",
+    targets=None,
+    backdrops=None,
+):
+    # These are display strings only. No preview action browses the host filesystem.
+    for label in (folder, parent):
+        if len(label.encode()) > 63 or any(c in "/\\" or ord(c) < 32 for c in label):
+            raise ValueError("Use a single folder name up to 63 bytes.")
+    slots = folder_slots(project)
+    names = FOLDERS
+    if parent:
+        names = ("Favorites", "Classics", "Homebrew", "Multiplayer", "Puzzle", "Sports")
+    elif folder:
+        # Show the requested spelling first, then the rest of the theme's set.
+        matched = folder_key(folder)
+        if matched not in slots:
+            matched = FOLDER_ALIASES.get(matched)
+        names = (folder, *(path.stem for key, path in slots.items() if key != matched))
+        names += FOLDERS[len(names) :]
+    config = project.data["config"]
+    folders = folder_art(project, slots)
+    p = COLORS | config.get("colors", {})
+    layout = config.get("layout", {})
+    style = view or layout.get("view", "extended")
+    icon_size = layout.get("icon_size", "large")
+    limit = 4 if sample == "settings" else 59 if style == "grid" else len(names) - 1
+    selected = max(0, min(selected, limit))
+    title = sample_name(selected, names)
+    if targets is not None:
+        targets.update(
+            cells=[],
+            columns=1,
+            limit=limit,
+            selected=selected,
+            title=title,
+            style=style,
+        )
+    if backdrops is None:
+        output = preview_backgrounds(project, config, p, layout)
+    else:
+        if not backdrops:
+            backdrops.extend(preview_backgrounds(project, config, p, layout))
+        output = [screen.copy() for screen in backdrops]
+    top, bottom = output
     d = theme_draw(project, top)
     header = config.get("theme", {}).get(
         "header", config.get("theme", {}).get("name", "Gloam")
@@ -788,13 +853,21 @@ def render(
             ("Background music", "Theme", "Use the theme's music while browsing."),
         )
         label, value, help_text = settings[selected]
+        if targets is not None:
+            targets["title"] = label
         skin(project, top, "panel", (5, 26, 251, 168), p["surface"])
         heading(d, (12, 35), label, p["text"], 232)
         text(d, (12, 62), value, p["accent"], 232)
         text(d, (12, 93), help_text, p["text"], 232)
-        text(d, (12, 147), "Preferences saved", p["muted"], 232)
+        text(
+            d,
+            (12, 147),
+            "Preview only" if targets is not None else "Preferences saved",
+            p["muted"],
+            232,
+        )
     elif content not in ("theme", "layout"):
-        content_preview(project, top, p, content, selected, folders)
+        content_preview(project, top, p, content, selected, folders, names)
     elif composition in ("sidebar", "sidebar_left"):
         offset = 78 if composition == "sidebar_left" else 0
         art_x, art_y = offset + 15, 53
@@ -934,10 +1007,19 @@ def render(
         text(
             d, (188, 7), "Settings", p.get("header_link_text", p["accent"]), 58, size=9
         )
-        text(d, (10, 23), "sd:/roms", p.get("header_text", p["muted"]), 225, size=9)
+        text(
+            d,
+            (10, 23),
+            "sd:/roms" + ("/" + parent if parent else ""),
+            p.get("header_text", p["muted"]),
+            225,
+            size=9,
+        )
     if sample == "settings":
         for i, (label, value, _) in enumerate(settings):
             y = 46 + i * 23
+            if targets is not None:
+                targets["cells"].append([i, 8, y - 2, 248, y + 21])
             skin(
                 project,
                 bottom,
@@ -962,7 +1044,19 @@ def render(
                 size=10,
             )
     elif style in ("grid", "shelf"):
-        browser_cards(project, bottom, d, p, style, selected, density, labels, folders)
+        browser_cards(
+            project,
+            bottom,
+            d,
+            p,
+            style,
+            selected,
+            density,
+            labels,
+            folders,
+            names,
+            targets,
+        )
     else:
         font_height = getattr(d, "theme_fonts", {}).get("ui", ({}, 12))[1]
         text_height, text_line = browser_text_metrics(style, font_height)
@@ -970,8 +1064,10 @@ def render(
         size = {"small": 16, "medium": 24, "large": 32}[icon_size]
         rows = max(1, 128 // height)
         first = max(0, selected - rows + 1)
-        for i, label in enumerate(FOLDERS[first : first + rows], start=first):
+        for i, label in enumerate(names[first : first + rows], start=first):
             y = 41 + (i - first) * height
+            if targets is not None:
+                targets["cells"].append([i, 6, y, 250, y + height])
             skin(
                 project,
                 bottom,
@@ -1069,7 +1165,7 @@ def motion_preview(project, kind="ambient", play=False):
     palette = COLORS | config.get("colors", {})
     motion = config.get("motion", {})
     images, durations = [], []
-    if kind == "ambient":
+    if kind in ("ambient", "overlay"):
         path = inside(project.theme, motion.get("ambient", "motion/ambient.gtm"))
         if not path.is_file() or path.stat().st_size > 16 + 8 * 2304:
             raise ValueError("Import a header accent before previewing it.")
@@ -1083,7 +1179,11 @@ def motion_preview(project, kind="ambient", play=False):
             or len(data) != 16 + data[8] * 2304
         ):
             raise ValueError("Invalid header accent package.")
-        base = render(project).crop((0, 0, 256, 24)).convert("RGBA")
+        base = (
+            None
+            if kind == "overlay"
+            else render(project).crop((0, 0, 256, 24)).convert("RGBA")
+        )
         ticks = max(5, min(120, int(motion.get("ambient_ticks", "12"))))
         for index in range(data[8] if play else 1):
             offset = 16 + index * 2304
@@ -1104,6 +1204,10 @@ def motion_preview(project, kind="ambient", play=False):
                     for i in (y * 64 + x * 2,)
                 ]
             )
+            if kind == "overlay":
+                images.append(icon)
+                durations.append(ticks * 1000 / 60)
+                continue
             image = Image.new("RGBA", (256, 88), palette["background"])
             image.alpha_composite(base)
             image.alpha_composite(icon, (136, 4))
