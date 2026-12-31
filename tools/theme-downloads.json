@@ -14,8 +14,8 @@
     },
     {
       "path": "tools/theme_schema.py",
-      "size": 9588,
-      "sha256": "e5eb48201ea3223b92c9dfc73918e4d62fcf067ee8407ac23e9a9467d163d244"
+      "size": 9713,
+      "sha256": "107b0877b1906832872a00099a79925bafe66aaad1e8c60e6ccb04ab0f889fbc"
     },
     {
       "path": "tools/theme_validate.py",
@@ -44,13 +44,13 @@
     },
     {
       "path": "tools/theme_studio/studio.css",
-      "size": 15861,
-      "sha256": "cfa19d7499e9ffafe58b7755e1b479c598fdff3d154961362fd9c6ee364fa919"
+      "size": 15998,
+      "sha256": "7c37bc57040d848cbc43674f6405724e20808e7af479cc2390728dca9b4d2b82"
     },
     {
       "path": "tools/theme_studio/studio.js",
-      "size": 111288,
-      "sha256": "be0a18e9f89b37efa4fc146ba70b42228ee15c391f0fa28a279c949185819726"
+      "size": 113601,
+      "sha256": "3fd09539e661c29ff8f80114bd3c92bb7a99fc0a4ba03dec417e7339412772a2"
     },
     {
       "path": "tools/theme_native/__init__.py",
@@ -99,8 +99,8 @@
     },
     {
       "path": "docs/THEME_STUDIO.md",
-      "size": 21010,
-      "sha256": "469e1a586d0cd8d73656ded1af8254a70e1d171f734a3b180829eb3575f2b83c"
+      "size": 21374,
+      "sha256": "b2463c5d70a6a5bf4608f2be4dad2ccbbbdf4565c07bc0c0359dad8cb1c19ae8"
     },
     {
       "path": "LICENSE",

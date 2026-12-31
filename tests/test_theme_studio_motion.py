@@ -75,3 +75,21 @@ class MotionJourney(unittest.TestCase):
             )
             page.locator("[data-section=layout]").click()
             expect(page.locator("img[data-motion-demo]")).to_have_count(0)
+
+    def test_launch_motion_is_optional_and_reversible(self):
+        with editor() as (page, root, expect):
+            page.locator("[data-section=motion]").click()
+            choice = page.get_by_label("Launch transition", exact=True)
+            manifest = root / "theme/theme.ini"
+            self.assertNotIn("launch=", manifest.read_text())
+            for mode in ("wipe", "curtain", "off"):
+                with page.expect_response(lambda r: r.url.endswith("/api/action")):
+                    choice.select_option(mode)
+                expect(page.locator("#save-state")).to_have_text("Saved locally")
+                if mode == "off":
+                    self.assertNotIn("launch=", manifest.read_text())
+                else:
+                    self.assertIn("launch=" + mode, manifest.read_text())
+                    page.get_by_role("button",name="Preview launch").click()
+                    expect(page.locator("#launch-demo")).to_be_visible()
+                    expect(page.locator("#launch-demo")).to_have_count(0)

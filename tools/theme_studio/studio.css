@@ -891,3 +891,12 @@ textarea.raw {
   width: 0.390625%;
   opacity: 0;
 }
+
+#launch-demo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  pointer-events: none;
+}

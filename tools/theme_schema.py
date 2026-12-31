@@ -130,6 +130,7 @@ SCHEMA = {
         for key in ("music", "cursor", "confirm", "back")
     },
     "motion": {
+        "launch": choice("off wipe curtain", None, "Eight-frame file launch transition. Requires Gloam newer than v1.7.0."),
         "ambient": path(
             "Prepared header-accent file. Import below creates it; it appears beside the top-screen heading, not over the wallpaper."
         ),

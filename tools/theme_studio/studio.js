@@ -56,6 +56,7 @@ function rememberNavigation(previous = captureNavigation()) {
   if (navigationHistory.length > 40) navigationHistory.shift();
 }
 function stopMedia() {
+  stopLaunchDemo();
   document
     .querySelectorAll("img[data-motion-demo]")
     .forEach((image) => image.stopMotion?.());
@@ -2220,6 +2221,45 @@ function motionDemo(kind) {
     status,
   );
 }
+let launchDemo = null;
+function stopLaunchDemo() {
+  if (!launchDemo) return;
+  cancelAnimationFrame(launchDemo.frame);
+  launchDemo.canvas.remove();
+  launchDemo = null;
+}
+function previewLaunch() {
+  const mode = state.config.motion?.launch;
+  if (!mode || mode === "off") return toast("Choose Wipe or Curtain first.");
+  if (reduceMotion.matches) return toast("Reduced motion is enabled.");
+  if (activeStage !== "preview")
+    return toast("Choose Two screens to preview this effect.");
+  stopLaunchDemo();
+  const canvas = el("canvas", { id: "launch-demo", width: 256, height: 396 });
+  const ctx = canvas.getContext("2d");
+  document.querySelector(".screen-stack").append(canvas);
+  const demo = { canvas };
+  launchDemo = demo;
+  const start = performance.now();
+  const draw = (now) => {
+    const step = Math.min(8, 1 + Math.floor(((now - start) * 60) / 1000));
+    const span = mode === "wipe" ? 256 : 128,
+      width = (step * span) / 8;
+    for (const y of [0, 204]) {
+      ctx.fillStyle = state.config.colors?.background || "#101820";
+      if (y === 0 || span === 128) ctx.fillRect(0, y, width, 192);
+      if (y === 204 || span === 128) ctx.fillRect(256 - width, y, width, 192);
+      if (step < 8) {
+        ctx.fillStyle = state.config.colors?.accent || "#c2b0f3";
+        if (y === 0 || span === 128) ctx.fillRect(width - 2, y, 2, 192);
+        if (y === 204 || span === 128) ctx.fillRect(256 - width, y, 2, 192);
+      }
+    }
+    if (now - start >= 380 || reduceMotion.matches) return stopLaunchDemo();
+    demo.frame = requestAnimationFrame(draw);
+  };
+  draw(start);
+}
 function motionInspector(host) {
   host.append(
     note(
@@ -2287,9 +2327,37 @@ function motionInspector(host) {
       "Reduced motion disables this gleam. It does not replace animated DS/DSi banner icons, which keep their own title animation.",
     ),
   );
-  host.append(header, focus);
+  const transition = select(
+    ["off", "wipe", "curtain"],
+    state.config.motion?.launch || "off",
+  );
+  transition.onchange = () =>
+    guard(async () => {
+      stopLaunchDemo();
+      await api(
+        "field",
+        {
+          section: "motion",
+          key: "launch",
+          value: transition.value,
+          inherit: transition.value === "off",
+        },
+        false,
+      );
+    });
+  host.append(
+    header,
+    focus,
+    group(
+      "3. File launch",
+      note(
+        "Opt-in for development builds after v1.7.0. Choose off for older versions. Reduced motion skips the transition.",
+      ),
+      field("Launch transition", transition),
+      button("Preview launch", previewLaunch),
+    ),
+  );
 }
-
 function splashInspector(host) {
   const file = state.assets.find((a) => a.path === "splash.gsp");
   host.append(

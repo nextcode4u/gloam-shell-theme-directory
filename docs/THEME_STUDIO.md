@@ -252,6 +252,13 @@ image exists; Underline and Outline use the accent without a skin image.
 
 ### What Motion animates
 
+**File launch** is optional and requires a Gloam development build after
+v1.7.0. In **Two screens**, choose **wipe** or **curtain** and click
+**Preview launch**. The eight-frame effect uses your background and accent
+colors. Studio holds the last frame briefly for inspection. Switch it **off**
+to remove the new key before sharing with users of older versions.
+
+
 **Header accent** places a small mark at top-screen coordinates (136, 4), just
 left of the battery icon. The local preview shows the actual header position and
 a magnified frame. Import a GIF to keep up to eight sampled frames, or a PNG for
